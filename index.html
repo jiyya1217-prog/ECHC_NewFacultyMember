@@ -435,6 +435,7 @@
       border-radius: 18px;
       padding: 24px;
     }
+    .modal-card.caution-wide { max-width: 740px; }
     .modal-card.wide { max-width: 1060px; }
     .video-modal-card { max-width: 820px; }
 
@@ -722,7 +723,7 @@
       background: #fffdf5;
       border: 1.5px solid #f59e0b;
       border-radius: 16px;
-      padding: 20px;
+      padding: 22px 24px;
       box-shadow: 0 12px 28px rgba(146, 64, 14, 0.12);
     }
     .travel-caution-head {
@@ -752,14 +753,20 @@
       background: #ffffff;
       border: 1px solid #fde68a;
       border-radius: 12px;
-      padding: 14px 18px;
+      padding: 14px 18px 14px 28px;
       font-size: 13.5px;
-      line-height: 1.75;
+      line-height: 1.85;
       color: #1e293b;
       margin-bottom: 16px;
     }
     .travel-caution-list li {
       margin-bottom: 4px;
+      white-space: nowrap;
+    }
+    @media (max-width: 720px) {
+      .travel-caution-list li {
+        white-space: normal;
+      }
     }
     .travel-caution-list li:last-child {
       margin-bottom: 0;
@@ -825,7 +832,63 @@
       margin-bottom: 8px;
     }
 
-    /* 캡처 양식 + 포커스 박스 + 주석 오버레이 */
+    /* 1. 신청 버튼 클릭 캡처 스타일 툴바 */
+    .portal-toolbar-capture {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+      margin-top: 6px;
+    }
+    .portal-toolbar-header {
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .portal-toolbar-body {
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: #ffffff;
+    }
+    .portal-btn-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 5px;
+      border: 1px solid #93c5fd;
+      background: #f8fbff;
+      color: #1e40af;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .portal-btn-chip.target-apply {
+      border: 2.5px solid #0284c7;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 800;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+    }
+    .portal-toolbar-callout {
+      padding: 8px 12px;
+      background: #f0f9ff;
+      border-top: 1px solid #bae6fd;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0369a1;
+    }
+
+    /* 2. 내용 작성 캡처 양식 + 포커스 박스 + 주석 오버레이 */
     .form-capture-stage {
       border: 1.5px solid #cbd5e1;
       border-radius: 12px;
@@ -916,11 +979,51 @@
       color: #166534;
       font-weight: 700;
     }
-    .sub-bullet-list {
-      margin-left: 18px;
-      font-size: 13px;
-      line-height: 1.7;
+
+    /* 출장 재원 비교 표 */
+    .funding-table-wrap {
+      margin-top: 14px;
+      border: 1px solid #d2e4d9;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .funding-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .funding-table th {
+      background: #eaf5ef;
+      color: var(--ink-main);
+      font-weight: 800;
+      padding: 9px 12px;
+      border-bottom: 1px solid #d2e4d9;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .funding-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #eef5f1;
+      vertical-align: top;
+      line-height: 1.55;
       color: #1e293b;
+    }
+    .funding-table tr:last-child td {
+      border-bottom: none;
+    }
+    .funding-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #eaf6ef;
+      color: #2f7d5b;
+      white-space: nowrap;
+    }
+    .funding-badge.research {
+      background: #e8f1fb;
+      color: #1d5fa7;
     }
   </style>
 </head>
@@ -1138,6 +1241,17 @@
         ],
         path: "Portal > 인사급여 > 출장/외부강의/타업행위 > 국내출장/외부강의 신청 탭",
         step1: "1. 신청 버튼 클릭",
+        toolbarButtons: [
+          { label: "신청", icon: "📄", isTarget: true },
+          { label: "수정", icon: "✏️", isTarget: false },
+          { label: "조회", icon: "👓", isTarget: false },
+          { label: "취소/회수", icon: "↩️", isTarget: false },
+          { label: "전체선택", icon: "☑️", isTarget: false },
+          { label: "전체해제", icon: "⬜", isTarget: false },
+          { label: "출장신청서 다운로드/출력", icon: "🖨️", isTarget: false },
+          { label: "출장 후 외부강의신고", icon: "📝", isTarget: false },
+          { label: "외부강의신청서 다운로드/출력", icon: "🖨️", isTarget: false }
+        ],
         step2Title: "2. 내용 작성",
         fieldNotes: [
           {
@@ -1166,9 +1280,19 @@
             noteHtml: `<span class="note-green">· 출장 재원(교비 / 연구비) 확인 후 작성</span>`
           }
         ],
-        fundingBullets: [
-          "1) 교비 출장시 계정 정보는 담당자에게 문의 (정산시 계정 정보 변경 가능)",
-          "2) 연구비 선택 시 UNIST에서 수행하는 과제 중 출장일을 기준으로 본인이 수행(참여)하고 있는 과제가 조회되며 그 중 선택 가능"
+        fundingRows: [
+          {
+            type: "교비",
+            badgeClass: "",
+            method: "계정 정보는 학과 행정실 담당자에게 문의 후 입력",
+            note: "정산 시 계정 정보 변경 가능"
+          },
+          {
+            type: "연구비",
+            badgeClass: "research",
+            method: "UNIST에서 수행하는 과제 중 출장일을 기준으로 본인이 수행(참여)하고 있는 과제가 자동 조회되며, 해당 목록에서 선택",
+            note: "출장일 기준 참여 중인 과제에 한해 선택 가능"
+          }
         ],
         step3: "3. 결재 상신"
       };
@@ -1324,6 +1448,12 @@
 
       /* 국내·외 출장 단계 상태: "select" | "domestic_caution" | "domestic_guide" | "overseas_coming" */
       let travelStep = "select";
+
+      function setModalWidthMode(mode) {
+        modalCard.classList.remove("wide", "caution-wide");
+        if (mode === "wide") modalCard.classList.add("wide");
+        else if (mode === "caution") modalCard.classList.add("caution-wide");
+      }
 
       function armVideoEndWatchdog() {
         if (window.__splashTimer) clearTimeout(window.__splashTimer);
@@ -1496,26 +1626,8 @@
 
         const searchInput = document.getElementById("dir-search-input");
         if (searchInput) {
-          searchInput.placeholder = `이름, 내선, ${lastColHeader} 검색...`;
-        }
-
-        const countLabel = document.getElementById("dir-count-label");
-        if (countLabel) {
-          countLabel.innerHTML = `표시 중: <strong>${filtered.length}건</strong> · ${escapeHtml(directorySyncStatus)}`;
-        }
-
-        const lastTh = document.getElementById("dir-last-th");
-        if (lastTh) {
-          lastTh.textContent = lastColHeader;
-        }
-
-        const tbody = document.getElementById("dir-tbody");
-        if (tbody) {
-          tbody.innerHTML = filtered.length > 0 ? filtered.map(r => {
-            const badgeClass = r.category === "행정실" ? "staff" : r.category === "기타" ? "etc" : "";
-            const nameDisplay = r.engName ? `<strong>${escapeHtml(r.name)}</strong><br/><span style="font-size:11px; color:#64748b;">${escapeHtml(r.engName)}</span>` : `<strong>${escapeHtml(r.name)}</strong>`;
-            const mailDisplay = r.email ? `<a href="mailto:${escapeHtml(r.email)}">${escapeHtml(r.email)}</a>` : "-";
-            const extDisplay = r.ext && r.ext !== "-" ? `<strong>052-217-${escapeHtml(r.ext)}</strong>` : "-";
+          searchInput.placeholder = `이름, 내선, ${lastColHeader} 검색...`; }  const countLabel = document.getElementById("dir-count-label"); if (countLabel) { countLabel.innerHTML = `표시 중: <strong>${filtered.length}건</strong> · ${escapeHtml(directorySyncStatus)}`; }  const lastTh = document.getElementById("dir-last-th"); if (lastTh) { lastTh.textContent = lastColHeader; }  const tbody = document.getElementById("dir-tbody"); if (tbody) { tbody.innerHTML = filtered.length > 0 ? filtered.map(r => { const badgeClass = r.category === "행정실" ? "staff" : r.category === "기타" ? "etc" : ""; const nameDisplay = r.engName ? `<strong>${escapeHtml(r.name)}</strong><br/><span style="font-size:11px; color:#64748b;">${escapeHtml(r.engName)}</span>` : `<strong>${escapeHtml(r.name)}</strong>`;
+            const mailDisplay = r.email ? `<a href="mailto:${escapeHtml(r.email)}">${escapeHtml(r.email)}</a>` : "-"; const extDisplay = r.ext && r.ext !== "-" ? `<strong>052-217-${escapeHtml(r.ext)}</strong>` : "-";
             return `<tr><td class="col-cat"><span class="dir-badge ${badgeClass}">${escapeHtml(r.category)}</span></td><td class="col-nowrap">${nameDisplay}</td><td class="col-nowrap">${escapeHtml(r.rank)}</td><td class="col-office">${escapeHtml(r.office)}</td><td class="col-ext">${extDisplay}</td><td>${mailDisplay}</td><td>${escapeHtml(r.task)}</td></tr>`;
           }).join("") : `<tr><td colspan="7" style="text-align:center; padding:24px;">검색 결과가 없습니다.</td></tr>`;
         }
@@ -1565,19 +1677,8 @@
         const y = d.getFullYear();
         const m = String(d.getMonth() + 1).padStart(2, "0");
         const day = String(d.getDate()).padStart(2, "0");
-        return `${y}.${m}.${day}.`;
-      }
-
-      function getNextAppointmentWindow(dateStr, years) {
-        const parts = dateStr.split("-").map(Number);
-        if (parts.length !== 3 || parts.some(isNaN)) return "-";
-        const target = new Date(parts[0] + years, parts[1] - 1, parts[2]);
-        const y = target.getFullYear();
-        const mar1 = new Date(y, 2, 1);
-        const sep1 = new Date(y, 8, 1);
-        if (target <= mar1) return `${y}년 3월 1일자 임용 대상`;
-        if (target <= sep1) return `${y}년 9월 1일자 임용 대상`;
-        return `${y + 1}년 3월 1일자 임용 대상`;
+        return `${y}.${m}.${day}.`; }  function getNextAppointmentWindow(dateStr, years) { const parts = dateStr.split("-").map(Number); if (parts.length !== 3 \vert{}\vert{} parts.some(isNaN)) return "-"; const target = new Date(parts[0] + years, parts[1] - 1, parts[2]); const y = target.getFullYear(); const mar1 = new Date(y, 2, 1); const sep1 = new Date(y, 8, 1); if (target <= mar1) return `${y}년 3월 1일자 임용 대상`;
+        if (target <= sep1) return `${y}년 9월 1일자 임용 대상`; return `${y + 1}년 3월 1일자 임용 대상`;
       }
 
       function updatePromotionCalcResult() {
@@ -1693,373 +1794,4 @@
               </div>
             </div>
             <div class="promo-result-grid" id="promo-result-grid"></div>
-            <div class="promo-note">※ 본 조회 결과는 「교원인사 운영요령」 최소 근무연수 기준 참고용이며, 실제 심사 일정과 경력 인정 연수는 교원인사위원회 및 학과 행정실(노혜지, 내선 3548) 안내를 따릅니다.</div>
-          </div>
-
-          <div class="dir-toolbar" style="margin-top: 6px;">
-            <div class="dir-tabs" id="promo-tabs-wrap"></div>
-            <span style="font-size:12px; color:var(--ink-sub);">${escapeHtml(promoSyncStatus)}</span>
-          </div>
-          <div class="promo-detail-card" id="promo-detail-wrap"></div>
-
-          <div class="promo-req-box">
-            <div class="promo-req-title"><span>📌 직급별 승진·정년보장·재임용 학과 최소 요구조건 요약</span></div>
-            <table class="promo-req-table">
-              <thead>
-                <tr>
-                  <th>구분</th>
-                  <th>학과 최소 요구조건 (주/교신저자, 제1저자 지도학생 기준)</th>
-                  <th>평가기간 및 비고</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>재임용</strong></td>
-                  <td>연평균 SCI급 논문 1편 이상 &amp; 강의평가 학과평균 이상 또는 3.7 이상 (대학원 3.9 이상)</td>
-                  <td>현 계약기간 시작일 이후 (본부 기준과 동일)</td>
-                </tr>
-                <tr>
-                  <td><strong>부교수 승진</strong></td>
-                  <td><strong>L1급(상위 7%) 3편 이상</strong></td>
-                  <td>임용 이후 실적 기준 / Review paper 제외</td>
-                </tr>
-                <tr>
-                  <td><strong>정년보장 임용</strong></td>
-                  <td><strong>High IF급 4편 이상</strong></td>
-                  <td>임용 이후 재임기간 전체 / Review paper 제외</td>
-                </tr>
-                <tr>
-                  <td><strong>교수 승진</strong></td>
-                  <td><strong>High IF급 5편 이상</strong></td>
-                  <td>부교수 이후 실적 기준 / Review paper 제외</td>
-                </tr>
-              </tbody>
-            </table>
-            <div class="promo-note">※ 학과 교원인사 운영 기준의 실적 최소기준은 심사 대상자 자격 요건일 뿐, 심사 합격을 보장하지 않습니다.</div>
-          </div>
-
-          <div class="promo-req-box">
-            <div class="promo-req-title">
-              <span>📌 &lt;별첨1&gt; 학과 High IF 저널 목록 (총 ${highIfJournals.length}종)</span>
-              <span style="font-size:11.5px; font-weight:600; color:var(--ink-sub);">주/교신저자, 제1저자 지도학생 기준 · Review paper 제외</span>
-            </div>
-            <div class="journal-grid" id="high-if-journal-grid"></div>
-          </div>
-        `;
-
-        document.getElementById("promo-hire-date").addEventListener("change", updatePromotionCalcResult);
-        document.getElementById("promo-init-rank").addEventListener("change", updatePromotionCalcResult);
-        document.getElementById("promo-credit-years").addEventListener("change", updatePromotionCalcResult);
-
-        updatePromotionCalcResult();
-        renderPromoDetailOnly();
-        renderHighIfJournalList();
-      }
-
-      /* 국내·외 출장 UI 렌더링 */
-      function renderTravelUI() {
-        if (travelStep === "select") {
-          modalCard.classList.remove("wide");
-          travelContainer.innerHTML = `
-            <div class="travel-choice-box">
-              <div class="travel-choice-q">어디로 출장 가시나요?</div>
-              <div class="travel-choice-sub">출장 지역을 선택해 주세요.</div>
-              <div class="travel-choice-btns">
-                <button type="button" class="travel-dest-btn domestic" id="btn-choose-domestic">🇰🇷 국내</button>
-                <button type="button" class="travel-dest-btn overseas" id="btn-choose-overseas">✈️ 국외</button>
-              </div>
-            </div>
-          `;
-          document.getElementById("btn-choose-domestic").addEventListener("click", () => {
-            travelStep = "domestic_caution";
-            renderTravelUI();
-          });
-          document.getElementById("btn-choose-overseas").addEventListener("click", () => {
-            travelStep = "overseas_coming";
-            renderTravelUI();
-          });
-          return;
-        }
-
-        if (travelStep === "domestic_caution") {
-          modalCard.classList.remove("wide");
-          travelContainer.innerHTML = `
-            <div class="travel-caution-modal">
-              <div class="travel-caution-head">
-                <span class="travel-caution-badge">⚠️ 팝업 안내 · 국내출장</span>
-                <button type="button" class="travel-btn-secondary" id="btn-caution-back-select">← 지역 다시 선택</button>
-              </div>
-              <div class="travel-caution-title">국내출장 신청 시 유의사항</div>
-              <ul class="travel-caution-list">
-                ${DOMESTIC_TRAVEL_DATA.cautions.map(item => `<li>${escapeHtml(item)}</li>`).join("")}
-              </ul>
-              <div class="travel-action-row">
-                <button type="button" class="travel-btn-primary" id="btn-caution-confirm">확인</button>
-              </div>
-            </div>
-          `;
-          document.getElementById("btn-caution-back-select").addEventListener("click", () => {
-            travelStep = "select";
-            renderTravelUI();
-          });
-          document.getElementById("btn-caution-confirm").addEventListener("click", () => {
-            travelStep = "domestic_guide";
-            renderTravelUI();
-          });
-          return;
-        }
-
-        if (travelStep === "domestic_guide") {
-          modalCard.classList.add("wide");
-          travelContainer.innerHTML = `
-            <div class="travel-guide-topbar">
-              <div>
-                <strong>경로:</strong> <span class="travel-path-code">${escapeHtml(DOMESTIC_TRAVEL_DATA.path)}</span>
-              </div>
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" class="travel-btn-secondary" id="btn-reopen-caution">⚠️ 유의사항 다시보기</button>
-                <button type="button" class="travel-btn-secondary" id="btn-guide-back-select">← 국내/국외 선택</button>
-                <a href="${TRAVEL_SHEET_EDIT_URL}" target="_blank" style="font-size:12px; color:var(--accent-green); font-weight:700; text-decoration:none; align-self:center;">원본 시트 ↗</a>
-              </div>
-            </div>
-
-            <div class="travel-step-card">
-              <div class="travel-step-head">${escapeHtml(DOMESTIC_TRAVEL_DATA.step1)}</div>
-            </div>
-
-            <div class="travel-step-card">
-              <div class="travel-step-head">${escapeHtml(DOMESTIC_TRAVEL_DATA.step2Title)}</div>
-
-              <div class="form-capture-stage">
-                <div class="form-capture-top">출장내역 (캡처 화면 항목별 안내)</div>
-                ${DOMESTIC_TRAVEL_DATA.fieldNotes.map(fn => `
-                  <div class="form-capture-row">
-                    <div class="form-cap-label">${escapeHtml(fn.label)}</div>
-                    <div class="form-cap-field">${fn.fieldHtml}</div>
-                    <div class="form-cap-note">${fn.noteHtml}</div>
-                  </div>
-                `).join("")}
-              </div>
-
-              <div style="margin-top: 12px;">
-                <div style="font-size: 13px; font-weight: 800; color: var(--ink-main); margin-bottom: 4px;">- 출장 재원</div>
-                <ul class="sub-bullet-list">
-                  ${DOMESTIC_TRAVEL_DATA.fundingBullets.map(b => `<li>${escapeHtml(b)}</li>`).join("")}
-                </ul>
-              </div>
-            </div>
-
-            <div class="travel-step-card" style="margin-bottom:0;">
-              <div class="travel-step-head">${escapeHtml(DOMESTIC_TRAVEL_DATA.step3)}</div>
-            </div>
-          `;
-          document.getElementById("btn-reopen-caution").addEventListener("click", () => {
-            travelStep = "domestic_caution";
-            renderTravelUI();
-          });
-          document.getElementById("btn-guide-back-select").addEventListener("click", () => {
-            travelStep = "select";
-            renderTravelUI();
-          });
-          return;
-        }
-
-        /* 국외 선택 시 안내 */
-        modalCard.classList.remove("wide");
-        travelContainer.innerHTML = `
-          <div class="travel-choice-box">
-            <div class="travel-choice-q">✈️ 국외출장 안내 준비 중</div>
-            <div class="travel-choice-sub">국외출장 신청 절차는 다음 단계에서 이어서 구성할 예정입니다.</div>
-            <div class="travel-choice-btns">
-              <button type="button" class="travel-btn-secondary" id="btn-overseas-back">← 국내/국외 다시 선택</button>
-            </div>
-          </div>
-        `;
-        document.getElementById("btn-overseas-back").addEventListener("click", () => {
-          travelStep = "select";
-          renderTravelUI();
-        });
-      }
-
-      function showProfessorBubble(text, hintText, mode = "story", durationMs = 0) {
-        if (!profBubble) return;
-        profLine.textContent = text;
-        profStepHint.textContent = hintText;
-        bubbleMode = mode;
-        profBubble.classList.add("visible");
-        if (bubbleTimer) clearTimeout(bubbleTimer);
-        if (durationMs > 0) {
-          bubbleTimer = setTimeout(() => { profBubble.classList.remove("visible"); bubbleMode = "idle"; }, durationMs);
-        }
-      }
-
-      window.__startOfficeStory = function() {
-        storyIndex = 0;
-        setTimeout(() => showProfessorBubble(PROFESSOR_STORY[0], `스토리 1 / ${PROFESSOR_STORY.length} · 교수님 클릭 시 다음 ▶`, "story", 7500), 280);
-      };
-
-      function hideReactionBubble() {
-        if (bubbleMode === "reaction" && profBubble) {
-          if (bubbleTimer) clearTimeout(bubbleTimer);
-          profBubble.classList.remove("visible");
-          bubbleMode = "idle";
-        }
-      }
-
-      function positionHoverTag(e) {
-        if (!officeFrame || !hoverTag || !e) return;
-        const rect = officeFrame.getBoundingClientRect();
-        const rawX = e.clientX - rect.left;
-        const rawY = e.clientY - rect.top;
-        const clampedX = Math.max(95, Math.min(rect.width - 95, rawX));
-        const clampedY = Math.max(56, Math.min(rect.height - 16, rawY));
-        hoverTag.style.left = `${Math.round(clampedX)}px`;
-        hoverTag.style.top = `${Math.round(clampedY)}px`;
-      }
-
-      function scheduleHoverTag(e) {
-        latestPointer = { clientX: e.clientX, clientY: e.clientY };
-        if (rafId !== null) return;
-        rafId = requestAnimationFrame(() => {
-          rafId = null;
-          if (!latestPointer) return;
-          positionHoverTag(latestPointer);
-        });
-      }
-
-      function openModal(key) {
-        const info = GUIDE_DATA[key];
-        if (!info) return;
-        hideReactionBubble();
-        if (hoverTag) hoverTag.classList.remove("visible");
-        modalTag.textContent = info.tag;
-        modalTitle.textContent = info.title;
-        modalDesc.textContent = info.desc;
-
-        if (key === "phone") {
-          modalCard.classList.add("wide");
-          modalList.style.display = "none";
-          promotionContainer.style.display = "none";
-          travelContainer.style.display = "none";
-          directoryContainer.style.display = "block";
-          currentDirCategory = "교원"; currentDirQuery = "";
-          renderDirectoryUI();
-          syncDirectoryFromGoogleSheet();
-        } else if (key === "calendar") {
-          modalCard.classList.add("wide");
-          modalList.style.display = "none";
-          directoryContainer.style.display = "none";
-          travelContainer.style.display = "none";
-          promotionContainer.style.display = "block";
-          currentPromoTab = "부교수 승진";
-          renderPromotionUI();
-          syncPromoFromGoogleSheet();
-        } else if (key === "clock") {
-          modalList.style.display = "none";
-          directoryContainer.style.display = "none";
-          promotionContainer.style.display = "none";
-          travelContainer.style.display = "block";
-          travelStep = "select";
-          renderTravelUI();
-        } else {
-          modalCard.classList.remove("wide");
-          modalList.style.display = "block";
-          directoryContainer.style.display = "none";
-          promotionContainer.style.display = "none";
-          travelContainer.style.display = "none";
-          modalList.innerHTML = info.points.map(pt => `<li>${pt}</li>`).join("");
-        }
-        modalBackdrop.classList.add("open");
-      }
-
-      function buildInteractiveObjects() {
-        if (!cutoutLayer || !hotspotSvg || !quickGrid) return;
-        const bgSrc = officeBg.getAttribute("src") || "office.png";
-
-        /* 교수님 캐릭터 */
-        const profClip = PROFESSOR_CHAR.points.map(([x, y]) => `${x}% ${y}%`).join(", ");
-        const profWrapper = document.createElement("div");
-        profWrapper.className = "cutout-wrapper";
-        const profImg = document.createElement("img");
-        profImg.className = "cutout-img"; profImg.src = bgSrc;
-        profImg.style.clipPath = `polygon(${profClip})`;
-        profWrapper.appendChild(profImg);
-        cutoutLayer.appendChild(profWrapper);
-
-        const profPoly = document.createElementNS(SVG_NS, "polygon");
-        profPoly.setAttribute("class", "item-hit");
-        profPoly.setAttribute("points", PROFESSOR_CHAR.points.map(([x, y]) => `${x},${y}`).join(" "));
-        profPoly.addEventListener("mouseenter", e => {
-          profWrapper.classList.add("is-hovered");
-          hoverTag.innerHTML = `<span class="hover-item-name">${PROFESSOR_CHAR.label}</span><span class="hover-topic-text">${PROFESSOR_CHAR.topic}</span>`;
-          positionHoverTag(e);
-          hoverTag.classList.add("visible");
-        });
-        profPoly.addEventListener("mousemove", scheduleHoverTag);
-        profPoly.addEventListener("mouseleave", () => { profWrapper.classList.remove("is-hovered"); hoverTag.classList.remove("visible"); });
-        profPoly.addEventListener("click", () => {
-          storyIndex = (storyIndex + 1) % PROFESSOR_STORY.length;
-          showProfessorBubble(PROFESSOR_STORY[storyIndex], `스토리 ${storyIndex + 1} / ${PROFESSOR_STORY.length} · 클릭 시 다음 ▶`, "story", 8000);
-        });
-        hotspotSvg.appendChild(profPoly);
-
-        /* 7개 사물 */
-        OBJECTS.forEach(obj => {
-          const clip = obj.points.map(([x, y]) => `${x}% ${y}%`).join(", ");
-          const wrapper = document.createElement("div");
-          wrapper.className = "cutout-wrapper";
-          const img = document.createElement("img");
-          img.className = "cutout-img"; img.src = bgSrc;
-          img.style.clipPath = `polygon(${clip})`;
-          wrapper.appendChild(img);
-          cutoutLayer.appendChild(wrapper);
-
-          const poly = document.createElementNS(SVG_NS, "polygon");
-          poly.setAttribute("class", "item-hit");
-          poly.setAttribute("points", obj.points.map(([x, y]) => `${x},${y}`).join(" "));
-
-          const card = document.createElement("button");
-          card.type = "button"; card.className = "quick-card";
-          card.innerHTML = `<span class="quick-icon">${obj.icon}</span><div><span class="quick-code">${obj.num} · ${obj.label}</span><span class="quick-label">${obj.topic}</span></div>`;
-
-          const enter = e => {
-            wrapper.classList.add("is-hovered"); card.classList.add("is-synced");
-            if (PROFESSOR_REACTIONS[obj.key]) showProfessorBubble(PROFESSOR_REACTIONS[obj.key], `${obj.label} · 클릭 시 상세 안내`, "reaction", 0);
-            if (e && hoverTag) {
-              hoverTag.innerHTML = `<span class="hover-item-name">${obj.label}</span><span class="hover-topic-text">${obj.topic}</span>`;
-              positionHoverTag(e);
-              hoverTag.classList.add("visible");
-            }
-          };
-          const leave = () => { wrapper.classList.remove("is-hovered"); card.classList.remove("is-synced"); hoverTag.classList.remove("visible"); hideReactionBubble(); };
-
-          poly.addEventListener("mouseenter", enter);
-          poly.addEventListener("mousemove", scheduleHoverTag);
-          poly.addEventListener("mouseleave", leave);
-          poly.addEventListener("click", () => openModal(obj.key));
-
-          card.addEventListener("mouseenter", () => enter(null));
-          card.addEventListener("mouseleave", leave);
-          card.addEventListener("click", () => openModal(obj.key));
-
-          hotspotSvg.appendChild(poly);
-          quickGrid.appendChild(card);
-        });
-      }
-
-      if (playIntroVideoBtn) playIntroVideoBtn.addEventListener("click", () => { videoModal.classList.add("open"); introVideo.currentTime = 0; introVideo.play().catch(()=>{}); });
-      if (videoModalClose) videoModalClose.addEventListener("click", () => { videoModal.classList.remove("open"); introVideo.pause(); });
-      if (modalClose) modalClose.addEventListener("click", () => modalBackdrop.classList.remove("open"));
-      if (modalBackdrop) modalBackdrop.addEventListener("click", e => { if (e.target === modalBackdrop) modalBackdrop.classList.remove("open"); });
-
-      buildInteractiveObjects();
-      if (new URLSearchParams(location.search).get("stage") === "2") {
-        window.goToStage(2, false);
-      }
-      armVideoEndWatchdog();
-      syncDirectoryFromGoogleSheet();
-      syncPromoFromGoogleSheet();
-    })();
-  </script>
-</body>
-</html>
+            <div class="promo-note">※ 본 조회 결과는 「교원인사 운영요령」 최소 근무연수 기준 참고용이며, 실제 심사 일정과 경력 인정 연수는 교원인사위원회 및 학과 행정실
