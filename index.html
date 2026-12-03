@@ -667,6 +667,261 @@
       border-radius: 999px;
       white-space: nowrap;
     }
+
+    /* 국내·외 출장 전용 UI */
+    .travel-choice-box {
+      background: linear-gradient(135deg, #f3faf6 0%, #eaf5ef 100%);
+      border: 1.5px solid #bfe0ce;
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .travel-choice-q {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-main);
+      margin-bottom: 6px;
+    }
+    .travel-choice-sub {
+      font-size: 13px;
+      color: var(--ink-sub);
+      margin-bottom: 20px;
+    }
+    .travel-choice-btns {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .travel-dest-btn {
+      min-width: 170px;
+      padding: 14px 24px;
+      border-radius: 14px;
+      border: 1.5px solid #9fd4ba;
+      background: #ffffff;
+      color: var(--ink-main);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(24, 50, 40, 0.06);
+    }
+    .travel-dest-btn.domestic {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #ffffff;
+    }
+    .travel-dest-btn.domestic:hover {
+      background: #256649;
+    }
+    .travel-dest-btn.overseas:hover {
+      background: #f6fbf8;
+      border-color: var(--accent-green);
+    }
+
+    .travel-caution-modal {
+      background: #fffdf5;
+      border: 1.5px solid #f59e0b;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 28px rgba(146, 64, 14, 0.12);
+    }
+    .travel-caution-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .travel-caution-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #92400e;
+      background: #fef3c7;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .travel-caution-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #78350f;
+      margin-bottom: 10px;
+    }
+    .travel-caution-list {
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: #1e293b;
+      margin-bottom: 16px;
+    }
+    .travel-caution-list li {
+      margin-bottom: 4px;
+    }
+    .travel-caution-list li:last-child {
+      margin-bottom: 0;
+    }
+    .travel-action-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .travel-btn-secondary {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .travel-btn-primary {
+      border: none;
+      background: var(--accent-green);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 9px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .travel-btn-primary:hover {
+      background: #256649;
+    }
+
+    .travel-guide-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #f3faf6;
+      border: 1px solid #cde3d6;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+    }
+    .travel-path-code {
+      font-weight: 800;
+      color: var(--accent-green);
+    }
+    .travel-step-card {
+      background: #ffffff;
+      border: 1px solid #dcebe2;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .travel-step-head {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink-main);
+      margin-bottom: 8px;
+    }
+
+    /* 캡처 양식 + 포커스 박스 + 주석 오버레이 */
+    .form-capture-stage {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f8fafc;
+      margin-top: 8px;
+    }
+    .form-capture-top {
+      background: #e2e8f0;
+      color: #1e293b;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    .form-capture-row {
+      display: grid;
+      grid-template-columns: 118px 1.15fr 1fr;
+      align-items: center;
+      border-bottom: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .form-capture-row:last-child {
+      border-bottom: none;
+    }
+    @media (max-width: 760px) {
+      .form-capture-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    .form-cap-label {
+      padding: 10px 12px;
+      background: #f1f5f9;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #1e293b;
+      border-right: 1px solid #e2e8f0;
+    }
+    .form-cap-field {
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: #0f172a;
+    }
+    .focus-box-blue {
+      border: 2px solid #0284c7;
+      background: #f0f9ff;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .focus-box-green {
+      border: 2px solid #2f7d5b;
+      background: #f0fdf4;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cap-mock-input {
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-size: 12px;
+      color: #0f172a;
+    }
+    .form-cap-note {
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.55;
+      background: #fafdfb;
+      border-left: 1px solid #e2e8f0;
+    }
+    .note-blue {
+      color: #0369a1;
+      font-weight: 700;
+    }
+    .note-green {
+      color: #166534;
+      font-weight: 700;
+    }
+    .sub-bullet-list {
+      margin-left: 18px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #1e293b;
+    }
   </style>
 </head>
 <body>
@@ -760,6 +1015,7 @@
       <ul id="modal-list" class="modal-list"></ul>
       <div id="directory-container" style="display:none; margin-top: 8px;"></div>
       <div id="promotion-container" style="display:none; margin-top: 8px;"></div>
+      <div id="travel-container" style="display:none; margin-top: 8px;"></div>
     </div>
   </div>
 
@@ -769,6 +1025,7 @@
       const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1tySobCvvl3wSHJpIpUuqGClPMeiDFVjqk72MlTInZLM/export?format=csv&gid=0";
       const PROMO_SHEET_EDIT_URL = "https://docs.google.com/spreadsheets/d/1tySobCvvl3wSHJpIpUuqGClPMeiDFVjqk72MlTInZLM/edit?gid=220254082#gid=220254082";
       const PROMO_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1tySobCvvl3wSHJpIpUuqGClPMeiDFVjqk72MlTInZLM/export?format=csv&gid=220254082";
+      const TRAVEL_SHEET_EDIT_URL = "https://docs.google.com/spreadsheets/d/1tySobCvvl3wSHJpIpUuqGClPMeiDFVjqk72MlTInZLM/edit?gid=1570470109#gid=1570470109";
 
       const FALLBACK_DIRECTORY_ROWS = [
         { category: "교원", name: "강석주", engName: "Seok Ju Kang", rank: "교수", office: "113동 301호", email: "sjkang@unist.ac.kr", ext: "3021", task: "배터리 센서 폴리머/유기합성" },
@@ -872,6 +1129,50 @@
         { no: "15", name: "Chem", note: "2019년 5월추가" }
       ];
 
+      /* 국내·외출장 시트(gid=1570470109) 기준 국내출장 데이터 */
+      const DOMESTIC_TRAVEL_DATA = {
+        cautions: [
+          "사전 신청이 원칙이므로, 출장일 이후 신청하는 경우 사유서 필수 첨부",
+          "주말, 공휴일 출장의 경우 출장 일정에 대한 증빙 필수 첨부",
+          "2일 이상의 출장인 경우, 비고 란에 일자별 일정 기입 필요"
+        ],
+        path: "Portal > 인사급여 > 출장/외부강의/타업행위 > 국내출장/외부강의 신청 탭",
+        step1: "1. 신청 버튼 클릭",
+        step2Title: "2. 내용 작성",
+        fieldNotes: [
+          {
+            label: "* 출장유형",
+            fieldHtml: `<span class="focus-box-blue"><span class="cap-mock-input">관외출장 ▾</span></span>`,
+            noteHtml: `<span class="note-blue">· 관내출장: 울산 내 출장</span><br/><span class="note-blue">· 관외출장: 울산 이외 타지역 출장</span>`
+          },
+          {
+            label: "* 출장기간",
+            fieldHtml: `<span class="focus-box-green"><span class="cap-mock-input">2025.07.29</span> ~ <span class="cap-mock-input">2025.07.29</span> <label><input type="checkbox" disabled /> 중복출장 사유</label> <span class="cap-mock-input" style="min-width:86px;">&nbsp;</span></span>`,
+            noteHtml: `<span class="note-green">· 2일 이상의 출장인 경우, 비고 란에 일자별 일정 기입 필요</span>`
+          },
+          {
+            label: "* 출장지",
+            fieldHtml: `<span class="cap-mock-input">부산</span> <label><input type="checkbox" disabled /> 공용차량이용</label> <span class="focus-box-blue"><label><input type="checkbox" checked disabled /> 자차이용</label> <span style="font-size:11.5px;">자차이용사유</span> <span class="cap-mock-input" style="min-width:74px;">&nbsp;</span></span>`,
+            noteHtml: `<span class="note-blue">· 자차이용 시 반드시 자차이용 체크</span>`
+          },
+          {
+            label: "* 출장기관",
+            fieldHtml: `<span class="cap-mock-input">부산대학교</span> <span class="focus-box-blue"><label><input type="checkbox" disabled /> 학회출장</label></span>`,
+            noteHtml: `<span class="note-blue">· 학회 출장 시 학회출장 체크 후 하단 학술행사 정보 입력 필요</span>`
+          },
+          {
+            label: "* 출장목적",
+            fieldHtml: `<span class="cap-mock-input" style="min-width:170px;">연구 협의</span>`,
+            noteHtml: `<span class="note-green">· 출장 재원(교비 / 연구비) 확인 후 작성</span>`
+          }
+        ],
+        fundingBullets: [
+          "1) 교비 출장시 계정 정보는 담당자에게 문의 (정산시 계정 정보 변경 가능)",
+          "2) 연구비 선택 시 UNIST에서 수행하는 과제 중 출장일을 기준으로 본인이 수행(참여)하고 있는 과제가 조회되며 그 중 선택 가능"
+        ],
+        step3: "3. 결재 상신"
+      };
+
       const PROFESSOR_STORY = [
         "어라, 여기가 드디어 내 연구실인가?! 막 부임한 차세대 교수입니다. 반갑습니다!",
         "어제까지만 해도 실험실 랩코트 입고 시약 나르던 차세대 박사였는데… 오늘부터 교수라니 아직 실감이 안 나네요.",
@@ -929,11 +1230,8 @@
         clock: {
           tag: "02 · 국내·외 출장",
           title: "시계 — 국내·외 출장",
-          desc: "학술대회 참석, 공동연구, 현장 조사 등을 위한 국내출장 및 국외출장 신청·복명·정산 절차를 정리했습니다.",
-          points: [
-            "출발 전 반드시 사전 출장 신청(품의)을 결재 완료해야 하며, 국외출장은 사유별 사전 승인 기한을 준수하세요.",
-            "귀국 후 기한 내에 출장 결과보고서(복명서)와 영수증 등 증빙 서류를 제출하고 정산합니다."
-          ]
+          desc: "출장 지역을 선택해 국내출장 유의사항과 포털 신청 절차를 확인하세요.",
+          points: []
         },
         calendar: {
           tag: "03 · 승진·재임용·정년보장",
@@ -1003,6 +1301,7 @@
       const modalList = document.getElementById("modal-list");
       const directoryContainer = document.getElementById("directory-container");
       const promotionContainer = document.getElementById("promotion-container");
+      const travelContainer = document.getElementById("travel-container");
 
       const SVG_NS = "http://www.w3.org/2000/svg";
       let rafId = null;
@@ -1018,611 +1317,4 @@
       let currentDirQuery = "";
 
       let promoDataMap = JSON.parse(JSON.stringify(FALLBACK_PROMO_DATA));
-      let highIfJournals = [...FALLBACK_HIGH_IF_JOURNALS];
-      let promoSyncStatus = "구글 시트 연동 데이터 표시 중";
-      let promoFetchStarted = false;
-      let currentPromoTab = "부교수 승진";
-
-      function armVideoEndWatchdog() {
-        if (window.__splashTimer) clearTimeout(window.__splashTimer);
-        if (window.__splashDone || !splashVideo) return;
-        const d = splashVideo.duration;
-        if (typeof d === "number" && Number.isFinite(d) && d > 0) {
-          const leftMs = Math.max(150, (d - (splashVideo.currentTime || 0) + 0.2) * 1000);
-          window.__splashTimer = setTimeout(() => window.goToStage(1), leftMs);
-        }
-      }
-
-      if (splashVideo) {
-        splashVideo.addEventListener("loadedmetadata", armVideoEndWatchdog);
-        splashVideo.addEventListener("play", armVideoEndWatchdog);
-        splashVideo.addEventListener("ended", () => window.goToStage(1));
-        splashVideo.addEventListener("timeupdate", () => {
-          if (window.__splashDone) return;
-          const d = splashVideo.duration;
-          if (typeof d === "number" && Number.isFinite(d) && d > 0 && splashVideo.currentTime >= d - 0.25) {
-            window.goToStage(1);
-          }
-        });
-      }
-
-      if (splashMuteBtn && splashVideo) {
-        splashMuteBtn.addEventListener("click", () => {
-          splashVideo.muted = !splashVideo.muted;
-          splashMuteBtn.textContent = splashVideo.muted ? "🔇 소리 켜기" : "🔊 소리 끄기";
-        });
-      }
-
-      function parseCSV(text) {
-        const rows = []; let row = []; let cell = ""; let inQuotes = false;
-        for (let i = 0; i < text.length; i++) {
-          const ch = text[i]; const next = text[i + 1];
-          if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; }
-          else if (ch === '"') { inQuotes = !inQuotes; }
-          else if (ch === "," && !inQuotes) { row.push(cell.trim()); cell = ""; }
-          else if ((ch === "\n" || (ch === "\r" && next === "\n")) && !inQuotes) {
-            if (ch === "\r") i++;
-            row.push(cell.trim());
-            if (row.some(v => v !== "")) rows.push(row);
-            row = []; cell = "";
-          } else { cell += ch; }
-        }
-        if (cell.length > 0 || row.length > 0) {
-          row.push(cell.trim());
-          if (row.some(v => v !== "")) rows.push(row);
-        }
-        return rows;
-      }
-
-      async function syncDirectoryFromGoogleSheet() {
-        if (dirFetchStarted) return;
-        dirFetchStarted = true;
-        try {
-          const res = await fetch(GOOGLE_SHEET_CSV_URL, { cache: "no-store" });
-          if (!res.ok) throw new Error();
-          const csvText = await res.text();
-          const parsed = parseCSV(csvText);
-          const headerIdx = parsed.findIndex(r => r[0] === "구분" && r[1] === "이름");
-          if (headerIdx === -1) throw new Error();
-          const loaded = parsed.slice(headerIdx + 1).filter(cols => cols[0] && cols[1]).map(cols => ({
-            category: cols[0] || "기타",
-            name: cols[1] || "-",
-            engName: (cols[2] || "").trim(),
-            rank: (cols[3] || "-").trim(),
-            office: (cols[4] || "-").trim(),
-            email: (cols[5] || "").trim(),
-            ext: (cols[6] || "-").trim(),
-            task: (cols[7] || "-").split(/\r?\n/).map(s => s.trim()).filter(Boolean).join(" / ") || "-"
-          }));
-          if (loaded.length > 0) {
-            directoryRows = loaded;
-            directorySyncStatus = "구글 시트 실시간 연동 완료";
-            if (directoryContainer.style.display === "block") updateDirectoryTableOnly();
-          }
-        } catch (_) {
-          directorySyncStatus = "구글 시트 연동 데이터 표시 중";
-        }
-      }
-
-      async function syncPromoFromGoogleSheet() {
-        if (promoFetchStarted) return;
-        promoFetchStarted = true;
-        try {
-          const res = await fetch(PROMO_SHEET_CSV_URL, { cache: "no-store" });
-          if (!res.ok) throw new Error();
-          const csvText = await res.text();
-          const parsed = parseCSV(csvText);
-          const headerIdx = parsed.findIndex(r => r[0] === "구분" && r[1] && r[1].includes("재임용"));
-          if (headerIdx === -1) throw new Error();
-          const headers = parsed[headerIdx];
-          const updated = {};
-          for (let c = 1; c < headers.length; c++) {
-            const cat = (headers[c] || "").trim();
-            if (!cat) continue;
-            updated[cat] = {};
-          }
-          for (let r = headerIdx + 1; r < parsed.length; r++) {
-            const row = parsed[r];
-            const rowKey = (row[0] || "").replace(/\s+/g, " ").trim();
-            if (!rowKey || rowKey.startsWith("･") || rowKey.startsWith("※") || rowKey.startsWith("<")) break;
-            const normKey = rowKey.startsWith("평가사항") ? "평가사항" : rowKey;
-            for (let c = 1; c < headers.length; c++) {
-              const cat = (headers[c] || "").trim();
-              if (cat && updated[cat]) {
-                updated[cat][normKey] = (row[c] || "-").trim();
-              }
-            }
-          }
-          if (Object.keys(updated).length > 0) {
-            promoDataMap = updated;
-          }
-
-          /* <별첨1> High IF 저널 목록 행 파싱 */
-          const journalTitleIdx = parsed.findIndex(r => (r[0] || "").includes("High IF 저널 목록"));
-          if (journalTitleIdx !== -1) {
-            const parsedJournals = [];
-            for (let r = journalTitleIdx + 1; r < parsed.length; r++) {
-              const row = parsed[r];
-              const col0 = (row[0] || "").trim();
-              const col1 = (row[1] || "").trim();
-              const col2 = (row[2] || "").trim();
-              if (col0 === "순번" || !col0 || !col1) continue;
-              if (!/^\d+$/.test(col0)) break;
-              parsedJournals.push({ no: col0, name: col1, note: col2 });
-            }
-            if (parsedJournals.length > 0) {
-              highIfJournals = parsedJournals;
-            }
-          }
-
-          promoSyncStatus = "구글 시트 실시간 연동 완료";
-          if (promotionContainer.style.display === "block") {
-            renderPromoDetailOnly();
-            renderHighIfJournalList();
-          }
-        } catch (_) {
-          promoSyncStatus = "구글 시트 연동 데이터 표시 중";
-        }
-      }
-
-      function escapeHtml(str) {
-        return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-      }
-
-      function updateDirectoryTableOnly() {
-        const counts = {
-          교원: directoryRows.filter(r => r.category === "교원").length,
-          행정실: directoryRows.filter(r => r.category === "행정실").length,
-          기타: directoryRows.filter(r => r.category === "기타").length
-        };
-        const q = currentDirQuery.trim().toLowerCase();
-        const filtered = directoryRows.filter(item => {
-          const matchCat = item.category === currentDirCategory;
-          const matchText = !q || item.name.toLowerCase().includes(q) || item.engName.toLowerCase().includes(q) ||
-            item.rank.toLowerCase().includes(q) || item.office.toLowerCase().includes(q) ||
-            item.email.toLowerCase().includes(q) || item.ext.toLowerCase().includes(q) || item.task.toLowerCase().includes(q);
-          return matchCat && matchText;
-        });
-
-        const lastColHeader = currentDirCategory === "교원" ? "연구분야" : "담당업무";
-
-        directoryContainer.querySelectorAll(".dir-tab").forEach(btn => {
-          const cat = btn.dataset.cat;
-          btn.classList.toggle("active", cat === currentDirCategory);
-          btn.textContent = `${cat} (${counts[cat] ?? 0})`;
-        });
-
-        const searchInput = document.getElementById("dir-search-input");
-        if (searchInput) {
-          searchInput.placeholder = `이름, 내선, ${lastColHeader} 검색...`;
-        }
-
-        const countLabel = document.getElementById("dir-count-label");
-        if (countLabel) {
-          countLabel.innerHTML = `표시 중: <strong>${filtered.length}건</strong> · ${escapeHtml(directorySyncStatus)}`;
-        }
-
-        const lastTh = document.getElementById("dir-last-th");
-        if (lastTh) {
-          lastTh.textContent = lastColHeader;
-        }
-
-        const tbody = document.getElementById("dir-tbody");
-        if (tbody) {
-          tbody.innerHTML = filtered.length > 0 ? filtered.map(r => {
-            const badgeClass = r.category === "행정실" ? "staff" : r.category === "기타" ? "etc" : "";
-            const nameDisplay = r.engName ? `<strong>${escapeHtml(r.name)}</strong><br/><span style="font-size:11px; color:#64748b;">${escapeHtml(r.engName)}</span>` : `<strong>${escapeHtml(r.name)}</strong>`;
-            const mailDisplay = r.email ? `<a href="mailto:${escapeHtml(r.email)}">${escapeHtml(r.email)}</a>` : "-";
-            const extDisplay = r.ext && r.ext !== "-" ? `<strong>052-217-${escapeHtml(r.ext)}</strong>` : "-";
-            return `<tr><td class="col-cat"><span class="dir-badge ${badgeClass}">${escapeHtml(r.category)}</span></td><td class="col-nowrap">${nameDisplay}</td><td class="col-nowrap">${escapeHtml(r.rank)}</td><td class="col-office">${escapeHtml(r.office)}</td><td class="col-ext">${extDisplay}</td><td>${mailDisplay}</td><td>${escapeHtml(r.task)}</td></tr>`;
-          }).join("") : `<tr><td colspan="7" style="text-align:center; padding:24px;">검색 결과가 없습니다.</td></tr>`;
-        }
-      }
-
-      function renderDirectoryUI() {
-        const categories = ["교원", "행정실", "기타"];
-        const tabsHtml = categories.map(cat => `<button type="button" class="dir-tab" data-cat="${cat}">${cat}</button>`).join("");
-
-        directoryContainer.innerHTML = `
-          <div class="dir-toolbar">
-            <div class="dir-tabs">${tabsHtml}</div>
-            <input type="search" class="dir-search" id="dir-search-input" placeholder="이름, 내선, 연구분야 검색..." value="${escapeHtml(currentDirQuery)}" />
-          </div>
-          <div class="dir-meta-bar">
-            <span id="dir-count-label"></span>
-            <a href="${GOOGLE_SHEET_EDIT_URL}" target="_blank" style="color:var(--accent-green); font-weight:700; text-decoration:none;">원본 구글 시트 열기 ↗</a>
-          </div>
-          <div class="dir-table-wrap">
-            <table class="dir-table">
-              <thead><tr><th>구분</th><th>이름</th><th>직급</th><th>오피스</th><th>내선번호</th><th>메일</th><th id="dir-last-th">연구분야</th></tr></thead>
-              <tbody id="dir-tbody"></tbody>
-            </table>
-          </div>
-        `;
-
-        directoryContainer.querySelectorAll(".dir-tab").forEach(btn => {
-          btn.addEventListener("click", () => { currentDirCategory = btn.dataset.cat; updateDirectoryTableOnly(); });
-        });
-
-        const searchInput = document.getElementById("dir-search-input");
-        if (searchInput) {
-          searchInput.addEventListener("input", e => {
-            currentDirQuery = e.target.value;
-            updateDirectoryTableOnly();
-          });
-        }
-
-        updateDirectoryTableOnly();
-      }
-
-      /* 승진·재임용·정년보장 날짜 계산 도우미 */
-      function addYearsToDate(dateStr, years) {
-        const parts = dateStr.split("-").map(Number);
-        if (parts.length !== 3 || parts.some(isNaN)) return null;
-        const d = new Date(parts[0] + years, parts[1] - 1, parts[2]);
-        const y = d.getFullYear();
-        const m = String(d.getMonth() + 1).padStart(2, "0");
-        const day = String(d.getDate()).padStart(2, "0");
-        return `${y}.${m}.${day}.`;
-      }
-
-      function getNextAppointmentWindow(dateStr, years) {
-        const parts = dateStr.split("-").map(Number);
-        if (parts.length !== 3 || parts.some(isNaN)) return "-";
-        const target = new Date(parts[0] + years, parts[1] - 1, parts[2]);
-        const y = target.getFullYear();
-        const mar1 = new Date(y, 2, 1);
-        const sep1 = new Date(y, 8, 1);
-        if (target <= mar1) return `${y}년 3월 1일자 임용 대상`;
-        if (target <= sep1) return `${y}년 9월 1일자 임용 대상`;
-        return `${y + 1}년 3월 1일자 임용 대상`;
-      }
-
-      function updatePromotionCalcResult() {
-        const dateInput = document.getElementById("promo-hire-date");
-        const rankSelect = document.getElementById("promo-init-rank");
-        const creditSelect = document.getElementById("promo-credit-years");
-        const resultGrid = document.getElementById("promo-result-grid");
-        if (!dateInput || !rankSelect || !creditSelect || !resultGrid) return;
-
-        const hireDate = dateInput.value;
-        const initRank = rankSelect.value;
-        const creditYears = Number(creditSelect.value || 0);
-
-        if (!hireDate) {
-          resultGrid.innerHTML = `<div class="promo-result-card" style="grid-column: 1 / -1; text-align:center; color:#64748b;">임용일을 선택하면 부교수 승진·정년보장·교수 승진 기준이 표시됩니다.</div>`;
-          return;
-        }
-
-        const assocYears = initRank === "assistant" ? Math.max(1, 4 - creditYears) : 0;
-        const assocDate = initRank === "assistant" ? addYearsToDate(hireDate, assocYears) : "해당 없음 (부교수 임용)";
-        const assocWindow = initRank === "assistant" ? getNextAppointmentWindow(hireDate, assocYears) : "임용 시 부교수 직급";
-
-        const tenureDeadline = addYearsToDate(hireDate, 7);
-
-        resultGrid.innerHTML = `
-          <div class="promo-result-card">
-            <div class="promo-res-label">① 부교수 승진 최소연수 충족</div>
-            <div class="promo-res-date">${assocDate}</div>
-            <div class="promo-res-sub">${initRank === "assistant" ? `조교수 ${assocYears}년 경과 (${assocWindow})<br/>※ 학과 L1급 3편 이상 필요` : "부교수 신규임용자로 해당 없음"}</div>
-          </div>
-          <div class="promo-result-card">
-            <div class="promo-res-label">② 정년보장(Tenure) 심사 시기</div>
-            <div class="promo-res-date">~ ${tenureDeadline} 이내</div>
-            <div class="promo-res-sub">신규임용 후 7년 이내 심사 대상<br/>※ 학과 High IF급 4편 이상 필요</div>
-          </div>
-          <div class="promo-result-card">
-            <div class="promo-res-label">③ 교수 승진 최소연수 충족</div>
-            <div class="promo-res-date">정년보장 기준일 +2년</div>
-            <div class="promo-res-sub">정년보장 후 2년 이상 경과한 자<br/>※ 부교수 이후 High IF급 5편 이상 필요</div>
-          </div>
-        `;
-      }
-
-      function renderPromoDetailOnly() {
-        const tabsWrap = document.getElementById("promo-tabs-wrap");
-        const detailWrap = document.getElementById("promo-detail-wrap");
-        if (!tabsWrap || !detailWrap) return;
-
-        const cats = Object.keys(promoDataMap);
-        if (!cats.includes(currentPromoTab) && cats.length > 0) {
-          currentPromoTab = cats[0];
-        }
-
-        tabsWrap.innerHTML = cats.map(cat => `<button type="button" class="dir-tab ${currentPromoTab === cat ? "active" : ""}" data-pcat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`).join("");
-        tabsWrap.querySelectorAll(".dir-tab").forEach(btn => {
-          btn.addEventListener("click", () => {
-            currentPromoTab = btn.dataset.pcat;
-            renderPromoDetailOnly();
-          });
-        });
-
-        const item = promoDataMap[currentPromoTab] || {};
-        const fields = ["기준", "대상", "업적기준", "평가사항", "제출서류"];
-        detailWrap.innerHTML = fields.map(k => `
-          <div class="promo-detail-row">
-            <div class="promo-detail-key">${escapeHtml(k)}</div>
-            <div class="promo-detail-val">${escapeHtml(item[k] || "-")}</div>
-          </div>
-        `).join("");
-      }
-
-      function renderHighIfJournalList() {
-        const gridEl = document.getElementById("high-if-journal-grid");
-        if (!gridEl) return;
-        gridEl.innerHTML = highIfJournals.map(j => `
-          <div class="journal-item">
-            <div class="journal-left">
-              <span class="journal-num">${escapeHtml(j.no)}</span>
-              <span class="journal-name">${escapeHtml(j.name)}</span>
-            </div>
-            ${j.note ? `<span class="journal-note">${escapeHtml(j.note)}</span>` : ""}
-          </div>
-        `).join("");
-      }
-
-      function renderPromotionUI() {
-        promotionContainer.innerHTML = `
-          <div class="promo-calc-box">
-            <div class="promo-calc-head">
-              <span class="promo-calc-title">📅 나의 승진·정년보장 가능 시점 조회기</span>
-              <a href="${PROMO_SHEET_EDIT_URL}" target="_blank" style="font-size:12px; color:var(--accent-green); font-weight:700; text-decoration:none;">원본 구글 시트 열기 ↗</a>
-            </div>
-            <div class="promo-calc-controls">
-              <div class="promo-field">
-                <label for="promo-hire-date">UNIST 최초 임용일</label>
-                <input type="date" id="promo-hire-date" value="2027-03-01" />
-              </div>
-              <div class="promo-field">
-                <label for="promo-init-rank">최초 임용 직급</label>
-                <select id="promo-init-rank">
-                  <option value="assistant" selected>조교수 신규임용</option>
-                  <option value="associate">부교수 신규임용</option>
-                </select>
-              </div>
-              <div class="promo-field">
-                <label for="promo-credit-years">임용 전 경력 인정 단축 연수</label>
-                <select id="promo-credit-years">
-                  <option value="0" selected>0년 (단축 없음)</option>
-                  <option value="1">1년 단축 인정</option>
-                  <option value="2">2년 단축 인정</option>
-                  <option value="3">3년 단축 인정 (본교 최소 1년 경과 필수)</option>
-                </select>
-              </div>
-            </div>
-            <div class="promo-result-grid" id="promo-result-grid"></div>
-            <div class="promo-note">※ 본 조회 결과는 「교원인사 운영요령」 최소 근무연수 기준 참고용이며, 실제 심사 일정과 경력 인정 연수는 교원인사위원회 및 학과 행정실(노혜지, 내선 3548) 안내를 따릅니다.</div>
-          </div>
-
-          <div class="dir-toolbar" style="margin-top: 6px;">
-            <div class="dir-tabs" id="promo-tabs-wrap"></div>
-            <span style="font-size:12px; color:var(--ink-sub);">${escapeHtml(promoSyncStatus)}</span>
-          </div>
-          <div class="promo-detail-card" id="promo-detail-wrap"></div>
-
-          <div class="promo-req-box">
-            <div class="promo-req-title"><span>📌 직급별 승진·정년보장·재임용 학과 최소 요구조건 요약</span></div>
-            <table class="promo-req-table">
-              <thead>
-                <tr>
-                  <th>구분</th>
-                  <th>학과 최소 요구조건 (주/교신저자, 제1저자 지도학생 기준)</th>
-                  <th>평가기간 및 비고</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>재임용</strong></td>
-                  <td>연평균 SCI급 논문 1편 이상 &amp; 강의평가 학과평균 이상 또는 3.7 이상 (대학원 3.9 이상)</td>
-                  <td>현 계약기간 시작일 이후 (본부 기준과 동일)</td>
-                </tr>
-                <tr>
-                  <td><strong>부교수 승진</strong></td>
-                  <td><strong>L1급(상위 7%) 3편 이상</strong></td>
-                  <td>임용 이후 실적 기준 / Review paper 제외</td>
-                </tr>
-                <tr>
-                  <td><strong>정년보장 임용</strong></td>
-                  <td><strong>High IF급 4편 이상</strong></td>
-                  <td>임용 이후 재임기간 전체 / Review paper 제외</td>
-                </tr>
-                <tr>
-                  <td><strong>교수 승진</strong></td>
-                  <td><strong>High IF급 5편 이상</strong></td>
-                  <td>부교수 이후 실적 기준 / Review paper 제외</td>
-                </tr>
-              </tbody>
-            </table>
-            <div class="promo-note">※ 학과 교원인사 운영 기준의 실적 최소기준은 심사 대상자 자격 요건일 뿐, 심사 합격을 보장하지 않습니다.</div>
-          </div>
-
-          <div class="promo-req-box">
-            <div class="promo-req-title">
-              <span>📌 &lt;별첨1&gt; 학과 High IF 저널 목록 (총 ${highIfJournals.length}종)</span>
-              <span style="font-size:11.5px; font-weight:600; color:var(--ink-sub);">주/교신저자, 제1저자 지도학생 기준 · Review paper 제외</span>
-            </div>
-            <div class="journal-grid" id="high-if-journal-grid"></div>
-          </div>
-        `;
-
-        document.getElementById("promo-hire-date").addEventListener("change", updatePromotionCalcResult);
-        document.getElementById("promo-init-rank").addEventListener("change", updatePromotionCalcResult);
-        document.getElementById("promo-credit-years").addEventListener("change", updatePromotionCalcResult);
-
-        updatePromotionCalcResult();
-        renderPromoDetailOnly();
-        renderHighIfJournalList();
-      }
-
-      function showProfessorBubble(text, hintText, mode = "story", durationMs = 0) {
-        if (!profBubble) return;
-        profLine.textContent = text;
-        profStepHint.textContent = hintText;
-        bubbleMode = mode;
-        profBubble.classList.add("visible");
-        if (bubbleTimer) clearTimeout(bubbleTimer);
-        if (durationMs > 0) {
-          bubbleTimer = setTimeout(() => { profBubble.classList.remove("visible"); bubbleMode = "idle"; }, durationMs);
-        }
-      }
-
-      window.__startOfficeStory = function() {
-        storyIndex = 0;
-        setTimeout(() => showProfessorBubble(PROFESSOR_STORY[0], `스토리 1 / ${PROFESSOR_STORY.length} · 교수님 클릭 시 다음 ▶`, "story", 7500), 280);
-      };
-
-      function hideReactionBubble() {
-        if (bubbleMode === "reaction" && profBubble) {
-          if (bubbleTimer) clearTimeout(bubbleTimer);
-          profBubble.classList.remove("visible");
-          bubbleMode = "idle";
-        }
-      }
-
-      function positionHoverTag(e) {
-        if (!officeFrame || !hoverTag || !e) return;
-        const rect = officeFrame.getBoundingClientRect();
-        const rawX = e.clientX - rect.left;
-        const rawY = e.clientY - rect.top;
-        const clampedX = Math.max(95, Math.min(rect.width - 95, rawX));
-        const clampedY = Math.max(56, Math.min(rect.height - 16, rawY));
-        hoverTag.style.left = `${Math.round(clampedX)}px`;
-        hoverTag.style.top = `${Math.round(clampedY)}px`;
-      }
-
-      function scheduleHoverTag(e) {
-        latestPointer = { clientX: e.clientX, clientY: e.clientY };
-        if (rafId !== null) return;
-        rafId = requestAnimationFrame(() => {
-          rafId = null;
-          if (!latestPointer) return;
-          positionHoverTag(latestPointer);
-        });
-      }
-
-      function openModal(key) {
-        const info = GUIDE_DATA[key];
-        if (!info) return;
-        hideReactionBubble();
-        if (hoverTag) hoverTag.classList.remove("visible");
-        modalTag.textContent = info.tag;
-        modalTitle.textContent = info.title;
-        modalDesc.textContent = info.desc;
-
-        if (key === "phone") {
-          modalCard.classList.add("wide");
-          modalList.style.display = "none";
-          promotionContainer.style.display = "none";
-          directoryContainer.style.display = "block";
-          currentDirCategory = "교원"; currentDirQuery = "";
-          renderDirectoryUI();
-          syncDirectoryFromGoogleSheet();
-        } else if (key === "calendar") {
-          modalCard.classList.add("wide");
-          modalList.style.display = "none";
-          directoryContainer.style.display = "none";
-          promotionContainer.style.display = "block";
-          currentPromoTab = "부교수 승진";
-          renderPromotionUI();
-          syncPromoFromGoogleSheet();
-        } else {
-          modalCard.classList.remove("wide");
-          modalList.style.display = "block";
-          directoryContainer.style.display = "none";
-          promotionContainer.style.display = "none";
-          modalList.innerHTML = info.points.map(pt => `<li>${pt}</li>`).join("");
-        }
-        modalBackdrop.classList.add("open");
-      }
-
-      function buildInteractiveObjects() {
-        if (!cutoutLayer || !hotspotSvg || !quickGrid) return;
-        const bgSrc = officeBg.getAttribute("src") || "office.png";
-
-        /* 교수님 캐릭터 */
-        const profClip = PROFESSOR_CHAR.points.map(([x, y]) => `${x}% ${y}%`).join(", ");
-        const profWrapper = document.createElement("div");
-        profWrapper.className = "cutout-wrapper";
-        const profImg = document.createElement("img");
-        profImg.className = "cutout-img"; profImg.src = bgSrc;
-        profImg.style.clipPath = `polygon(${profClip})`;
-        profWrapper.appendChild(profImg);
-        cutoutLayer.appendChild(profWrapper);
-
-        const profPoly = document.createElementNS(SVG_NS, "polygon");
-        profPoly.setAttribute("class", "item-hit");
-        profPoly.setAttribute("points", PROFESSOR_CHAR.points.map(([x, y]) => `${x},${y}`).join(" "));
-        profPoly.addEventListener("mouseenter", e => {
-          profWrapper.classList.add("is-hovered");
-          hoverTag.innerHTML = `<span class="hover-item-name">${PROFESSOR_CHAR.label}</span><span class="hover-topic-text">${PROFESSOR_CHAR.topic}</span>`;
-          positionHoverTag(e);
-          hoverTag.classList.add("visible");
-        });
-        profPoly.addEventListener("mousemove", scheduleHoverTag);
-        profPoly.addEventListener("mouseleave", () => { profWrapper.classList.remove("is-hovered"); hoverTag.classList.remove("visible"); });
-        profPoly.addEventListener("click", () => {
-          storyIndex = (storyIndex + 1) % PROFESSOR_STORY.length;
-          showProfessorBubble(PROFESSOR_STORY[storyIndex], `스토리 ${storyIndex + 1} / ${PROFESSOR_STORY.length} · 클릭 시 다음 ▶`, "story", 8000);
-        });
-        hotspotSvg.appendChild(profPoly);
-
-        /* 7개 사물 */
-        OBJECTS.forEach(obj => {
-          const clip = obj.points.map(([x, y]) => `${x}% ${y}%`).join(", ");
-          const wrapper = document.createElement("div");
-          wrapper.className = "cutout-wrapper";
-          const img = document.createElement("img");
-          img.className = "cutout-img"; img.src = bgSrc;
-          img.style.clipPath = `polygon(${clip})`;
-          wrapper.appendChild(img);
-          cutoutLayer.appendChild(wrapper);
-
-          const poly = document.createElementNS(SVG_NS, "polygon");
-          poly.setAttribute("class", "item-hit");
-          poly.setAttribute("points", obj.points.map(([x, y]) => `${x},${y}`).join(" "));
-
-          const card = document.createElement("button");
-          card.type = "button"; card.className = "quick-card";
-          card.innerHTML = `<span class="quick-icon">${obj.icon}</span><div><span class="quick-code">${obj.num} · ${obj.label}</span><span class="quick-label">${obj.topic}</span></div>`;
-
-          const enter = e => {
-            wrapper.classList.add("is-hovered"); card.classList.add("is-synced");
-            if (PROFESSOR_REACTIONS[obj.key]) showProfessorBubble(PROFESSOR_REACTIONS[obj.key], `${obj.label} · 클릭 시 상세 안내`, "reaction", 0);
-            if (e && hoverTag) {
-              hoverTag.innerHTML = `<span class="hover-item-name">${obj.label}</span><span class="hover-topic-text">${obj.topic}</span>`;
-              positionHoverTag(e);
-              hoverTag.classList.add("visible");
-            }
-          };
-          const leave = () => { wrapper.classList.remove("is-hovered"); card.classList.remove("is-synced"); hoverTag.classList.remove("visible"); hideReactionBubble(); };
-
-          poly.addEventListener("mouseenter", enter);
-          poly.addEventListener("mousemove", scheduleHoverTag);
-          poly.addEventListener("mouseleave", leave);
-          poly.addEventListener("click", () => openModal(obj.key));
-
-          card.addEventListener("mouseenter", () => enter(null));
-          card.addEventListener("mouseleave", leave);
-          card.addEventListener("click", () => openModal(obj.key));
-
-          hotspotSvg.appendChild(poly);
-          quickGrid.appendChild(card);
-        });
-      }
-
-      if (playIntroVideoBtn) playIntroVideoBtn.addEventListener("click", () => { videoModal.classList.add("open"); introVideo.currentTime = 0; introVideo.play().catch(()=>{}); });
-      if (videoModalClose) videoModalClose.addEventListener("click", () => { videoModal.classList.remove("open"); introVideo.pause(); });
-      if (modalClose) modalClose.addEventListener("click", () => modalBackdrop.classList.remove("open"));
-      if (modalBackdrop) modalBackdrop.addEventListener("click", e => { if (e.target === modalBackdrop) modalBackdrop.classList.remove("open"); });
-
-      buildInteractiveObjects();
-      if (new URLSearchParams(location.search).get("stage") === "2") {
-        window.goToStage(2, false);
-      }
-      armVideoEndWatchdog();
-      syncDirectoryFromGoogleSheet();
-      syncPromoFromGoogleSheet();
-    })();
-  </script>
-</body>
-</html>
+      let highIfJournals = [...FALLBACK_HIGH_IF_
