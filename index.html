@@ -711,6 +711,107 @@
       border-color: var(--accent-green);
     }
 
+    /* 국외출장 사전 심의 안내 UI */
+    .overseas-review-box {
+      background: #f8fbf9;
+      border: 1.5px solid #bfe0ce;
+      border-radius: 16px;
+      padding: 20px 22px;
+      text-align: left;
+    }
+    .overseas-review-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .overseas-review-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #1d5fa7;
+      background: #e8f1fb;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .overseas-review-q {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink-main);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .overseas-criteria-list {
+      background: #ffffff;
+      border: 1px solid #d5e6dc;
+      border-radius: 12px;
+      padding: 14px 16px 14px 30px;
+      font-size: 13px;
+      line-height: 1.72;
+      color: #1e293b;
+      margin-bottom: 16px;
+    }
+    .overseas-criteria-list > li {
+      margin-bottom: 6px;
+    }
+    .overseas-criteria-list > li:last-child {
+      margin-bottom: 0;
+    }
+    .overseas-sub-note {
+      display: block;
+      font-size: 12px;
+      color: #475569;
+      margin-top: 2px;
+      line-height: 1.55;
+    }
+    .overseas-decision-btns {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .overseas-yes-btn {
+      min-width: 150px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 1.5px solid #d97706;
+      background: #fffbeb;
+      color: #92400e;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .overseas-yes-btn:hover {
+      background: #fef3c7;
+    }
+    .overseas-no-btn {
+      min-width: 150px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent-green);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .overseas-no-btn:hover {
+      background: #256649;
+    }
+    .overseas-required-alert {
+      background: #fff7ed;
+      border: 1.5px solid #ea580c;
+      border-radius: 14px;
+      padding: 18px 20px;
+      color: #7c2d12;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
     .travel-caution-modal {
       background: #fffdf5;
       border: 1.5px solid #f59e0b;
@@ -1370,6 +1471,24 @@
         step3Callout: "· 결재선 지정 완료 후 [결재상신] 버튼 클릭 (증빙/사유서 등이 있는 경우 [첨부파일] 버튼으로 함께 첨부)"
       };
 
+      /* 국외출장 심의 대상 5가지 및 유의사항 데이터 */
+      const OVERSEAS_TRAVEL_DATA = {
+        reviewCriteria: [
+          "여행기간이 근무일 기준 14일을 초과하는 공무국외여행",
+          "여행경비의 전부 또는 일부를 소속기관 외의 기관ㆍ단체 등이 부담하는 공무국외여행",
+          "시찰, 견학, 참관, 자료 수집 등을 주된 목적으로 하는 공무국외여행",
+          "10명 이상의 단체 공무국외여행",
+          "여행경비의 전부 또는 일부를 개인이 부담하는 공무국외여행"
+        ],
+        criterion2Note: "(단, 학회 또는 학술회의 참석 시 국내ㆍ외 국가기관, 지방자치단체 및 그 부속기관과 산하단체, 교육 연구기관 및 학술단체에서 부담하는 경우 심사를 생략할 수 있다.)",
+        requiredAlert: "국외출장 신청 전 사전 심의가 필요한 경우, 학과 공무국외여행심사위원회의 심사가 선행되어야 합니다. 행정실 담당자에게 문의하세요! (노혜지, 내선 3548)",
+        cautions: [
+          "국외출장은 출국예정일 14일 전 신청 필요, 이후 신청 시 사유서 필수 첨부",
+          "항공기 탑승일을 제외한 전체 일자에 공무 일정 필수(연차 등 개인일정을 혼합하여 진행 불가)",
+          "귀국 후 30일 이내에 공무국외여행 결과보고서 제출 필요"
+        ]
+      };
+
       const PROFESSOR_STORY = [
         "어라, 여기가 드디어 내 연구실인가?! 막 부임한 차세대 교수입니다. 반갑습니다!",
         "어제까지만 해도 실험실 랩코트 입고 시약 나르던 차세대 박사였는데… 오늘부터 교수라니 아직 실감이 안 나네요.",
@@ -1427,7 +1546,7 @@
         clock: {
           tag: "02 · 국내·외 출장",
           title: "시계 — 국내·외 출장",
-          desc: "출장 지역을 선택해 국내출장 유의사항과 포털 신청 절차를 확인하세요.",
+          desc: "출장 지역을 선택해 출장 유의사항과 신청 절차를 확인하세요.",
           points: []
         },
         calendar: {
@@ -1519,6 +1638,7 @@
       let promoFetchStarted = false;
       let currentPromoTab = "부교수 승진";
 
+      /* travelStep: "select" | "domestic_caution" | "domestic_guide" | "overseas_review" | "overseas_yes" | "overseas_caution" | "overseas_guide" */
       let travelStep = "select";
 
       function setModalWidthMode(mode) {
@@ -1973,7 +2093,136 @@
             renderTravelUI();
           });
           document.getElementById("btn-choose-overseas").addEventListener("click", () => {
-            travelStep = "overseas_coming";
+            travelStep = "overseas_review";
+            renderTravelUI();
+          });
+          return;
+        }
+
+        /* 국외 선택 시: 사전 심의 대상 5가지 안내 및 예(해당)/아니오(비해당) 선택 */
+        if (travelStep === "overseas_review") {
+          setModalWidthMode("caution");
+          travelContainer.innerHTML = `
+            <div class="overseas-review-box">
+              <div class="overseas-review-top">
+                <span class="overseas-review-badge">✈️ 국외출장 · 사전 심의 여부 확인</span>
+                <button type="button" class="travel-btn-secondary" id="btn-overseas-review-back">← 지역 다시 선택</button>
+              </div>
+              <div class="overseas-review-q">아래 심의 대상 사항에 해당되시나요?</div>
+              <ol class="overseas-criteria-list">
+                <li>${escapeHtml(OVERSEAS_TRAVEL_DATA.reviewCriteria[0])}</li>
+                <li>
+                  ${escapeHtml(OVERSEAS_TRAVEL_DATA.reviewCriteria[1])}
+                  <span class="overseas-sub-note">${escapeHtml(OVERSEAS_TRAVEL_DATA.criterion2Note)}</span>
+                </li>
+                <li>${escapeHtml(OVERSEAS_TRAVEL_DATA.reviewCriteria[2])}</li>
+                <li>${escapeHtml(OVERSEAS_TRAVEL_DATA.reviewCriteria[3])}</li>
+                <li>${escapeHtml(OVERSEAS_TRAVEL_DATA.reviewCriteria[4])}</li>
+              </ol>
+              <div class="overseas-decision-btns">
+                <button type="button" class="overseas-yes-btn" id="btn-overseas-yes">예(해당)</button>
+                <button type="button" class="overseas-no-btn" id="btn-overseas-no">아니오(비해당)</button>
+              </div>
+            </div>
+          `;
+          document.getElementById("btn-overseas-review-back").addEventListener("click", () => {
+            travelStep = "select";
+            renderTravelUI();
+          });
+          document.getElementById("btn-overseas-yes").addEventListener("click", () => {
+            travelStep = "overseas_yes";
+            renderTravelUI();
+          });
+          document.getElementById("btn-overseas-no").addEventListener("click", () => {
+            travelStep = "overseas_caution";
+            renderTravelUI();
+          });
+          return;
+        }
+
+        /* 국외 심의 대상 '예(해당)' 선택 시 안내 메시지 */
+        if (travelStep === "overseas_yes") {
+          setModalWidthMode("caution");
+          travelContainer.innerHTML = `
+            <div class="overseas-review-box">
+              <div class="overseas-review-top">
+                <span class="overseas-review-badge">📌 사전 심의 선행 필요</span>
+                <button type="button" class="travel-btn-secondary" id="btn-overseas-yes-back">← 심의사항 다시 보기</button>
+              </div>
+              <div class="overseas-required-alert">${escapeHtml(OVERSEAS_TRAVEL_DATA.requiredAlert)}</div>
+              <div class="travel-action-row">
+                <button type="button" class="travel-btn-secondary" id="btn-overseas-yes-home">← 지역 선택으로</button>
+              </div>
+            </div>
+          `;
+          document.getElementById("btn-overseas-yes-back").addEventListener("click", () => {
+            travelStep = "overseas_review";
+            renderTravelUI();
+          });
+          document.getElementById("btn-overseas-yes-home").addEventListener("click", () => {
+            travelStep = "select";
+            renderTravelUI();
+          });
+          return;
+        }
+
+        /* 국외 심의 대상 '아니오(비해당)' 선택 시: 국외출장 신청 시 유의사항 팝업 */
+        if (travelStep === "overseas_caution") {
+          setModalWidthMode("caution");
+          travelContainer.innerHTML = `
+            <div class="travel-caution-modal">
+              <div class="travel-caution-head">
+                <span class="travel-caution-badge">⚠️ 팝업 안내 · 국외출장</span>
+                <button type="button" class="travel-btn-secondary" id="btn-overseas-caution-back">← 심의사항 다시 보기</button>
+              </div>
+              <div class="travel-caution-title">국외출장 신청 시 유의사항</div>
+              <ul class="travel-caution-list">
+                ${OVERSEAS_TRAVEL_DATA.cautions.map(item => `<li>${escapeHtml(item)}</li>`).join("")}
+              </ul>
+              <div class="travel-action-row">
+                <button type="button" class="travel-btn-primary" id="btn-overseas-caution-confirm">확인</button>
+              </div>
+            </div>
+          `;
+          document.getElementById("btn-overseas-caution-back").addEventListener("click", () => {
+            travelStep = "overseas_review";
+            renderTravelUI();
+          });
+          document.getElementById("btn-overseas-caution-confirm").addEventListener("click", () => {
+            travelStep = "overseas_guide";
+            renderTravelUI();
+          });
+          return;
+        }
+
+        /* 국외출장 유의사항 확인 후 안내 단계 */
+        if (travelStep === "overseas_guide") {
+          setModalWidthMode("wide");
+          travelContainer.innerHTML = `
+            <div class="travel-guide-topbar">
+              <div>
+                <strong>구분:</strong> <span class="travel-path-code">국외출장 (사전 심의 해당 사항 없음)</span>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="travel-btn-secondary" id="btn-reopen-overseas-caution">⚠️ 국외 유의사항 다시보기</button>
+                <button type="button" class="travel-btn-secondary" id="btn-overseas-guide-back">← 국내/국외 선택</button>
+              </div>
+            </div>
+            <div class="travel-step-card" style="margin-bottom:0;">
+              <div class="travel-step-head">국외출장 신청 및 사후 보고 요약</div>
+              <ul class="modal-list" style="margin-top:8px;">
+                <li>출국예정일 <strong>14일 전</strong> 신청이 원칙이며, 이후 신청 시 사유서를 반드시 첨부하세요.</li>
+                <li>항공기 탑승일을 제외한 전체 일자에 공무 일정이 포함되어야 하며, 연차 등 개인일정을 혼합할 수 없습니다.</li>
+                <li>귀국 후 <strong>30일 이내</strong>에 공무국외여행 결과보고서를 제출해 주세요.</li>
+              </ul>
+            </div>
+          `;
+          document.getElementById("btn-reopen-overseas-caution").addEventListener("click", () => {
+            travelStep = "overseas_caution";
+            renderTravelUI();
+          });
+          document.getElementById("btn-overseas-guide-back").addEventListener("click", () => {
+            travelStep = "select";
             renderTravelUI();
           });
           return;
@@ -2134,23 +2383,7 @@
             travelStep = "select";
             renderTravelUI();
           });
-          return;
         }
-
-        setModalWidthMode("default");
-        travelContainer.innerHTML = `
-          <div class="travel-choice-box">
-            <div class="travel-choice-q">✈️ 국외출장 안내 준비 중</div>
-            <div class="travel-choice-sub">국외출장 신청 절차는 다음 단계에서 이어서 구성할 예정입니다.</div>
-            <div class="travel-choice-btns">
-              <button type="button" class="travel-btn-secondary" id="btn-overseas-back">← 국내/국외 다시 선택</button>
-            </div>
-          </div>
-        `;
-        document.getElementById("btn-overseas-back").addEventListener("click", () => {
-          travelStep = "select";
-          renderTravelUI();
-        });
       }
 
       function showProfessorBubble(text, hintText, mode = "story", durationMs = 0) {
