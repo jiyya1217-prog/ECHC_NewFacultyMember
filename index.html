@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>UNIST 에너지화학공학과 | 차세대 교수 오피스 가이드</title>
   <script>
-    /* 단계 전환을 강제 실행하는 최우선 전역 함수 */
     window.goToStage = function(stageNum, withStory) {
       const s0 = document.getElementById("video-splash");
       const s1 = document.getElementById("intro-screen");
@@ -62,7 +61,6 @@
       overflow-x: hidden;
     }
 
-    /* 0단계: 인트로 동영상 (화면의 약 2/3 크기 중앙 배치) */
     #video-splash {
       position: fixed;
       inset: 0;
@@ -126,7 +124,6 @@
       background: var(--btn-sage-hover);
     }
 
-    /* 1단계: 클릭 페이지 */
     #intro-screen {
       position: fixed;
       inset: 0;
@@ -241,7 +238,6 @@
       border: none;
     }
 
-    /* 2단계: 오피스 인터랙티브 스테이지 */
     #office-stage {
       min-height: 100vh;
       display: flex;
@@ -412,7 +408,6 @@
     .quick-code { display: block; font-size: 12px; font-weight: 600; color: var(--accent-green); }
     .quick-label { display: block; font-size: 14px; }
 
-    /* 모달 */
     #modal-backdrop, #video-modal {
       position: fixed;
       inset: 0;
@@ -447,7 +442,6 @@
     .modal-list { background: #f7fbf9; border: 1px solid #e1efe7; border-radius: 12px; padding: 14px 16px; font-size: 13.5px; line-height: 1.7; }
     .modal-list li { margin-left: 16px; }
 
-    /* 디렉토리 테이블 */
     .dir-toolbar { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
     .dir-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .dir-tab { border: 1px solid #cde3d6; background: #f6fbf8; color: var(--ink-main); font-size: 12.5px; font-weight: 700; padding: 6px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
@@ -466,7 +460,6 @@
     .dir-badge.staff { background: #e8f1fb; color: #1d5fa7; }
     .dir-badge.etc { background: #fef3c7; color: #92400e; }
 
-    /* 승진·재임용·정년보장 전용 UI */
     .promo-calc-box {
       background: linear-gradient(135deg, #f3faf6 0%, #eaf5ef 100%);
       border: 1.5px solid #bfe0ce;
@@ -669,7 +662,6 @@
       white-space: nowrap;
     }
 
-    /* 국내·외 출장 전용 UI */
     .travel-choice-box {
       background: linear-gradient(135deg, #f3faf6 0%, #eaf5ef 100%);
       border: 1.5px solid #bfe0ce;
@@ -832,7 +824,6 @@
       margin-bottom: 8px;
     }
 
-    /* 1. 신청 버튼 클릭 캡처 스타일 툴바 */
     .portal-toolbar-capture {
       border: 1.5px solid #cbd5e1;
       border-radius: 12px;
@@ -888,7 +879,6 @@
       color: #0369a1;
     }
 
-    /* 2. 내용 작성 캡처 양식 + 포커스 박스 + 주석 오버레이 */
     .form-capture-stage {
       border: 1.5px solid #cbd5e1;
       border-radius: 12px;
@@ -980,9 +970,8 @@
       font-weight: 700;
     }
 
-    /* 출장 재원 비교 표 */
     .funding-table-wrap {
-      margin-top: 14px;
+      margin-top: 10px;
       border: 1px solid #d2e4d9;
       border-radius: 12px;
       overflow: hidden;
@@ -1028,7 +1017,6 @@
   </style>
 </head>
 <body>
-  <!-- 0단계: 인트로 동영상 -->
   <section id="video-splash">
     <div class="splash-player-box">
       <video id="splash-video" src="intro.mp4" autoplay muted playsinline onended="window.goToStage(1)"></video>
@@ -1039,7 +1027,6 @@
     </div>
   </section>
 
-  <!-- 1단계: 클릭 페이지 -->
   <section id="intro-screen">
     <div class="intro-card">
       <div class="intro-badge">UNIST Department of Energy and Chemical Engineering</div>
@@ -1061,7 +1048,6 @@
     </div>
   </section>
 
-  <!-- 인트로 영상 다시보기 모달 -->
   <div id="video-modal">
     <div class="video-modal-card">
       <div class="video-modal-top">
@@ -1072,7 +1058,6 @@
     </div>
   </div>
 
-  <!-- 2단계: 오피스 화면 -->
   <main id="office-stage">
     <header class="stage-header">
       <div class="stage-title-group">
@@ -1106,7 +1091,6 @@
     <section class="quick-grid" id="quick-grid"></section>
   </main>
 
-  <!-- 사물 클릭 안내 모달 -->
   <div id="modal-backdrop">
     <div class="modal-card" id="modal-card">
       <div class="modal-top">
@@ -1181,7 +1165,6 @@
         { category: "기타", name: "주차 민원", engName: "", rank: "-", office: "-", email: "", ext: "6957", task: "교내 주차 등록 및 민원" }
       ];
 
-      /* 두 번째 시트(승진 재임용 정년보장, gid=220254082) 기준 기본 내장 데이터 */
       const FALLBACK_PROMO_DATA = {
         "재임용": {
           "기준": "교원인사 운영요령 제 13조 6항",
@@ -1213,7 +1196,6 @@
         }
       };
 
-      /* 두 번째 시트 <별첨1> High IF 저널 목록 (1~15번) */
       const FALLBACK_HIGH_IF_JOURNALS = [
         { no: "1", name: "Nature/Nature Sisters", note: "" },
         { no: "2", name: "Science", note: "" },
@@ -1232,7 +1214,6 @@
         { no: "15", name: "Chem", note: "2019년 5월추가" }
       ];
 
-      /* 국내·외출장 시트(gid=1570470109) 기준 국내출장 데이터 */
       const DOMESTIC_TRAVEL_DATA = {
         cautions: [
           "사전 신청이 원칙이므로, 출장일 이후 신청하는 경우 사유서 필수 첨부",
@@ -1446,7 +1427,6 @@
       let promoFetchStarted = false;
       let currentPromoTab = "부교수 승진";
 
-      /* 국내·외 출장 단계 상태: "select" | "domestic_caution" | "domestic_guide" | "overseas_coming" */
       let travelStep = "select";
 
       function setModalWidthMode(mode) {
@@ -1569,7 +1549,6 @@
             promoDataMap = updated;
           }
 
-          /* <별첨1> High IF 저널 목록 행 파싱 */
           const journalTitleIdx = parsed.findIndex(r => (r[0] || "").includes("High IF 저널 목록"));
           if (journalTitleIdx !== -1) {
             const parsedJournals = [];
@@ -1687,7 +1666,6 @@
         updateDirectoryTableOnly();
       }
 
-      /* 승진·재임용·정년보장 날짜 계산 도우미 */
       function addYearsToDate(dateStr, years) {
         const parts = dateStr.split("-").map(Number);
         if (parts.length !== 3 || parts.some(isNaN)) return null;
@@ -1729,7 +1707,6 @@
         const assocYears = initRank === "assistant" ? Math.max(1, 4 - creditYears) : 0;
         const assocDate = initRank === "assistant" ? addYearsToDate(hireDate, assocYears) : "해당 없음 (부교수 임용)";
         const assocWindow = initRank === "assistant" ? getNextAppointmentWindow(hireDate, assocYears) : "임용 시 부교수 직급";
-
         const tenureDeadline = addYearsToDate(hireDate, 7);
 
         resultGrid.innerHTML = `
@@ -1886,7 +1863,6 @@
         renderHighIfJournalList();
       }
 
-      /* 국내·외 출장 UI 렌더링 */
       function renderTravelUI() {
         if (travelStep === "select") {
           setModalWidthMode("default");
@@ -2020,7 +1996,6 @@
           return;
         }
 
-        /* 국외 선택 시 안내 */
         setModalWidthMode("default");
         travelContainer.innerHTML = `
           <div class="travel-choice-box">
@@ -2130,9 +2105,12 @@
 
       function buildInteractiveObjects() {
         if (!cutoutLayer || !hotspotSvg || !quickGrid) return;
+        cutoutLayer.innerHTML = "";
+        hotspotSvg.innerHTML = "";
+        quickGrid.innerHTML = "";
+
         const bgSrc = officeBg.getAttribute("src") || "office.png";
 
-        /* 교수님 캐릭터 */
         const profClip = PROFESSOR_CHAR.points.map(([x, y]) => `${x}% ${y}%`).join(", ");
         const profWrapper = document.createElement("div");
         profWrapper.className = "cutout-wrapper";
@@ -2159,7 +2137,6 @@
         });
         hotspotSvg.appendChild(profPoly);
 
-        /* 7개 사물 */
         OBJECTS.forEach(obj => {
           const clip = obj.points.map(([x, y]) => `${x}% ${y}%`).join(", ");
           const wrapper = document.createElement("div");
