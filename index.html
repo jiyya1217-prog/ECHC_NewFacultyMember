@@ -877,6 +877,7 @@
       font-size: 12.5px;
       font-weight: 700;
       color: #0369a1;
+      line-height: 1.55;
     }
 
     .form-capture-stage {
@@ -949,6 +950,16 @@
       align-items: center;
       gap: 6px;
     }
+    .focus-box-amber {
+      border: 2px solid #d97706;
+      background: #fffbeb;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
     .cap-mock-input {
       border: 1px solid #94a3b8;
       background: #ffffff;
@@ -991,6 +1002,78 @@
     .note-amber {
       color: #b45309;
       font-weight: 700;
+    }
+
+    /* 결재선 지정 방법 시각화 */
+    .approval-rule-banner {
+      background: #f0f9ff;
+      border: 1.5px solid #7dd3fc;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0c4a6e;
+      margin-top: 8px;
+      margin-bottom: 10px;
+      line-height: 1.55;
+    }
+    .approval-capture-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    @media (max-width: 780px) {
+      .approval-capture-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .approval-panel {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 10px;
+      font-size: 12px;
+    }
+    .approval-panel-title {
+      font-weight: 800;
+      color: #0369a1;
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .approval-mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+    .approval-mini-table th, .approval-mini-table td {
+      border: 1px solid #e2e8f0;
+      padding: 4px 6px;
+      text-align: left;
+    }
+    .approval-mini-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+    .approval-route-box {
+      border: 1.5px solid #0284c7;
+      border-radius: 6px;
+      background: #f8fbff;
+      padding: 8px;
+      margin-top: 6px;
+    }
+    .approval-route-step {
+      padding: 5px 8px;
+      border-radius: 5px;
+      background: #ffffff;
+      border: 1px solid #bae6fd;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 5px;
+    }
+    .approval-route-step:last-child {
+      margin-bottom: 0;
     }
   </style>
 </head>
@@ -1192,7 +1275,7 @@
         { no: "15", name: "Chem", note: "2019년 5월추가" }
       ];
 
-      /* 국내·외출장 시트(gid=1570470109) 기준 국내출장 데이터 */
+      /* 국내·외출장 시트(gid=1570470109) + 캡처 화면 기준 국내출장 데이터 */
       const DOMESTIC_TRAVEL_DATA = {
         cautions: [
           "사전 신청이 원칙이므로, 출장일 이후 신청하는 경우 사유서 필수 첨부",
@@ -1222,7 +1305,7 @@
           {
             label: "* 출장기간",
             fieldHtml: `<span class="focus-box-green"><span class="cap-mock-input">2025.07.29</span> ~ <span class="cap-mock-input">2025.07.29</span> <label><input type="checkbox" disabled /> 중복출장 사유</label> <span class="cap-mock-input" style="min-width:86px;">&nbsp;</span></span>`,
-            noteHtml: `<span class="note-green">· 2일 이상의 출장인 경우, 비고 란에 일자별 일정 기입 필요</span>`
+            noteHtml: `<span class="note-green">· 출장 시작일 및 종료일(중복출장 시 사유) 입력</span>`
           },
           {
             label: "* 출장지",
@@ -1237,7 +1320,12 @@
           {
             label: "* 출장목적",
             fieldHtml: `<span class="cap-mock-input" style="min-width:170px;">연구 협의</span>`,
-            noteHtml: `<span class="note-green">· 아래 출장 재원 항목에서 재원 구분 선택</span>`
+            noteHtml: `<span class="note-green">· 출장 목적 입력</span>`
+          },
+          {
+            label: "* 비고",
+            fieldHtml: `<span class="focus-box-green" style="width:100%;"><span class="cap-mock-input" style="flex:1;">1일차: 이동 및 연구 협의 / 2일차: 공동실험 및 복귀</span></span>`,
+            noteHtml: `<span class="note-green">· 2일 이상의 출장인 경우, 비고 란에 일자별 일정 기입 필요</span>`
           },
           {
             label: "* 출장재원",
@@ -1263,7 +1351,8 @@
           }
         ],
         step3Title: "3. 결재상신",
-        step3Callout: "👆 출장내역과 출장재원 입력 및 증빙 첨부 완료 후, 화면 상단의 [결재상신] 버튼을 클릭하여 결재를 진행합니다."
+        step3Rule: "결재선은 기본적으로 '학과담당자(에너지화학공학과 행정실 노혜지) 검토 > 학과장(에너지화학공학과장 고현협) 전결'로 지정",
+        step3Callout: "· 결재선 지정 완료 후 [결재상신] 버튼 클릭 (증빙/사유서 등이 있는 경우 [첨부파일] 버튼으로 함께 첨부)"
       };
 
       const PROFESSOR_STORY = [
@@ -1947,14 +2036,63 @@
 
             <div class="travel-step-card" style="margin-bottom:0;">
               <div class="travel-step-head">${escapeHtml(DOMESTIC_TRAVEL_DATA.step3Title)}</div>
+              <div class="approval-rule-banner">· ${escapeHtml(DOMESTIC_TRAVEL_DATA.step3Rule)}</div>
+
               <div class="portal-toolbar-capture">
-                <div class="portal-toolbar-header">⌄ 출장 신청서 상단 결재 바</div>
-                <div class="portal-toolbar-body">
-                  <span class="portal-btn-chip">💾 임시저장</span>
-                  <span class="portal-btn-chip target-apply">📨 결재상신</span>
-                  <span class="portal-btn-chip">📎 첨부파일</span>
-                  <span class="portal-btn-chip">✖️ 닫기</span>
+                <div class="portal-toolbar-header">⌄ 결재선 지정 및 상신 화면 (※ 현재 결재구분은 [출장+외부강의] 입니다.)</div>
+                <div class="portal-toolbar-body" style="justify-content:space-between; gap:10px;">
+                  <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                    <span class="portal-btn-chip target-apply">📎 첨부파일</span>
+                    <span class="portal-btn-chip">🔄 초기화</span>
+                  </div>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                    <span class="portal-btn-chip target-apply">📨 결재상신</span>
+                    <span class="portal-btn-chip">✖️ 취소</span>
+                  </div>
                 </div>
+
+                <div style="padding: 0 12px 12px;">
+                  <div class="approval-capture-grid">
+                    <div class="approval-panel">
+                      <div class="approval-panel-title">이름 검색 · 조직 정보</div>
+                      <table class="approval-mini-table">
+                        <thead>
+                          <tr>
+                            <th>소속</th>
+                            <th>이름</th>
+                            <th>직무</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>에너지화학공학과</td>
+                            <td><strong>노혜지</strong></td>
+                            <td>팀원 (학과담당자)</td>
+                          </tr>
+                          <tr>
+                            <td>에너지화학공학과</td>
+                            <td><strong>고현협</strong></td>
+                            <td>학과장</td>
+                          </tr>
+                          <tr>
+                            <td>울산과학기술원</td>
+                            <td>정상호</td>
+                            <td>조교수</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div class="approval-panel">
+                      <div class="approval-panel-title">출장 결재선 지정 순서</div>
+                      <div class="approval-route-box">
+                        <div class="approval-route-step">1단계 · 검토: 노혜지 팀원 (에너지화학공학과 행정실)</div>
+                        <div class="approval-route-step">2단계 · 전결: 고현협 교수 (에너지화학공학과장)</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
                 <div class="portal-toolbar-callout">${escapeHtml(DOMESTIC_TRAVEL_DATA.step3Callout)}</div>
               </div>
             </div>
