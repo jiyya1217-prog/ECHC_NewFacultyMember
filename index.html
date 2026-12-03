@@ -916,6 +916,9 @@
       font-weight: 800;
       color: #1e293b;
       border-right: 1px solid #e2e8f0;
+      align-self: stretch;
+      display: flex;
+      align-items: center;
     }
     .form-cap-field {
       padding: 10px 12px;
@@ -954,12 +957,28 @@
       font-size: 12px;
       color: #0f172a;
     }
+    .cap-radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+    }
     .form-cap-note {
       padding: 10px 12px;
       font-size: 12px;
-      line-height: 1.55;
+      line-height: 1.6;
       background: #fafdfb;
       border-left: 1px solid #e2e8f0;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
     .note-blue {
       color: #0369a1;
@@ -969,50 +988,9 @@
       color: #166534;
       font-weight: 700;
     }
-
-    .funding-table-wrap {
-      margin-top: 10px;
-      border: 1px solid #d2e4d9;
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .funding-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-    }
-    .funding-table th {
-      background: #eaf5ef;
-      color: var(--ink-main);
-      font-weight: 800;
-      padding: 9px 12px;
-      border-bottom: 1px solid #d2e4d9;
-      text-align: left;
-      white-space: nowrap;
-    }
-    .funding-table td {
-      padding: 10px 12px;
-      border-bottom: 1px solid #eef5f1;
-      vertical-align: top;
-      line-height: 1.55;
-      color: #1e293b;
-    }
-    .funding-table tr:last-child td {
-      border-bottom: none;
-    }
-    .funding-badge {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: #eaf6ef;
-      color: #2f7d5b;
-      white-space: nowrap;
-    }
-    .funding-badge.research {
-      background: #e8f1fb;
-      color: #1d5fa7;
+    .note-amber {
+      color: #b45309;
+      font-weight: 700;
     }
   </style>
 </head>
@@ -1214,6 +1192,7 @@
         { no: "15", name: "Chem", note: "2019년 5월추가" }
       ];
 
+      /* 국내·외출장 시트(gid=1570470109) 기준 국내출장 데이터 */
       const DOMESTIC_TRAVEL_DATA = {
         cautions: [
           "사전 신청이 원칙이므로, 출장일 이후 신청하는 경우 사유서 필수 첨부",
@@ -1258,24 +1237,33 @@
           {
             label: "* 출장목적",
             fieldHtml: `<span class="cap-mock-input" style="min-width:170px;">연구 협의</span>`,
-            noteHtml: `<span class="note-green">· 출장 재원(교비 / 연구비) 확인 후 작성</span>`
-          }
-        ],
-        fundingRows: [
-          {
-            type: "교비",
-            badgeClass: "",
-            method: "계정 정보는 학과 행정실 담당자에게 문의 후 입력",
-            note: "정산 시 계정 정보 변경 가능"
+            noteHtml: `<span class="note-green">· 아래 출장 재원 항목에서 재원 구분 선택</span>`
           },
           {
-            type: "연구비",
-            badgeClass: "research",
-            method: "UNIST에서 수행하는 과제 중 출장일을 기준으로 본인이 수행(참여)하고 있는 과제가 자동 조회되며, 해당 목록에서 선택",
-            note: "출장일 기준 참여 중인 과제에 한해 선택 가능"
+            label: "* 출장재원",
+            fieldHtml: `
+              <div style="display:flex; flex-direction:column; gap:6px; width:100%;">
+                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                  <span class="focus-box-blue"><label><input type="radio" name="mock-fund" checked disabled /> 교비</label></span>
+                  <span class="focus-box-green"><label><input type="radio" name="mock-fund" disabled /> 연구비</label></span>
+                  <span class="focus-box-amber"><label><input type="radio" name="mock-fund" disabled /> 기타</label></span>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                  <span class="cap-radio-pill"><label><input type="radio" name="mock-fund-sub" disabled /> 외부지원</label></span>
+                  <span class="cap-radio-pill"><label><input type="radio" name="mock-fund-sub" disabled /> 타기관 공동연구</label></span>
+                  <span class="cap-radio-pill"><label><input type="radio" name="mock-fund-sub" disabled /> 자비</label></span>
+                </div>
+              </div>
+            `,
+            noteHtml: `
+              <span class="note-blue">1) 교비: 출장 시 계정 정보는 담당자에게 문의 (정산 시 계정 정보 변경 가능)</span><br/>
+              <span class="note-green">2) 연구비: UNIST에서 수행하는 과제 중 출장일을 기준으로 본인이 수행(참여)하고 있는 과제가 조회되며 그 중 선택 가능</span><br/>
+              <span class="note-amber">3) 기타: 기타 선택 시 외부지원 / 타기관 공동연구 / 자비 중 선택 가능</span>
+            `
           }
         ],
-        step3: "3. 결재 상신"
+        step3Title: "3. 결재상신",
+        step3Callout: "👆 출장내역과 출장재원 입력 및 증빙 첨부 완료 후, 화면 상단의 [결재상신] 버튼을 클릭하여 결재를 진행합니다."
       };
 
       const PROFESSOR_STORY = [
@@ -1946,7 +1934,7 @@
               <div class="travel-step-head">${escapeHtml(DOMESTIC_TRAVEL_DATA.step2Title)}</div>
 
               <div class="form-capture-stage">
-                <div class="form-capture-top">출장내역 (화면 항목별 작성 안내)</div>
+                <div class="form-capture-top">출장내역 및 출장재원 (화면 항목별 작성 안내)</div>
                 ${DOMESTIC_TRAVEL_DATA.fieldNotes.map(fn => `
                   <div class="form-capture-row">
                     <div class="form-cap-label">${escapeHtml(fn.label)}</div>
@@ -1955,34 +1943,20 @@
                   </div>
                 `).join("")}
               </div>
-
-              <div style="margin-top: 14px;">
-                <div style="font-size: 13.5px; font-weight: 800; color: var(--ink-main); margin-bottom: 6px;">📌 출장 재원 선택 안내</div>
-                <div class="funding-table-wrap">
-                  <table class="funding-table">
-                    <thead>
-                      <tr>
-                        <th style="width:110px;">재원 구분</th>
-                        <th>선택 및 입력 방법</th>
-                        <th style="width:240px;">비고</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      ${DOMESTIC_TRAVEL_DATA.fundingRows.map(fr => `
-                        <tr>
-                          <td><span class="funding-badge ${fr.badgeClass}">${escapeHtml(fr.type)}</span></td>
-                          <td>${escapeHtml(fr.method)}</td>
-                          <td>${escapeHtml(fr.note)}</td>
-                        </tr>
-                      `).join("")}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
             </div>
 
             <div class="travel-step-card" style="margin-bottom:0;">
-              <div class="travel-step-head">${escapeHtml(DOMESTIC_TRAVEL_DATA.step3)}</div>
+              <div class="travel-step-head">${escapeHtml(DOMESTIC_TRAVEL_DATA.step3Title)}</div>
+              <div class="portal-toolbar-capture">
+                <div class="portal-toolbar-header">⌄ 출장 신청서 상단 결재 바</div>
+                <div class="portal-toolbar-body">
+                  <span class="portal-btn-chip">💾 임시저장</span>
+                  <span class="portal-btn-chip target-apply">📨 결재상신</span>
+                  <span class="portal-btn-chip">📎 첨부파일</span>
+                  <span class="portal-btn-chip">✖️ 닫기</span>
+                </div>
+                <div class="portal-toolbar-callout">${escapeHtml(DOMESTIC_TRAVEL_DATA.step3Callout)}</div>
+              </div>
             </div>
           `;
           document.getElementById("btn-reopen-caution").addEventListener("click", () => {
