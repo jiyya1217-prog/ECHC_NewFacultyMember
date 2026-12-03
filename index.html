@@ -576,12 +576,21 @@
       border: 1px solid #dcebe2;
       border-radius: 14px;
       padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .promo-req-box:last-child {
+      margin-bottom: 0;
     }
     .promo-req-title {
       font-size: 13.5px;
       font-weight: 800;
       color: var(--ink-main);
       margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
     }
     .promo-req-table {
       width: 100%;
@@ -601,6 +610,62 @@
       margin-top: 8px;
       font-size: 11.5px;
       color: var(--ink-sub);
+    }
+    .journal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 820px) {
+      .journal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 540px) {
+      .journal-grid { grid-template-columns: 1fr; }
+    }
+    .journal-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #d9eae0;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 12.5px;
+    }
+    .journal-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .journal-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #eaf5ef;
+      color: var(--accent-green);
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .journal-name {
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.35;
+    }
+    .journal-note {
+      flex-shrink: 0;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #1d5fa7;
+      background: #e8f1fb;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
   </style>
 </head>
@@ -788,6 +853,25 @@
         }
       };
 
+      /* 두 번째 시트 <별첨1> High IF 저널 목록 (1~15번) */
+      const FALLBACK_HIGH_IF_JOURNALS = [
+        { no: "1", name: "Nature/Nature Sisters", note: "" },
+        { no: "2", name: "Science", note: "" },
+        { no: "3", name: "Advanced Materials", note: "" },
+        { no: "4", name: "Journal of the American Chemical Society", note: "" },
+        { no: "5", name: "PNAS", note: "" },
+        { no: "6", name: "Angewandte Chemie International Edition", note: "" },
+        { no: "7", name: "Nano letters", note: "" },
+        { no: "8", name: "Physical Review Letters", note: "" },
+        { no: "9", name: "Energy & Environmental Science", note: "" },
+        { no: "10", name: "Advanced Energy Materials", note: "" },
+        { no: "11", name: "ACS Nano", note: "" },
+        { no: "12", name: "Advanced Functional Materials", note: "" },
+        { no: "13", name: "Science Advances", note: "19.5월추가" },
+        { no: "14", name: "Joule", note: "19.5월추가" },
+        { no: "15", name: "Chem", note: "2019년 5월추가" }
+      ];
+
       const PROFESSOR_STORY = [
         "어라, 여기가 드디어 내 연구실인가?! 막 부임한 차세대 교수입니다. 반갑습니다!",
         "어제까지만 해도 실험실 랩코트 입고 시약 나르던 차세대 박사였는데… 오늘부터 교수라니 아직 실감이 안 나네요.",
@@ -854,7 +938,7 @@
         calendar: {
           tag: "03 · 승진·재임용·정년보장",
           title: "달력 — 승진·재임용·정년보장",
-          desc: "임용일 기준 부교수 승진·정년보장·교수 승진 가능 시점 조회와 심사별 기준·제출서류 안내입니다.",
+          desc: "임용일 기준 부교수 승진·정년보장·교수 승진 가능 시점 조회와 심사별 기준·제출서류·High IF 저널 목록 안내입니다.",
           points: []
         },
         papers: {
@@ -934,6 +1018,7 @@
       let currentDirQuery = "";
 
       let promoDataMap = JSON.parse(JSON.stringify(FALLBACK_PROMO_DATA));
+      let highIfJournals = [...FALLBACK_HIGH_IF_JOURNALS];
       let promoSyncStatus = "구글 시트 연동 데이터 표시 중";
       let promoFetchStarted = false;
       let currentPromoTab = "부교수 승진";
@@ -1050,8 +1135,30 @@
           }
           if (Object.keys(updated).length > 0) {
             promoDataMap = updated;
-            promoSyncStatus = "구글 시트 실시간 연동 완료";
-            if (promotionContainer.style.display === "block") renderPromoDetailOnly();
+          }
+
+          /* <별첨1> High IF 저널 목록 행 파싱 */
+          const journalTitleIdx = parsed.findIndex(r => (r[0] || "").includes("High IF 저널 목록"));
+          if (journalTitleIdx !== -1) {
+            const parsedJournals = [];
+            for (let r = journalTitleIdx + 1; r < parsed.length; r++) {
+              const row = parsed[r];
+              const col0 = (row[0] || "").trim();
+              const col1 = (row[1] || "").trim();
+              const col2 = (row[2] || "").trim();
+              if (col0 === "순번" || !col0 || !col1) continue;
+              if (!/^\d+$/.test(col0)) break;
+              parsedJournals.push({ no: col0, name: col1, note: col2 });
+            }
+            if (parsedJournals.length > 0) {
+              highIfJournals = parsedJournals;
+            }
+          }
+
+          promoSyncStatus = "구글 시트 실시간 연동 완료";
+          if (promotionContainer.style.display === "block") {
+            renderPromoDetailOnly();
+            renderHighIfJournalList();
           }
         } catch (_) {
           promoSyncStatus = "구글 시트 연동 데이터 표시 중";
@@ -1240,6 +1347,20 @@
         `).join("");
       }
 
+      function renderHighIfJournalList() {
+        const gridEl = document.getElementById("high-if-journal-grid");
+        if (!gridEl) return;
+        gridEl.innerHTML = highIfJournals.map(j => `
+          <div class="journal-item">
+            <div class="journal-left">
+              <span class="journal-num">${escapeHtml(j.no)}</span>
+              <span class="journal-name">${escapeHtml(j.name)}</span>
+            </div>
+            ${j.note ? `<span class="journal-note">${escapeHtml(j.note)}</span>` : ""}
+          </div>
+        `).join("");
+      }
+
       function renderPromotionUI() {
         promotionContainer.innerHTML = `
           <div class="promo-calc-box">
@@ -1280,7 +1401,7 @@
           <div class="promo-detail-card" id="promo-detail-wrap"></div>
 
           <div class="promo-req-box">
-            <div class="promo-req-title">📌 직급별 승진·정년보장·재임용 학과 최소 요구조건 요약</div>
+            <div class="promo-req-title"><span>📌 직급별 승진·정년보장·재임용 학과 최소 요구조건 요약</span></div>
             <table class="promo-req-table">
               <thead>
                 <tr>
@@ -1314,6 +1435,14 @@
             </table>
             <div class="promo-note">※ 학과 교원인사 운영 기준의 실적 최소기준은 심사 대상자 자격 요건일 뿐, 심사 합격을 보장하지 않습니다.</div>
           </div>
+
+          <div class="promo-req-box">
+            <div class="promo-req-title">
+              <span>📌 &lt;별첨1&gt; 학과 High IF 저널 목록 (총 ${highIfJournals.length}종)</span>
+              <span style="font-size:11.5px; font-weight:600; color:var(--ink-sub);">주/교신저자, 제1저자 지도학생 기준 · Review paper 제외</span>
+            </div>
+            <div class="journal-grid" id="high-if-journal-grid"></div>
+          </div>
         `;
 
         document.getElementById("promo-hire-date").addEventListener("change", updatePromotionCalcResult);
@@ -1322,6 +1451,7 @@
 
         updatePromotionCalcResult();
         renderPromoDetailOnly();
+        renderHighIfJournalList();
       }
 
       function showProfessorBubble(text, hintText, mode = "story", durationMs = 0) {
