@@ -1,1765 +1,13 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UNIST 에너지화학공학과 | 차세대 교수 오피스 가이드</title>
-  <script>
-    window.goToStage = function(stageNum, withStory) {
-      const s0 = document.getElementById("video-splash");
-      const s1 = document.getElementById("intro-screen");
-      const vid = document.getElementById("splash-video");
-
-      if (window.__splashTimer) {
-        clearTimeout(window.__splashTimer);
-        window.__splashTimer = null;
-      }
-
-      if (stageNum === 0) {
-        window.__splashDone = false;
-        if (s1) { s1.style.setProperty("display", "none", "important"); }
-        if (s0) { s0.style.setProperty("display", "flex", "important"); }
-        if (vid) {
-          vid.currentTime = 0;
-          vid.play().catch(() => {});
-        }
-      } else if (stageNum === 1) {
-        window.__splashDone = true;
-        if (vid) { try { vid.pause(); } catch(e) {} }
-        if (s0) { s0.style.setProperty("display", "none", "important"); }
-        if (s1) { s1.style.setProperty("display", "flex", "important"); }
-      } else if (stageNum === 2) {
-        window.__splashDone = true;
-        if (vid) { try { vid.pause(); } catch(e) {} }
-        if (s0) { s0.style.setProperty("display", "none", "important"); }
-        if (s1) { s1.style.setProperty("display", "none", "important"); }
-        if (withStory && typeof window.__startOfficeStory === "function") {
-          window.__startOfficeStory();
-        }
-      }
-    };
-  </script>
-  <style>
-    :root {
-      --bg-mint: #eef7f1;
-      --ink-main: #183228;
-      --ink-sub: #4f6b5f;
-      --accent-green: #2f7d5b;
-      --btn-sage: #5a7f69;
-      --btn-sage-hover: #4a6c58;
-      --card-border: #d2e4d9;
-      --card-bg: #f6fbf8;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
-      background: var(--bg-mint);
-      color: var(--ink-main);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    #video-splash {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: radial-gradient(circle at 50% 42%, #f4faf6 0%, #e4f1e8 65%, #d6e8dc 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 20px;
-      gap: 14px;
-    }
-
-    .splash-player-box {
-      width: min(68vw, 1020px);
-      max-height: 70vh;
-      aspect-ratio: 16 / 9;
-      border-radius: 22px;
-      overflow: hidden;
-      background: #101915;
-      box-shadow: 0 22px 54px rgba(24, 50, 40, 0.18);
-      border: 2px solid rgba(255, 255, 255, 0.92);
-    }
-
-    @media (max-width: 900px) {
-      .splash-player-box {
-        width: min(88vw, 760px);
-        max-height: 62vh;
-      }
-    }
-
-    #splash-video { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .splash-controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      z-index: 105;
-    }
-
-    .splash-btn {
-      border: 1px solid #c5ddd0;
-      background: #ffffff;
-      color: var(--ink-main);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 9px 18px;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(24, 50, 40, 0.08);
-    }
-
-    .splash-btn.primary {
-      background: var(--btn-sage);
-      border-color: var(--btn-sage);
-      color: #ffffff;
-    }
-
-    .splash-btn.primary:hover {
-      background: var(--btn-sage-hover);
-    }
-
-    #intro-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 28px 20px 84px;
-      background: radial-gradient(circle at 50% 38%, #f6fbf7 0%, #e7f3eb 68%, #deede3 100%);
-    }
-
-    .intro-card {
-      position: relative;
-      z-index: 85;
-      width: 100%;
-      max-width: 680px;
-      background: #ffffff;
-      border-radius: 26px;
-      padding: clamp(32px, 5vw, 52px) clamp(24px, 5vw, 48px);
-      text-align: center;
-      box-shadow: 0 22px 54px rgba(24, 50, 40, 0.08);
-      border: 1px solid rgba(197, 221, 208, 0.65);
-    }
-
-    .intro-badge {
-      display: inline-block;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #3f6650;
-      background: #eaf3ed;
-      padding: 7px 16px;
-      border-radius: 999px;
-      margin-bottom: 22px;
-    }
-
-    .intro-title {
-      font-size: clamp(28px, 4.4vw, 42px);
-      font-weight: 800;
-      line-height: 1.24;
-      color: #16221c;
-      margin-bottom: 16px;
-    }
-
-    .intro-title-green { color: #5f8d4e; }
-
-    .intro-sub {
-      font-size: 15.5px;
-      color: #67746d;
-      margin-bottom: 30px;
-    }
-
-    .click-btn-halo {
-      display: inline-flex;
-      padding: 12px;
-      border-radius: 999px;
-      background: rgba(154, 184, 166, 0.22);
-      position: relative;
-      z-index: 90;
-    }
-
-    #click-btn {
-      min-width: 196px;
-      padding: 15px 36px;
-      border-radius: 999px;
-      border: none;
-      background: var(--btn-sage);
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(74, 108, 88, 0.26);
-    }
-
-    #click-btn:hover { background: var(--btn-sage-hover); }
-
-    .intro-footer-bar {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 22px;
-      display: flex;
-      justify-content: space-between;
-      padding: 0 24px;
-      z-index: 82;
-      pointer-events: none;
-    }
-
-    .intro-footer-bar > button { pointer-events: auto; }
-
-    .video-trigger-btn, .direct-enter-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      border-radius: 999px;
-      padding: 10px 18px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .video-trigger-btn {
-      background: #ffffff;
-      color: #26382f;
-      border: 1px solid #d5e4db;
-    }
-
-    .direct-enter-btn {
-      background: var(--btn-sage);
-      color: #ffffff;
-      border: none;
-    }
-
-    #office-stage {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 20px 32px;
-      position: relative;
-      z-index: 10;
-    }
-
-    .stage-header {
-      width: 100%;
-      max-width: 1180px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .stage-title-group h1 { font-size: 20px; font-weight: 800; }
-    .stage-title-group p { font-size: 13px; color: var(--ink-sub); margin-top: 2px; }
-
-    .stage-header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .header-link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      border: 1px solid #c5ddd0;
-      background: #f6fbf8;
-      color: var(--ink-main);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 8px 13px;
-      border-radius: 10px;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .header-link-btn:hover {
-      background: #ffffff;
-      border-color: #79b899;
-    }
-
-    .reopen-intro-btn {
-      border: 1px solid #c5ddd0;
-      background: #ffffff;
-      color: var(--ink-main);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .reopen-intro-btn:hover {
-      background: #f6fbf8;
-      border-color: #79b899;
-    }
-
-    .office-frame {
-      position: relative;
-      width: 100%;
-      max-width: 1180px;
-      aspect-ratio: 16 / 9;
-      border-radius: 18px;
-      overflow: hidden;
-      background: #e6efe9;
-      box-shadow: 0 20px 50px rgba(24, 50, 40, 0.14);
-      border: 2px solid #ffffff;
-    }
-
-    #office-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
-
-    .cutout-layer { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
-    .cutout-wrapper { position: absolute; inset: 0; transition: transform 0.22s ease-out, filter 0.22s ease-out; }
-    .cutout-wrapper.is-hovered {
-      transform: translate3d(0, -6px, 0);
-      filter: drop-shadow(0 0 4px rgba(186, 230, 253, 0.98)) drop-shadow(0 0 10px rgba(125, 211, 252, 0.88));
-      z-index: 8;
-    }
-    .cutout-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; opacity: 0; }
-    .cutout-wrapper.is-hovered .cutout-img { opacity: 1; }
-
-    .hotspot-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 9; pointer-events: none; }
-    .item-hit { pointer-events: visibleFill; cursor: pointer; fill: transparent; }
-
-    #prof-bubble {
-      position: absolute;
-      left: 50%;
-      top: 9.5%;
-      transform: translate(-50%, 6px) scale(0.96);
-      z-index: 16;
-      width: min(390px, 80%);
-      background: rgba(255, 255, 255, 0.97);
-      border: 1.5px solid #9fd4ba;
-      border-radius: 18px;
-      padding: 11px 16px;
-      box-shadow: 0 12px 28px rgba(24, 50, 40, 0.18);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    #prof-bubble.visible { opacity: 1; transform: translate(-50%, 0) scale(1); }
-    .prof-bubble-head { display: flex; justify-content: space-between; margin-bottom: 4px; }
-    .prof-name-tag { font-size: 11.5px; font-weight: 800; color: var(--accent-green); background: #eaf6ef; padding: 2px 8px; border-radius: 999px; }
-    .prof-step-hint { font-size: 11px; color: var(--ink-sub); }
-    .prof-line { font-size: 13.5px; line-height: 1.48; }
-
-    #hover-tag {
-      position: absolute;
-      z-index: 30;
-      pointer-events: none;
-      opacity: 0;
-      transform: translate(-50%, -115%);
-      transition: opacity 0.12s ease;
-      background: rgba(255, 255, 255, 0.97);
-      border: 1px solid rgba(125, 211, 252, 0.95);
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
-      padding: 8px 14px;
-      border-radius: 14px;
-      text-align: center;
-      white-space: nowrap;
-    }
-    #hover-tag.visible { opacity: 1; }
-    .hover-item-name { display: block; font-size: 11.5px; font-weight: 700; color: #0284c7; margin-bottom: 2px; }
-    .hover-topic-text { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink-main); }
-
-    .quick-grid {
-      width: 100%;
-      max-width: 1180px;
-      margin-top: 16px;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    @media (max-width: 920px) {
-      .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 600px) {
-      .quick-grid { grid-template-columns: 1fr; }
-    }
-
-    .quick-card {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-align: left;
-      background: var(--card-bg);
-      border: 1.5px solid var(--card-border);
-      border-radius: 16px;
-      padding: 13px 16px;
-      cursor: pointer;
-    }
-    .quick-card:hover, .quick-card.is-synced { background: #ffffff; border-color: #79b899; }
-    .quick-icon { flex-shrink: 0; width: 38px; height: 38px; border-radius: 11px; background: #e8f3ed; display: flex; align-items: center; justify-content: center; font-size: 20px; }
-    .quick-code { display: block; font-size: 12px; font-weight: 600; color: var(--accent-green); }
-    .quick-label { display: block; font-size: 14px; }
-
-    #modal-backdrop, #video-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      background: rgba(15, 23, 42, 0.5);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    #modal-backdrop.open, #video-modal.open { display: flex; }
-
-    .modal-card, .video-modal-card {
-      width: 100%;
-      max-width: 520px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: #ffffff;
-      border-radius: 18px;
-      padding: 24px;
-    }
-    .modal-card.caution-wide { max-width: 740px; }
-    .modal-card.wide { max-width: 1060px; }
-    .video-modal-card { max-width: 820px; }
-
-    .modal-top, .video-modal-top { display: flex; justify-content: space-between; margin-bottom: 12px; }
-    .modal-tag { font-size: 12px; font-weight: 700; color: var(--accent-green); background: #eaf6ef; padding: 4px 10px; border-radius: 999px; }
-    .modal-close { border: none; background: #f1f5f9; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 16px; }
-    .modal-title { font-size: 21px; font-weight: 800; margin-bottom: 8px; }
-    .modal-desc { font-size: 14.5px; color: #334155; margin-bottom: 14px; line-height: 1.55; }
-    .modal-list { background: #f7fbf9; border: 1px solid #e1efe7; border-radius: 12px; padding: 14px 16px; font-size: 13.5px; line-height: 1.7; }
-    .modal-list li { margin-left: 16px; }
-
-    .dir-toolbar { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
-    .dir-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-    .dir-tab { border: 1px solid #cde3d6; background: #f6fbf8; color: var(--ink-main); font-size: 12.5px; font-weight: 700; padding: 6px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
-    .dir-tab.active { background: #2f7d5b; border-color: #2f7d5b; color: #ffffff; }
-    .dir-search { border: 1px solid #cde3d6; border-radius: 10px; padding: 7px 12px; font-size: 13px; min-width: 240px; }
-    .dir-meta-bar { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-sub); margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
-    .dir-table-wrap { max-height: 50vh; overflow: auto; border: 1px solid #e1efe7; border-radius: 12px; }
-    .dir-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    .dir-table th { position: sticky; top: 0; z-index: 2; background: #eaf5ef; padding: 10px 10px; border-bottom: 1px solid #d2e4d9; text-align: left; white-space: nowrap; }
-    .dir-table td { padding: 9px 10px; border-bottom: 1px solid #eef5f1; vertical-align: middle; }
-    .dir-table td.col-nowrap { white-space: nowrap; }
-    .dir-table td.col-cat { min-width: 72px; white-space: nowrap; }
-    .dir-table td.col-office { min-width: 135px; white-space: nowrap; }
-    .dir-table td.col-ext { min-width: 126px; white-space: nowrap; }
-    .dir-badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #eaf6ef; color: #2f7d5b; white-space: nowrap; }
-    .dir-badge.staff { background: #e8f1fb; color: #1d5fa7; }
-    .dir-badge.etc { background: #fef3c7; color: #92400e; }
-
-    .promo-calc-box {
-      background: linear-gradient(135deg, #f3faf6 0%, #eaf5ef 100%);
-      border: 1.5px solid #bfe0ce;
-      border-radius: 16px;
-      padding: 16px 18px;
-      margin-bottom: 16px;
-    }
-    .promo-calc-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .promo-calc-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--ink-main);
-    }
-    .promo-calc-controls {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    @media (max-width: 720px) {
-      .promo-calc-controls { grid-template-columns: 1fr; }
-    }
-    .promo-field label {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--ink-sub);
-      margin-bottom: 4px;
-    }
-    .promo-field input, .promo-field select {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid #bcd9c9;
-      background: #ffffff;
-      font-size: 13px;
-      color: var(--ink-main);
-      font-weight: 600;
-    }
-    .promo-result-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-    @media (max-width: 780px) {
-      .promo-result-grid { grid-template-columns: 1fr; }
-    }
-    .promo-result-card {
-      background: #ffffff;
-      border: 1px solid #d2e6db;
-      border-radius: 12px;
-      padding: 11px 13px;
-    }
-    .promo-res-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--accent-green);
-      margin-bottom: 4px;
-    }
-    .promo-res-date {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--ink-main);
-      margin-bottom: 3px;
-    }
-    .promo-res-sub {
-      font-size: 11.5px;
-      color: var(--ink-sub);
-      line-height: 1.45;
-    }
-    .promo-detail-card {
-      background: #ffffff;
-      border: 1px solid #dcebe2;
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-    }
-    .promo-detail-row {
-      display: grid;
-      grid-template-columns: 130px 1fr;
-      gap: 10px;
-      padding: 9px 0;
-      border-bottom: 1px solid #eef5f1;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-    .promo-detail-row:last-child { border-bottom: none; }
-    @media (max-width: 640px) {
-      .promo-detail-row { grid-template-columns: 1fr; gap: 3px; }
-    }
-    .promo-detail-key {
-      font-weight: 800;
-      color: var(--accent-green);
-    }
-    .promo-detail-val {
-      color: #26382f;
-      white-space: pre-line;
-    }
-    .promo-req-box {
-      background: #f8fbf9;
-      border: 1px solid #dcebe2;
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-    }
-    .promo-req-box:last-child {
-      margin-bottom: 0;
-    }
-    .promo-req-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--ink-main);
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .promo-req-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-    }
-    .promo-req-table th, .promo-req-table td {
-      padding: 8px 10px;
-      border-bottom: 1px solid #e5f0ea;
-      text-align: left;
-    }
-    .promo-req-table th {
-      background: #eaf5ef;
-      font-weight: 700;
-    }
-    .promo-note {
-      margin-top: 8px;
-      font-size: 11.5px;
-      color: var(--ink-sub);
-    }
-    .journal-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-    @media (max-width: 820px) {
-      .journal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 540px) {
-      .journal-grid { grid-template-columns: 1fr; }
-    }
-    .journal-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: #ffffff;
-      border: 1px solid #d9eae0;
-      border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 12.5px;
-    }
-    .journal-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-    .journal-num {
-      flex-shrink: 0;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #eaf5ef;
-      color: var(--accent-green);
-      font-size: 11px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .journal-name {
-      font-weight: 700;
-      color: var(--ink-main);
-      line-height: 1.35;
-    }
-    .journal-note {
-      flex-shrink: 0;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #1d5fa7;
-      background: #e8f1fb;
-      padding: 2px 7px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .travel-choice-box {
-      background: linear-gradient(135deg, #f3faf6 0%, #eaf5ef 100%);
-      border: 1.5px solid #bfe0ce;
-      border-radius: 16px;
-      padding: 24px 20px;
-      text-align: center;
-    }
-    .travel-choice-q {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--ink-main);
-      margin-bottom: 6px;
-    }
-    .travel-choice-sub {
-      font-size: 13px;
-      color: var(--ink-sub);
-      margin-bottom: 20px;
-    }
-    .travel-choice-btns {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .travel-dest-btn {
-      min-width: 170px;
-      padding: 14px 24px;
-      border-radius: 14px;
-      border: 1.5px solid #9fd4ba;
-      background: #ffffff;
-      color: var(--ink-main);
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(24, 50, 40, 0.06);
-    }
-    .travel-dest-btn.domestic {
-      background: var(--accent-green);
-      border-color: var(--accent-green);
-      color: #ffffff;
-    }
-    .travel-dest-btn.domestic:hover {
-      background: #256649;
-    }
-    .travel-dest-btn.overseas:hover {
-      background: #f6fbf8;
-      border-color: var(--accent-green);
-    }
-
-    .overseas-review-box {
-      background: #f8fbf9;
-      border: 1.5px solid #bfe0ce;
-      border-radius: 16px;
-      padding: 20px 22px;
-      text-align: left;
-    }
-    .overseas-review-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    .overseas-review-badge {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #1d5fa7;
-      background: #e8f1fb;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .overseas-review-q {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--ink-main);
-      margin-bottom: 12px;
-      line-height: 1.45;
-    }
-    .overseas-criteria-list {
-      background: #ffffff;
-      border: 1px solid #d5e6dc;
-      border-radius: 12px;
-      padding: 14px 16px 14px 30px;
-      font-size: 13px;
-      line-height: 1.72;
-      color: #1e293b;
-      margin-bottom: 16px;
-    }
-    .overseas-criteria-list > li {
-      margin-bottom: 6px;
-    }
-    .overseas-criteria-list > li:last-child {
-      margin-bottom: 0;
-    }
-    .overseas-sub-note {
-      display: block;
-      font-size: 12px;
-      color: #475569;
-      margin-top: 2px;
-      line-height: 1.55;
-    }
-    .overseas-decision-btns {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .overseas-yes-btn {
-      min-width: 150px;
-      padding: 12px 22px;
-      border-radius: 12px;
-      border: 1.5px solid #d97706;
-      background: #fffbeb;
-      color: #92400e;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .overseas-yes-btn:hover {
-      background: #fef3c7;
-    }
-    .overseas-no-btn {
-      min-width: 150px;
-      padding: 12px 22px;
-      border-radius: 12px;
-      border: none;
-      background: var(--accent-green);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .overseas-no-btn:hover {
-      background: #256649;
-    }
-    .overseas-required-alert {
-      background: #fff7ed;
-      border: 1.5px solid #ea580c;
-      border-radius: 14px;
-      padding: 18px 20px;
-      color: #7c2d12;
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.65;
-      margin-bottom: 16px;
-    }
-
-    .travel-caution-modal {
-      background: #fffdf5;
-      border: 1.5px solid #f59e0b;
-      border-radius: 16px;
-      padding: 22px 24px;
-      box-shadow: 0 12px 28px rgba(146, 64, 14, 0.12);
-    }
-    .travel-caution-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-    .travel-caution-badge {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #92400e;
-      background: #fef3c7;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .travel-caution-title {
-      font-size: 17px;
-      font-weight: 800;
-      color: #78350f;
-      margin-bottom: 10px;
-    }
-    .travel-caution-list {
-      background: #ffffff;
-      border: 1px solid #fde68a;
-      border-radius: 12px;
-      padding: 14px 18px 14px 28px;
-      font-size: 13.5px;
-      line-height: 1.85;
-      color: #1e293b;
-      margin-bottom: 16px;
-    }
-    .travel-caution-list li {
-      margin-bottom: 4px;
-      white-space: nowrap;
-    }
-    @media (max-width: 720px) {
-      .travel-caution-list li {
-        white-space: normal;
-      }
-    }
-    .travel-caution-list li:last-child {
-      margin-bottom: 0;
-    }
-    .travel-action-row {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .travel-btn-secondary {
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #334155;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 9px 16px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    .travel-btn-primary {
-      border: none;
-      background: var(--accent-green);
-      color: #ffffff;
-      font-size: 13.5px;
-      font-weight: 800;
-      padding: 9px 20px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    .travel-btn-primary:hover {
-      background: #256649;
-    }
-
-    .travel-guide-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: #f3faf6;
-      border: 1px solid #cde3d6;
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      font-size: 12.5px;
-    }
-    .travel-path-code {
-      font-weight: 800;
-      color: var(--accent-green);
-    }
-    .travel-step-card {
-      background: #ffffff;
-      border: 1px solid #dcebe2;
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-    }
-    .travel-step-head {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--ink-main);
-      margin-bottom: 8px;
-    }
-    .travel-sub-head {
-      font-size: 13px;
-      font-weight: 800;
-      color: #0369a1;
-      margin-top: 10px;
-      margin-bottom: 6px;
-    }
-
-    .portal-toolbar-capture {
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #ffffff;
-      margin-top: 6px;
-    }
-    .portal-toolbar-header {
-      background: #f8fafc;
-      border-bottom: 1px solid #e2e8f0;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 800;
-      color: #1e293b;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .portal-toolbar-body {
-      padding: 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      background: #ffffff;
-    }
-    .portal-btn-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px 10px;
-      border-radius: 5px;
-      border: 1px solid #93c5fd;
-      background: #f8fbff;
-      color: #1e40af;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .portal-btn-chip.target-apply {
-      border: 2.5px solid #0284c7;
-      background: #e0f2fe;
-      color: #0369a1;
-      font-weight: 800;
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
-    }
-    .portal-toolbar-callout {
-      padding: 8px 12px;
-      background: #f0f9ff;
-      border-top: 1px solid #bae6fd;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #0369a1;
-      line-height: 1.55;
-    }
-
-    .form-capture-stage {
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #f8fafc;
-      margin-top: 8px;
-    }
-    .form-capture-top {
-      background: #e2e8f0;
-      color: #1e293b;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 7px 12px;
-      border-bottom: 1px solid #cbd5e1;
-    }
-    .form-capture-row {
-      display: grid;
-      grid-template-columns: 118px 1.15fr 1fr;
-      align-items: center;
-      border-bottom: 1px solid #e2e8f0;
-      background: #ffffff;
-    }
-    .form-capture-row:last-child {
-      border-bottom: none;
-    }
-    @media (max-width: 760px) {
-      .form-capture-row {
-        grid-template-columns: 1fr;
-      }
-    }
-    .form-cap-label {
-      padding: 10px 12px;
-      background: #f1f5f9;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #1e293b;
-      border-right: 1px solid #e2e8f0;
-      align-self: stretch;
-      display: flex;
-      align-items: center;
-    }
-    .form-cap-field {
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
-      color: #0f172a;
-    }
-    .focus-box-blue {
-      border: 2px solid #0284c7;
-      background: #f0f9ff;
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .focus-box-green {
-      border: 2px solid #2f7d5b;
-      background: #f0fdf4;
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .focus-box-amber {
-      border: 2px solid #d97706;
-      background: #fffbeb;
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .cap-mock-input {
-      border: 1px solid #94a3b8;
-      background: #ffffff;
-      border-radius: 4px;
-      padding: 2px 7px;
-      font-size: 12px;
-      color: #0f172a;
-    }
-    .cap-radio-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 8px;
-      border-radius: 5px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      font-size: 12px;
-      font-weight: 600;
-      color: #334155;
-    }
-    .form-cap-note {
-      padding: 10px 12px;
-      font-size: 12px;
-      line-height: 1.6;
-      background: #fafdfb;
-      border-left: 1px solid #e2e8f0;
-      align-self: stretch;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .note-blue {
-      color: #0369a1;
-      font-weight: 700;
-    }
-    .note-green {
-      color: #166534;
-      font-weight: 700;
-    }
-    .note-amber {
-      color: #b45309;
-      font-weight: 700;
-    }
-    .note-red {
-      color: #b91c1c;
-      font-weight: 700;
-    }
-
-    .approval-rule-banner {
-      background: #f0f9ff;
-      border: 1.5px solid #7dd3fc;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #0c4a6e;
-      margin-top: 6px;
-      margin-bottom: 10px;
-      line-height: 1.65;
-    }
-    .approval-capture-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 10px;
-      margin-top: 8px;
-    }
-    @media (max-width: 780px) {
-      .approval-capture-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-    .approval-panel {
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      background: #ffffff;
-      padding: 10px;
-      font-size: 12px;
-    }
-    .approval-panel-title {
-      font-weight: 800;
-      color: #0369a1;
-      margin-bottom: 6px;
-      padding-bottom: 4px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-    .approval-mini-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 11.5px;
-    }
-    .approval-mini-table th, .approval-mini-table td {
-      border: 1px solid #e2e8f0;
-      padding: 4px 6px;
-      text-align: left;
-    }
-    .approval-mini-table th {
-      background: #f1f5f9;
-      font-weight: 700;
-    }
-    .approval-route-box {
-      border: 1.5px solid #0284c7;
-      border-radius: 6px;
-      background: #f8fbff;
-      padding: 8px;
-      margin-top: 6px;
-    }
-    .approval-route-step {
-      padding: 5px 8px;
-      border-radius: 5px;
-      background: #ffffff;
-      border: 1px solid #bae6fd;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 5px;
-    }
-    .approval-route-step:last-child {
-      margin-bottom: 0;
-    }
-    .approval-sub-notes {
-      margin-top: 8px;
-      font-size: 12px;
-      line-height: 1.65;
-      color: #0369a1;
-      font-weight: 700;
-    }
-
-    /* 04 외부강의·겸직·타업 전용 스타일 */
-    .ext-top-tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .ext-checker-card {
-      background: #f8fbf9;
-      border: 1.5px solid #bfe0ce;
-      border-radius: 16px;
-      padding: 18px 20px;
-      margin-bottom: 12px;
-    }
-    .ext-checker-q {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--ink-main);
-      margin-bottom: 6px;
-      line-height: 1.45;
-    }
-    .ext-checker-hint {
-      font-size: 12.5px;
-      color: var(--ink-sub);
-      margin-bottom: 14px;
-      line-height: 1.55;
-    }
-    .ext-checker-btns {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .ext-choice-yes {
-      padding: 11px 20px;
-      border-radius: 12px;
-      border: none;
-      background: var(--accent-green);
-      color: #ffffff;
-      font-size: 13.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .ext-choice-yes:hover {
-      background: #256649;
-    }
-    .ext-choice-no {
-      padding: 11px 20px;
-      border-radius: 12px;
-      border: 1.5px solid #94a3b8;
-      background: #ffffff;
-      color: #1e293b;
-      font-size: 13.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .ext-choice-no:hover {
-      background: #f1f5f9;
-    }
-    .ext-result-box {
-      background: #ffffff;
-      border: 2px solid #0284c7;
-      border-radius: 14px;
-      padding: 16px 18px;
-      margin-top: 10px;
-    }
-    .ext-result-badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 800;
-      color: #0369a1;
-      background: #e0f2fe;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-    .ext-result-title {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--ink-main);
-      margin-bottom: 8px;
-    }
-    .ext-alert-banner {
-      background: #fffbeb;
-      border: 1.5px solid #f59e0b;
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #78350f;
-      line-height: 1.6;
-      margin-bottom: 12px;
-    }
-    .ext-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    @media (max-width: 760px) {
-      .ext-grid-2 { grid-template-columns: 1fr; }
-    }
-    .ext-info-card {
-      background: #ffffff;
-      border: 1px solid #dcebe2;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 12.5px;
-      line-height: 1.65;
-    }
-    .ext-info-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--accent-green);
-      margin-bottom: 6px;
-    }
-    .ext-case-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-      margin-bottom: 12px;
-    }
-    .ext-case-table th, .ext-case-table td {
-      border: 1px solid #e2e8f0;
-      padding: 8px 9px;
-      text-align: left;
-      vertical-align: top;
-      line-height: 1.5;
-    }
-    .ext-case-table th {
-      background: #eaf5ef;
-      font-weight: 800;
-      color: var(--ink-main);
-    }
-    .ext-faq-item {
-      background: #ffffff;
-      border: 1px solid #dcebe2;
-      border-radius: 12px;
-      padding: 11px 14px;
-      margin-bottom: 8px;
-      font-size: 12.5px;
-      line-height: 1.6;
-    }
-    .ext-faq-item:last-child { margin-bottom: 0; }
-    .ext-faq-q {
-      font-weight: 800;
-      color: #0369a1;
-      margin-bottom: 4px;
-    }
-    .ext-faq-a {
-      color: #1e293b;
-    }
-  </style>
-</head>
-<body>
-  <section id="video-splash">
-    <div class="splash-player-box">
-      <video id="splash-video" src="intro.mp4" autoplay muted playsinline onended="window.goToStage(1)"></video>
-    </div>
-    <div class="splash-controls">
-      <button id="splash-mute-btn" class="splash-btn" type="button">🔇 소리 켜기</button>
-      <button id="splash-skip-btn" class="splash-btn primary" type="button" onclick="window.goToStage(1)">건너뛰기 →</button>
-    </div>
-  </section>
-
-  <section id="intro-screen">
-    <div class="intro-card">
-      <div class="intro-badge">UNIST Department of Energy and Chemical Engineering</div>
-      <h2 class="intro-title">Welcome to UNIST.<br /><span class="intro-title-green">Are you ready to join us?</span></h2>
-      <p class="intro-sub">unist 에너지화학공학과 신임 교원 교무 가이드 시스템</p>
-      <div class="click-btn-halo">
-        <button id="click-btn" type="button" onclick="window.goToStage(2, true)">CLICK</button>
-      </div>
-    </div>
-
-    <div class="intro-footer-bar">
-      <button id="play-intro-video-btn" class="video-trigger-btn" type="button">
-        <span>🎬</span>
-        <span>차세대 박사 인트로 영상 재생</span>
-      </button>
-      <button id="direct-enter-btn" class="direct-enter-btn" type="button" onclick="window.goToStage(2, false)">
-        <span>오피스 바로 입장 →</span>
-      </button>
-    </div>
-  </section>
-
-  <div id="video-modal">
-    <div class="video-modal-card">
-      <div class="video-modal-top">
-        <h3 class="video-modal-title">차세대 박사 인트로 영상</h3>
-        <button id="video-modal-close" class="modal-close" type="button">×</button>
-      </div>
-      <video id="intro-video" src="intro.mp4" controls playsinline style="width:100%; border-radius:12px;"></video>
-    </div>
-  </div>
-
-  <main id="office-stage">
-    <header class="stage-header">
-      <div class="stage-title-group">
-        <h1>차세대 교수의 연구실 가이드</h1>
-        <p>사물에 커서를 올리면 주제 안내와 차세대 교수의 한마디가 함께 나타납니다.</p>
-      </div>
-      <div class="stage-header-actions">
-        <a class="header-link-btn" href="https://www.unist.ac.kr/unist/index.do" target="_blank" rel="noopener noreferrer">🏫 UNIST 홈페이지 ↗</a>
-        <a class="header-link-btn" href="https://eche.unist.ac.kr/eche/index.do" target="_blank" rel="noopener noreferrer">🧪 에너지화학공학과 홈페이지 ↗</a>
-        <a class="header-link-btn" href="https://regulations.unist.ac.kr/" target="_blank" rel="noopener noreferrer">📜 원규관리시스템 ↗</a>
-        <button id="reopen-intro-btn" class="reopen-intro-btn" type="button" onclick="window.goToStage(0)">처음 화면으로</button>
-      </div>
-    </header>
-
-    <div class="office-frame" id="office-frame">
-      <img id="office-bg" src="office.png" alt="차세대 교수 연구실 배경" />
-      <div class="cutout-layer" id="cutout-layer"></div>
-      <svg class="hotspot-svg" id="hotspot-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
-
-      <div id="prof-bubble">
-        <div class="prof-bubble-head">
-          <span class="prof-name-tag">차세대 교수</span>
-          <span id="prof-step-hint" class="prof-step-hint">클릭해서 다음 이야기 ▶</span>
-        </div>
-        <p id="prof-line" class="prof-line"></p>
-      </div>
-
-      <div id="hover-tag"></div>
-    </div>
-
-    <section class="quick-grid" id="quick-grid"></section>
-  </main>
-
-  <div id="modal-backdrop">
-    <div class="modal-card" id="modal-card">
-      <div class="modal-top">
-        <span id="modal-tag" class="modal-tag">교무 안내</span>
-        <button id="modal-close" class="modal-close" type="button">×</button>
-      </div>
-      <h3 id="modal-title" class="modal-title"></h3>
-      <p id="modal-desc" class="modal-desc"></p>
-      <ul id="modal-list" class="modal-list"></ul>
-      <div id="directory-container" style="display:none; margin-top: 8px;"></div>
-      <div id="promotion-container" style="display:none; margin-top: 8px;"></div>
-      <div id="travel-container" style="display:none; margin-top: 8px;"></div>
-      <div id="external-container" style="display:none; margin-top: 8px;"></div>
-    </div>
-  </div>
-
-  <script>
-    (function() {
-      const GOOGLE_SHEET_EDIT_URL = "https://docs.google.com/spreadsheets/d/1tySobCvvl3wSHJpIpUuqGClPMeiDFVjqk72MlTInZLM/edit?gid=0#gid=0";
-      const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1tySobCvvl3wSHJpIpUuqGClPMeiDFVjqk72MlTInZLM/export?format=csv&gid=0";
-      const PROMO_SHEET_EDIT_URL = "https://docs.google.com/spreadsheets/d/1tySobCvvl3wSHJpIpUuqGClPMeiDFVjqk72MlTInZLM/edit?gid=220254082#gid=220254082";
-      const PROMO_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1tySobCvvl3wSHJpIpUuqGClPMeiDFVjqk72MlTInZLM/export?format=csv&gid=220254082";
-      const TRAVEL_SHEET_EDIT_URL = "https://docs.google.com/spreadsheets/d/1tySobCvvl3wSHJpIpUuqGClPMeiDFVjqk72MlTInZLM/edit?gid=1570470109#gid=1570470109";
-
-      const FALLBACK_DIRECTORY_ROWS = [
-        { category: "교원", name: "강석주", engName: "Seok Ju Kang", rank: "교수", office: "113동 301호", email: "sjkang@unist.ac.kr", ext: "3021", task: "배터리 센서 폴리머/유기합성" },
-        { category: "교원", name: "고현협", engName: "Hyunhyub Ko", rank: "교수", office: "104동 601-4호", email: "hyunhko@unist.ac.kr", ext: "2532", task: "센서 폴리머/유기합성 반도체" },
-        { category: "교원", name: "곽원진", engName: "Won Jin Kwak", rank: "부교수", office: "111동 401-1호", email: "wjkwak@unist.ac.kr", ext: "3038", task: "배터리" },
-        { category: "교원", name: "곽자훈", engName: "Ja Hun Kwak", rank: "부교수", office: "104동 801-3호", email: "jhkwak@unist.ac.kr", ext: "2552", task: "촉매/반응공학" },
-        { category: "교원", name: "구강희", engName: "Kang Hee Ku", rank: "부교수", office: "104동 701-6호", email: "kangheeku@unist.ac.kr", ext: "2951", task: "폴리머/유기합성 센서" },
-        { category: "교원", name: "권영국", engName: "Youngkook Kwon", rank: "부교수", office: "108동 601-13호", email: "ykwon@unist.ac.kr", ext: "1467", task: "수소 전기/광 화학 촉매/반응공학" },
-        { category: "교원", name: "김동석", engName: "Dong Suk Kim", rank: "교수", office: "104동 401-6호", email: "kimds@unist.ac.kr", ext: "3037", task: "태양전지" },
-        { category: "교원", name: "김동하", engName: "Dongha Kim", rank: "조교수", office: "104동 801-2", email: "hkkdh@unist.ac.kr", ext: "2601", task: "수소 촉매/반응공학 전기/광 화학" },
-        { category: "교원", name: "김영식", engName: "Youngsik Kim", rank: "교수", office: "113동 102호", email: "ykim@unist.ac.kr", ext: "2921", task: "배터리" },
-        { category: "교원", name: "김용환", engName: "Yong Hwan Kim", rank: "교수", office: "104동 401-3", email: "metalkim@unist.ac.kr", ext: "3068", task: "생물화공 촉매/반응공학 폴리머/유기합성" },
-        { category: "교원", name: "김진영", engName: "Jin Young Kim", rank: "교수", office: "104동 501-4호", email: "jykim@unist.ac.kr", ext: "2911", task: "태양전지 반도체 수소" },
-        { category: "교원", name: "류정기", engName: "Jungki Ryu", rank: "교수", office: "104동 401-5호", email: "jryu@unist.ac.kr", ext: "2564", task: "전기/광 화학 수소 촉매/반응공학" },
-        { category: "교원", name: "박성훈", engName: "Sunghoon Park", rank: "석좌교수", office: "104동 401-4호", email: "parksh@unist.ac.kr", ext: "2565", task: "생물화공" },
-        { category: "교원", name: "백종범", engName: "Jong-Beom Baek", rank: "교수", office: "104동 701-5호", email: "jbbaek@unist.ac.kr", ext: "2510", task: "폴리머/유기합성 수소 촉매/반응공학 전기/광 화학" },
-        { category: "교원", name: "백충기", engName: "Chunggi Baig", rank: "교수", office: "104동 601-5호", email: "cbaig@unist.ac.kr", ext: "2538", task: "폴리머/유기합성 열역학/전달현상 전산모사" },
-        { category: "교원", name: "서관용", engName: "Kwanyong Seo", rank: "교수", office: "113동 401호", email: "kseo@unist.ac.kr", ext: "2950", task: "태양전지 수소 반도체" },
-        { category: "교원", name: "석상일", engName: "Sang Il Seok", rank: "특훈교수", office: "104동 501-5호", email: "seoksi@unist.ac.kr", ext: "2946", task: "태양전지" },
-        { category: "교원", name: "송현곤", engName: "Hyun-Kon Song", rank: "교수", office: "104동 701-3호", email: "philiphobi@unist.ac.kr", ext: "2512", task: "배터리 수소 촉매/반응공학 전기/광 화학" },
-        { category: "교원", name: "신승재", engName: "Seung-Jae Shin", rank: "조교수", office: "104동 601-3호", email: "seungjae.shin@unist.ac.kr", ext: "2930", task: "전산모사 재료화학" },
-        { category: "교원", name: "안광진", engName: "Kwangjin An", rank: "교수", office: "104동 801-5호", email: "kjan@unist.ac.kr", ext: "2586", task: "촉매/반응공학 수소" },
-        { category: "교원", name: "양창덕", engName: "Changduk Yang", rank: "교수", office: "104동 701-4호", email: "yang@unist.ac.kr", ext: "2920", task: "태양전지 폴리머/유기합성 반도체 센서" },
-        { category: "교원", name: "오태훈", engName: "Tae Hoon Oh", rank: "조교수", office: "104동 601-3호", email: "oh.taehoon@unist.ac.kr", ext: "2270", task: "공정시스템 인공지능 자동화 및 최적화" },
-        { category: "교원", name: "이동욱", engName: "Dong Woog Lee", rank: "교수", office: "113동 306호", email: "dongwoog.lee@unist.ac.kr", ext: "2594", task: "폴리머/유기합성 센서 배터리 열역학/전달현상" },
-        { category: "교원", name: "이성국", engName: "Sung Kuk Lee", rank: "교수", office: "104동 401-2호", email: "sklee@unist.ac.kr", ext: "2514", task: "생물화공" },
-        { category: "교원", name: "이준희", engName: "Jun Hee Lee", rank: "교수", office: "104동 601-6호", email: "junhee@unist.ac.kr", ext: "2569", task: "반도체 전산모사 전기/광 화학 태양전지" },
-        { category: "교원", name: "이지석", engName: "Jiseok Lee", rank: "교수", office: "104동 601-7호", email: "jiseok@unist.ac.kr", ext: "2566", task: "센서 폴리머/유기합성 전기/광 화학" },
-        { category: "교원", name: "이창영", engName: "Chang Young Lee", rank: "교수", office: "104동 601-8호", email: "cylee@unist.ac.kr", ext: "2634", task: "센서 반도체 열역학/전달현상 수소" },
-        { category: "교원", name: "이현욱", engName: "Hyun-Wook Lee", rank: "교수", office: "111동 201-1호", email: "hyunwooklee@unist.ac.kr", ext: "2593", task: "배터리" },
-        { category: "교원", name: "임한권", engName: "Hankwon Lim", rank: "교수", office: "104동 701-7", email: "hklim@unist.ac.kr", ext: "2935", task: "공정설계/분석 수소 전산모사 열역학/전달현상 촉매/반응공학" },
-        { category: "교원", name: "장성연", engName: "Sung-Yeon Jang", rank: "교수", office: "108동 601-14", email: "syjang@unist.ac.kr", ext: "2923", task: "태양전지 폴리머/유기합성 수소 전기/광 화학" },
-        { category: "교원", name: "장지욱", engName: "Ji Wook Jang", rank: "교수", office: "104동 801-4호", email: "jiwjang@unist.ac.kr", ext: "3027", task: "수소 촉매/반응공학 전기/광 화학" },
-        { category: "교원", name: "장지현", engName: "Ji Hyun Jang", rank: "교수", office: "104동 501-6호", email: "clau@unist.ac.kr", ext: "2922", task: "수소 촉매/반응공학 전기/광 화학 배터리 반도체" },
-        { category: "교원", name: "정경민", engName: "Kyeong-Min Jeong", rank: "교수", office: "111동 301-2호", email: "kmjeong@unist.ac.kr", ext: "2596", task: "배터리 열역학/전달현상" },
-        { category: "교원", name: "정상호", engName: "Sangho Chung", rank: "조교수", office: "104동 801-6호", email: "s.chung@unist.ac.kr", ext: "2953", task: "촉매/반응공학 수소" },
-        { category: "교원", name: "최윤석", engName: "Yunseok Choi", rank: "교수", office: "113동 201호", email: "ys1choi@unist.ac.kr", ext: "2932", task: "배터리" },
-        { category: "행정실", name: "강동익", engName: "", rank: "파트리더", office: "104동 401-10호", email: "kdi2503@unist.ac.kr", ext: "3541", task: "행정실 업무총괄 / 기획(예산, 규정, 공간, 대관) / 교무(업적평가) / 산학프로그램 / BST" },
-        { category: "행정실", name: "류은서", engName: "", rank: "팀원", office: "104동 401-10호", email: "res79@unist.ac.kr", ext: "3545", task: "구매 및 자산 기자재 관리 / 시설물 / 홍보 및 홈페이지 / IT, 보안" },
-        { category: "행정실", name: "안민정", engName: "", rank: "팀원", office: "104동 401-10호", email: "minjungan@unist.ac.kr", ext: "3557", task: "학사(학과, 대학원) / 대학원 입학" },
-        { category: "행정실", name: "노혜지", engName: "", rank: "팀원", office: "104동 401-10호", email: "jiya1217@unist.ac.kr", ext: "3548", task: "교무(업적평가 제외 교원인사) / 교원 복무관리" },
-        { category: "행정실", name: "최연정", engName: "", rank: "팀원", office: "104동 401-10호", email: "choi.yj@unist.ac.kr", ext: "3546", task: "계약학과 프로그램 / 행사 / BST 프로젝트 / 기타 학과장 지정 업무" },
-        { category: "행정실", name: "정연경", engName: "", rank: "팀원", office: "104동 401-10호", email: "zzzkjy56@unist.ac.kr", ext: "3543", task: "학과 데이터 관리 / 기록물 / 서무 / 전문연 및 근로학생 관리" },
-        { category: "행정실", name: "주제엽", engName: "", rank: "팀원", office: "104동 401-10호", email: "jay918@unist.ac.kr", ext: "3547", task: "-" },
-        { category: "기타", name: "원내 통합 민원", engName: "", rank: "-", office: "-", email: "", ext: "8282", task: "원내 통합 민원 안내" },
-        { category: "기타", name: "IT 민원", engName: "", rank: "-", office: "-", email: "", ext: "1717", task: "IT·전산 민원 지원" },
-        { category: "기타", name: "보안 민원", engName: "", rank: "-", office: "-", email: "", ext: "112", task: "교내 보안 민원" },
-        { category: "기타", name: "안전 민원", engName: "", rank: "-", office: "-", email: "", ext: "119", task: "연구실·교내 안전 민원" },
-        { category: "기타", name: "우편실", engName: "", rank: "-", office: "-", email: "", ext: "6983", task: "우편·택배 수발신" },
-        { category: "기타", name: "주차 민원", engName: "", rank: "-", office: "-", email: "", ext: "6957", task: "교내 주차 등록 및 민원" }
-      ];
-
-      const FALLBACK_PROMO_DATA = {
-        "재임용": {
-          "기준": "교원인사 운영요령 제 13조 6항",
-          "대상": "ㆍ재임용 심사 대상자 중 심사 신청 의사를 표한 교원에 한하여 진행 (대상자 개별안내)\nㆍ최소 필요 기준\n  - 연평균 SCI급 논문 1편 이상 또는 이에 상응한다고 교원인사위원회에서 인정하는 업적\n  - 학사과정 강의평가 평균이 소속 학과의 학사과정 평균 이상 또는 3.7 이상 (임기종료 학기 강의평가 결과 제외). 단, 학사과정 강의를 시행하지 않은 경우에는 대학원과정 강의평가 평균이 소속 학과의 대학원과정 강의평가 평균 이상 또는 3.9 이상",
-          "업적기준": "ㆍ현 계약기간 시작일 이후부터 심사서류 및 업적 제출 기한까지의 교육, 연구, 봉사, 산학협력실적\n* 정년보장 및 재임용 심사 대상자는 연구 및 산학협력 실적에 한하여 교원인사위원회 개최 전날까지 추가 보완 가능",
-          "평가사항": "ㆍ연구 및 강의평가 충족 여부\nㆍ재임용에 해당하는 교원인사 심의 자료 일체 (심사 별 제출서류 안내 참조)",
-          "제출서류": "1. 학과장 추천서\n2. 영문 C.V.\n3. 업적평가요약표, 업적평가표 각 1부\n4. 논문 별 표지 각 1부\n5. 영문 업적기술서"
-        },
-        "부교수 승진": {
-          "기준": "교원인사 운영요령 제6장(승진)",
-          "대상": "ㆍ최소 근무년수: 조교수 경력 4년 이상인 자 (단, 뛰어난 업적이 있다고 판단되는 경우 학과 및 대학인사위원회의 심의를 거쳐 추천 가능)\nㆍ신규임용 후 첫 번째 승진의 경우 전임직 교원에 상응하는 임용 전 경력에 따라 최소 근무 연수를 단축 적용 가능 (단, 본교 임용 후 1년 이상 경과하여야 함)",
-          "업적기준": "ㆍ임용 이후부터 심사서류 및 업적 제출기한까지의 교육, 연구, 봉사, 산학협력 실적 (단, 임용 전 경력을 합산하여 심사하는 경우 임용 전 연구업적 포함 가능)",
-          "평가사항": "ㆍ기본적인 교육, 연구, 봉사, 산학협력 업적을 종합 평가 (SCI급 양적/질적 수준 또는 산학협력(특허, 기술이전 등))\nㆍ학과 최소기준: L1급(상위 7%) 또는 High IF 저널 3편 이상 (주/교신저자 기준, 제1저자 지도학생, Review paper 제외)\nㆍ기타: 2년, 5년 JIF Percentile 및 Eigenfactor 기준 저널 등급 중 최상위 값 인정",
-          "제출서류": "1. 학과장 추천서\n2. 타대학 비교자료\n3. 대표논문 목록\n4. 업적평가요약표, 업적평가표 각 1부\n5. 영문 C.V.\n6. 논문 별 표지 각 1부\n7. 영문 업적기술서\n8. 학과 요청자료(논문실적)"
-        },
-        "교수 승진": {
-          "기준": "교원인사 운영요령 제6장(승진)",
-          "대상": "ㆍ최소 근무년수: 정년보장 후 2년 이상인 자 (단, 뛰어난 업적이 있다고 판단되는 경우 학과 및 대학인사위원회의 심의를 거쳐 추천 가능)\nㆍ신규임용 후 첫 번째 승진의 경우 전임직 교원에 상응하는 임용 전 경력에 따라 최소 근무 연수를 단축 적용 가능 (단, 본교 임용 후 1년 이상 경과하여야 함)",
-          "업적기준": "ㆍ부교수 임용 이후부터 심사서류 및 업적 제출기한까지의 교육, 연구, 봉사, 산학협력 실적 (단, 임용 전 경력을 합산하여 심사 하는 경우 임용 전 연구업적 포함 가능)",
-          "평가사항": "ㆍ교육, 연구, 봉사, 산학협력 업적을 종합평가하되, 학문 분야별 WoS 상위 7% (2Y JIF Percentile 93% 이상) 이내 저널 논문 등 연구의 질적 평가를 위주로 함 (주저자/교신저자 기준)\nㆍ학과 최소기준: High IF급 저널 5편 이상 (부교수 이후 실적 기준, Review paper 제외)",
-          "제출서류": "1. References\n2. 학과장 추천서\n3. 타대학 비교자료\n4. 대표논문 목록\n5. 업적평가요약표, 업적평가표 각 1부\n6. 영문 C.V.\n7. 영문 연구계획서\n8. 논문 별 표지 각 1부\n9. 영문 업적기술서\n10. 학과 요청자료(논문실적)"
-        },
-        "정년보장": {
-          "기준": "교원인사 운영요령 제7장(정년보장임용)",
-          "대상": "ㆍ심사 시기: 신규임용 후 7년 이내\n* 예외적용 (임용일별 연장 특례): 2010.12.31. 이전 임용 교원 2년, 2011.11.1~2012.8.1 임용 교원 1년",
-          "업적기준": "ㆍ임용 이후부터 심사서류 및 업적 제출기한까지의 교육, 연구, 봉사, 산학협력 실적 (재임기간 전체에 해당하는 실적)\n* 정년보장 및 재임용 심사 대상자는 연구 및 산학협력실적에 한하여 교원인사위원회 개최 전날까지 추가 보완 가능",
-          "평가사항": "ㆍ교육, 연구, 봉사, 산학협력업적을 종합평가하되, 학문분야별 WoS 상위 7% (2Y JIF Percentile 93% 이상) 이내 저널 논문 등 연구의 질적 평가를 위주로 함 (주저자/교신저자 기준)\nㆍ학과 최소기준: High IF급 저널 4편 이상 (Review paper 제외)",
-          "제출서류": "1. References\n2. 학과장 추천서\n3. 타대학 비교자료\n4. 대표논문 목록\n5. 업적평가요약표, 업적평가표 각 1부\n6. 영문 C.V.\n7. 영문 연구계획서\n8. 논문 별 표지 각 1부\n9. 영문 업적기술서\n10. 학과 요청자료(논문실적)"
-        }
-      };
-
-      const FALLBACK_HIGH_IF_JOURNALS = [
-        { no: "1", name: "Nature/Nature Sisters", note: "" },
-        { no: "2", name: "Science", note: "" },
-        { no: "3", name: "Advanced Materials", note: "" },
-        { no: "4", name: "Journal of the American Chemical Society", note: "" },
-        { no: "5", name: "PNAS", note: "" },
-        { no: "6", name: "Angewandte Chemie International Edition", note: "" },
-        { no: "7", name: "Nano letters", note: "" },
-        { no: "8", name: "Physical Review Letters", note: "" },
-        { no: "9", name: "Energy & Environmental Science", note: "" },
-        { no: "10", name: "Advanced Energy Materials", note: "" },
-        { no: "11", name: "ACS Nano", note: "" },
-        { no: "12", name: "Advanced Functional Materials", note: "" },
-        { no: "13", name: "Science Advances", note: "19.5월추가" },
-        { no: "14", name: "Joule", note: "19.5월추가" },
-        { no: "15", name: "Chem", note: "2019년 5월추가" }
-      ];
-
-      /* 국내출장 데이터 (시트 gid=1570470109 기준) */
-      const DOMESTIC_TRAVEL_DATA = {
-        cautions: [
-          "사전 신청이 원칙이므로, 출장일 이후 신청하는 경우 사유서 필수 첨부",
-          "주말, 공휴일 출장의 경우 출장 일정에 대한 증빙 필수 첨부",
-          "2일 이상의 출장인 경우, 비고 란에 일자별 일정 기입 필요"
-        ],
-        path: "Portal > 인사급여 > 출장/외부강의/타업행위 > 국내출장/외부강의 신청 탭",
-        step1: "1. 신청 버튼 클릭",
-        toolbarButtons: [
-          { label: "신청", icon: "📄", isTarget: true },
-          { label: "수정", icon: "✏️", isTarget: false },
-          { label: "조회", icon: "👓", isTarget: false },
-          { label: "취소/회수", icon: "↩️", isTarget: false },
-          { label: "전체선택", icon: "☑️", isTarget: false },
-          { label: "전체해제", icon: "⬜", isTarget: false },
-          { label: "출장신청서 다운로드/출력", icon: "🖨️", isTarget: false },
-          { label: "출장 후 외부강의신고", icon: "📝", isTarget: false },
-          { label: "외부강의신청서 다운로드/출력", icon: "🖨️", isTarget: false }
-        ],
-        step2Title: "2. 내용 작성",
-        fieldNotes: [
-          {
-            label: "* 출장유형",
-            fieldHtml: `<span class="focus-box-blue"><span class="cap-mock-input">관외출장 ▾</span></span>`,
-            noteHtml: `<span class="note-blue">· 관내출장: 울산 내 출장</span><br/><span class="note-blue">· 관외출장: 울산 이외 타지역 출장</span>`
-          },
-          {
-            label: "* 출장기간",
-            fieldHtml: `<span class="focus-box-green"><span class="cap-mock-input">2025.07.29</span> ~ <span class="cap-mock-input">2025.07.30</span> <label><input type="checkbox" disabled /> 중복출장 사유</label> <span class="cap-mock-input" style="min-width:86px;">&nbsp;</span></span>`,
-            noteHtml: `<span class="note-green">· 출장 시작일(2025.07.29) 및 종료일(2025.07.30) 입력</span>`
-          },
-          {
-            label: "* 출장지",
-            fieldHtml: `<span class="cap-mock-input">부산</span> <label><input type="checkbox" disabled /> 공용차량이용</label> <span class="focus-box-blue"><label><input type="checkbox" checked disabled /> 자차이용</label> <span style="font-size:11.5px;">자차이용사유</span> <span class="cap-mock-input" style="min-width:74px;">&nbsp;</span></span>`,
-            noteHtml: `<span class="note-blue">· 자차이용 시 반드시 자차이용 체크</span>`
-          },
-          {
-            label: "* 출장기관",
-            fieldHtml: `<span class="cap-mock-input">부산대학교</span> <span class="focus-box-blue"><label><input type="checkbox" disabled /> 학회출장</label></span>`,
-            noteHtml: `<span class="note-blue">· 학회 출장 시 학회출장 체크 후 하단 학술행사 정보 입력 필요</span>`
-          },
-          {
-            label: "* 출장목적",
-            fieldHtml: `<span class="cap-mock-input" style="min-width:170px;">연구 협의</span>`,
-            noteHtml: `<span class="note-green">· 출장 목적 입력</span>`
-          },
-          {
-            label: "* 비고",
-            fieldHtml: `<span class="focus-box-green" style="width:100%;"><span class="cap-mock-input" style="flex:1;">7/29: 이동 및 연구 협의 / 7/30: 공동실험 및 복귀</span></span>`,
-            noteHtml: `<span class="note-green">· 2일 이상의 출장인 경우, 비고 란에 일자별(7/29, 7/30 등) 일정 기입 필요</span>`
-          },
-          {
-            label: "* 출장재원",
-            fieldHtml: `
-              <div style="display:flex; flex-direction:column; gap:6px; width:100%;">
-                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-                  <span class="focus-box-blue"><label><input type="radio" name="mock-fund" checked disabled /> 교비</label></span>
-                  <span class="focus-box-green"><label><input type="radio" name="mock-fund" disabled /> 연구비</label></span>
-                  <span class="focus-box-amber"><label><input type="radio" name="mock-fund" disabled /> 기타</label></span>
-                </div>
-                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-                  <span class="cap-radio-pill"><label><input type="radio" name="mock-fund-sub" disabled /> 외부지원</label></span>
-                  <span class="cap-radio-pill"><label><input type="radio" name="mock-fund-sub" disabled /> 타기관 공동연구</label></span>
-                  <span class="cap-radio-pill"><label><input type="radio" name="mock-fund-sub" disabled /> 자비</label></span>
-                </div>
-              </div>
-            `,
-            noteHtml: `
-              <span class="note-blue">1) 교비: 출장 시 계정 정보는 담당자에게 문의 (정산 시 계정 정보 변경 가능)</span><br/>
-              <span class="note-green">2) 연구비: UNIST에서 수행하는 과제 중 출장일을 기준으로 본인이 수행(참여)하고 있는 과제가 조회되며 그 중 선택 가능</span><br/>
-              <span class="note-amber">3) 기타: 기타 선택 시 외부지원 / 타기관 공동연구 / 자비 중 선택 가능</span>
-            `
-          }
-        ],
-        step3Title: "3. 결재상신",
-        step3SubmitSub: "- 결재상신방법",
-        step3SubmitButtons: [
-          { label: "이전화면", icon: "⬅️", isTarget: false },
-          { label: "임시저장", icon: "💾", isTarget: false },
-          { label: "신규 결재상신", icon: "🚚", isTarget: true },
-          { label: "첨부문서", icon: "🔍", isTarget: true }
-        ],
-        step3SubmitCallout: "· 증빙자료 첨부 필요 시 '첨부문서' 클릭하여 첨부 후 '신규 결재상신' 버튼 클릭",
-        step3RouteSub: "- 결재선 지정 방법",
-        step3Rule: "결재선은 기본적으로 '학과담당자(에너지화학공학과 행정실 노혜지) 검토 > 학과장(에너지화학공학과장 고현협) 전결'로 지정",
-        step3Callout: "· 결재선 지정 완료 후 [결재상신] 버튼 클릭 (증빙/사유서 등이 있는 경우 [첨부파일] 버튼으로 함께 첨부)"
-      };
-
-      /* 국외출장 심의 대상 5가지 및 신청 절차 데이터 (시트 gid=1570470109 F2~R95 최신 반영) */
-      const OVERSEAS_TRAVEL_DATA = {
-        reviewCriteria: [
-          "여행기간이 근무일 기준 14일을 초과하는 공무국외여행",
-          "여행경비의 전부 또는 일부를 소속기관 외의 기관ㆍ단체 등이 부담하는 공무국외여행",
-          "시찰, 견학, 참관, 자료 수집 등을 주된 목적으로 하는 공무국외여행",
-          "10명 이상의 단체 공무국외여행",
-          "여행경비의 전부 또는 일부를 개인이 부담하는 공무국외여행"
-        ],
-        criterion2Note: "(단, 학회 또는 학술회의 참석 시 국내ㆍ외 국가기관, 지방자치단체 및 그 부속기관과 산하단체, 교육 연구기관 및 학술단체에서 부담하는 경우 심사를 생략할 수 있다.)",
-        requiredAlert: "국외출장 신청 전 사전 심의가 필요한 경우, 학과 공무국외여행심사위원회의 심사가 선행되어야 합니다. 행정실 담당자에게 문의하세요! (노혜지, 내선 3548)",
-        cautions: [
-          "국외출장은 출국예정일 14일 전 신청 필요, 이후 신청 시 사유서 필수 첨부",
-          "항공기 탑승일을 제외한 전체 일자에 공무 일정 필수(연차 등 개인일정을 혼합하여 진행 불가)",
-          "귀국 후 30일 이내에 공무국외여행 결과보고서 제출 필요"
-        ],
-        path: "Portal > 인사급여 > 출장/외부강의/타업행위 > 국외출장/외부강의 신청 탭",
-        step1: "1. 신청 버튼 클릭",
-        toolbarButtons: [
-          { label: "신청", icon: "📄", isTarget: true },
-          { label: "수정", icon: "✏️", isTarget: false },
-          { label: "조회", icon: "👓", isTarget: false },
-          { label: "취소/회수", icon: "↩️", isTarget: false },
-          { label: "전체선택", icon: "☑️", isTarget: false },
-          { label: "전체해제", icon: "⬜", isTarget: false },
-          { label: "출장신청서 다운로드/출력", icon: "🖨️", isTarget: false },
-          { label: "출장 후 외부강의신고", icon: "📝", isTarget: false },
-          { label: "외부강의신청서 다운로드/출력", icon: "🖨️", isTarget: false }
-        ],
-        step2Title: "2. 내용 작성",
-        fieldNotes: [
-          {
-            label: "* 출장기간",
-            fieldHtml: `<span class="focus-box-green"><span class="cap-mock-input">출국예정일</span> ~ <span class="cap-mock-input">귀국예정일</span></span>`,
-            noteHtml: `<span class="note-green">· 출국예정일 14일 전까지 신청 필수 (14일 이내 신청 시 사유서 필수 첨부)</span>`
-          },
-          {
-            label: "* 출장지",
-            fieldHtml: `<span class="cap-mock-input">방문 국가 및 도시</span>`,
-            noteHtml: `<span class="note-blue">· 방문 국가 및 도시(기관명) 정확히 입력</span>`
-          },
-          {
-            label: "* 출장목적",
-            fieldHtml: `<span class="cap-mock-input" style="min-width:150px;">국제학회 발표 및 연구교류</span> <span class="focus-box-blue"><label><input type="checkbox" checked disabled /> 학회출장</label></span>`,
-            noteHtml: `
-              <span class="note-blue">· 학회 출장인 경우 반드시 체크!</span><br/>
-              <span class="note-red">※ 영리행위를 주된 목적으로 하여 적정한 동료심사 및 발표과정을 운영하지 않고 과장된 정보를 제공하는 부실학회에 참석하지 않도록 점검 필요</span>
-            `
-          },
-          {
-            label: "* 재원정보",
-            fieldHtml: `
-              <div style="display:flex; flex-direction:column; gap:6px; width:100%;">
-                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-                  <span class="focus-box-blue"><label><input type="radio" name="mock-os-fund" checked disabled /> 교비</label></span>
-                  <span class="focus-box-green"><label><input type="radio" name="mock-os-fund" disabled /> 연구비</label></span>
-                  <span class="focus-box-amber"><label><input type="radio" name="mock-os-fund" disabled /> 기타</label></span>
-                </div>
-                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-                  <span class="cap-radio-pill"><label><input type="radio" name="mock-os-fund-sub" disabled /> 외부지원</label></span>
-                  <span class="cap-radio-pill"><label><input type="radio" name="mock-os-fund-sub" disabled /> 타기관 공동연구</label></span>
-                  <span class="cap-radio-pill"><label><input type="radio" name="mock-os-fund-sub" disabled /> 자비</label></span>
-                </div>
-              </div>
-            `,
-            noteHtml: `
-              <span class="note-blue">1) 교비: 교비 출장시 계정 정보는 담당자에게 문의 (정산시 계정 정보 변경 가능)</span><br/>
-              <span class="note-green">2) 연구비: UNIST에서 수행하는 과제 중 출장일을 기준으로 본인이 수행(참여)하고 있는 과제가 조회되며 그 중 선택 가능</span><br/>
-              <span class="note-amber">3) 기타: 기타 선택 시 외부지원 / 타기관 공동연구 / 자비 중 선택 가능</span>
-            `
-          },
-          {
-            label: "* 교통비",
-            fieldHtml: `
-              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                <span class="focus-box-amber"><label><input type="checkbox" disabled /> 렌터카사용</label></span>
-                <span class="focus-box-blue"><label><input type="checkbox" disabled /> 국내(한국) 자차이동</label></span>
-              </div>
-            `,
-            noteHtml: `
-              <span class="note-amber">· 현지 렌터카 사용 시 '렌터카사용' 체크 (렌터카 사용 시 추후 일비의 1/2 차감됨)</span><br/>
-              <span class="note-blue">· 공항 이동을 위해 국내에서 자차를 이용하는 경우 '국내(한국) 자차이동' 체크</span>
-            `
-          },
-          {
-            label: "* 세부일정",
-            fieldHtml: `
-              <div style="display:flex; flex-direction:column; gap:4px; width:100%;">
-                <span class="focus-box-green" style="width:100%;"><span class="cap-mock-input" style="flex:1;">1일차 (출국): 인천 출발 → 현지 도착</span></span>
-                <span class="focus-box-green" style="width:100%;"><span class="cap-mock-input" style="flex:1;">2일차 (공무): 국제학회 구두발표 및 연구교류</span></span>
-              </div>
-            `,
-            noteHtml: `<span class="note-green">· 세부일정은 일정별 라인을 구분하여 입력 (탑승일 제외 전체 일자 공무 일정 필수)</span>`
-          },
-          {
-            label: "* 사전승인사항",
-            fieldHtml: `<span class="focus-box-blue"><label><input type="checkbox" disabled /> 심의여부</label></span> <span class="cap-mock-input" style="min-width:140px;">공무국외여행심사위원회 심의서류 첨부</span>`,
-            noteHtml: `<span class="note-blue">· 심의 대상으로서 사전에 공무국외여행심사위원회의 심의를 받은 경우 '심의여부' 체크 (심의 관련 문서 첨부 필수)</span>`
-          }
-        ],
-        step3Title: "3. 결재상신",
-        step3SubmitSub: "- 결재상신방법",
-        step3SubmitButtons: [
-          { label: "이전화면", icon: "⬅️", isTarget: false },
-          { label: "임시저장", icon: "💾", isTarget: false },
-          { label: "신규 결재상신", icon: "🚚", isTarget: true },
-          { label: "첨부문서", icon: "🔍", isTarget: true }
-        ],
-        step3SubmitCallout: "· 첨부문서 클릭하여 '1) 항공권 예약 내역, 2) 초청레터, 학회정보 등 일정 증빙' 첨부 후 신규 결재상신 버튼 클릭",
-        step3RouteSub: "- 결재선 지정 방법",
-        step3RuleBasic: "기본 결재선: 학과담당자(노혜지) 검토 > 학과장님(고현협) 전결",
-        step3RuleLong: "7일 이상의 국외출장 결재선: 학과담당자(노혜지) > 일상감사(감사실장) > 학과장님(고현협) 전결",
-        step3Callout: "· 결재선 지정 완료 후 결재상신 버튼 클릭"
-      };
-
-      /* 04 외부강의·겸직·타업 데이터 */
-      const EXTERNAL_WORK_DATA = {
+const EXTERNAL_WORK_DATA = {
         lecture: {
-          concept: "청탁금지법 제10조 제1항 및 「울산과학기술원 임직원 행동강령」 제23조 제1항에 따라 직무와 관련되거나 지위·직책 등에서 유래하는 사실상의 영향력을 통해 요청받은 교육·홍보·토론회·세미나·공청회 또는 그 밖의 회의 등에서 한 강의·강연·기고 등(온라인 강의·사회자 역할 포함)을 말합니다.",
+          concept: "청탁금지법 제10조 제1항 및 「울산과학기술원 임직원 행동강령」 제23조 제1항에 따라 자신의 직무와 관련되거나 그 지위·직책 등에서 유래되는 사실상의 영향력을 통하여 요청받은 교육·홍보·토론회·세미나·공청회 또는 그 밖의 회의 등에서 한 강의·강연·기고 등을 말합니다.",
           deadlineKnown: "외부강의등을 마친 날로부터 10일 이내 신고(사전 신고 가능)",
-          deadlineUnknown: "사례금을 미리 알 수 없는 경우 사례금액 제외 사항을 먼저 신고한 뒤, 사례금을 안 날로부터 5일 이내 보완 신고",
-          omissionNote: "신고를 누락한 경우 기한(10일)이 경과했더라도 사유서를 첨부하여 반드시 신고해야 합니다.",
-          feeLimit: "상한액: 시간당 100만원(총액 제한 없음), 기고 건당 100만원 (강의료·원고료·출연료 등 명목 불문 일체 포함 / 식비·숙박비는 청탁금지법 제8조 금품등 수수 금지 규정 별도 처리)",
-          excessFee: "상한액 초과 사례금을 받은 경우 사실을 안 날로부터 2일 이내 총장에게 신고하고 제공자에게 초과금액을 지체없이 반환",
-          monthlyCount: "대가를 받고 수행하는 외부강의등이 월 3회를 초과하는 경우 총장의 사전승인을 받아야 함(단, 국가·지자체 요청, 사전 겸직허가 수행, 법령 근거 위원회 참석 등은 횟수 산정에서 제외)",
-          path: "UNIST 포탈 > 인사급여 > 출장/외부강의/타업행위 > 외부강의 신청 (근무시간 내 출타 시 출장 또는 휴가로 복무 신고 필수)",
+          deadlineUnknown: "사례금을 받기로 하였으나 그 총액 등을 알 수 없는 경우 사례금액을 제외한 사항을 신고한 후 사례금을 안 날부터 5일 이내 보완(사례금 입력) 신고",
+          omissionNote: "외부강의등의 신고를 누락한 경우, 외부강의등의 신고기한(10일)이 경과하였어도 사유서를 첨부하여 반드시 신고",
+          feeLimit: "상한액: 100만원/시간(총액 제한 없음), 100만원/건(기고의 경우) — 강의료, 원고료, 출연료 등 명목에 관계없이 외부강의등 제공자가 제공하는 일체의 사례금 포함",
+          excessFee: "본원이 정하는 금액을 초과하는 사례금을 받은 경우 사실을 안 날로부터 2일 이내에 총장에게 신고 후 제공자에게 초과금액을 지체없이 반환",
+          monthlyCount: "월 3회를 초과하여 대가를 받고 외부강의등을 하는 경우 총장의 사전승인을 받아야 함(단, 국가나 지방자치단체에서 요청하거나 겸직허가를 받고 수행하는 외부강의등은 그 횟수에 포함하지 아니함)",
+          path: "UNIST 포탈 → 인사급여 → 출장/외부강의/타업행위 → 외부강의 신청 (근무시간 내 외부강의등 활동을 위한 출타 시 출장 또는 휴가로 복무 신고 필수)",
           approvalLines: [
             { target: "일반교원(학과)", normal: "학과장 → 교무팀원(검토) → 교무팀장 → 교무처장 → 부총장", over3: "학과장 → 부총장(교무팀) → 총장(교무팀)" },
             { target: "일반교원(학부)", normal: "학부장 → 교무팀원(검토) → 교무팀장 → 교무처장 → 부총장", over3: "학부장 → 부총장(교무팀) → 총장(교무팀)" },
@@ -1767,23 +15,24 @@
             { target: "학부장", normal: "교무팀원(검토) → 교무팀장 → 교무처장 → 부총장", over3: "교무팀원(검토) → 부총장(교무팀) → 총장(교무팀)" }
           ],
           exemptions: [
-            "사례금이 없는 경우(2020.5.27. 청탁금지법 개정 반영)",
-            "국가기관 및 지방자치단체·교육청(국·공립 유·초·중·고·대 포함)이 요청한 경우 (*공공기관은 신고 대상)",
-            "소속 기관장의 사전 겸직허가를 받고 겸직기관 직무 수행을 위해 회의 등에 참석하는 경우",
-            "법령(조례·규칙 포함)에 근거한 위원회 등에 위원으로 참석하는 경우(평가·정책자문 등)"
+            "사례금이 없는 경우('20.5.27. 청탁금지법 개정)",
+            "국가나 지방자치단체가 요청한 경우(*국회·법원·헌재·선관위·감사원·인권위·공수처·중앙행정기관 및 소속기관·국립 유·초·중·고·대, 광역·기초 지자체 및 17개 시·도교육청·공립 유·초·중·고·대 해당 / 공공기관은 외부강의 신고 대상)",
+            "소속 기관장의 사전 겸직허가를 받고 그 겸직기관에 겸직하는 직무를 수행하기 위해 회의 등에 참석하는 경우",
+            "법령(조례·규칙을 포함)에 근거한 위원회 등에 위원으로 참석하는 경우(평가, 정책자문 등 / 「국가연구개발혁신법」 등 R&D 법령상 과제평가단 평가위원 위촉 활동 포함)"
           ]
         },
         concurrent: {
-          definition: "「교원 겸직 허가 지침」상 '겸직'은 UNIST 재직 교원이 총장의 사전승인을 얻어 일정 기간 타 기관에 전속하지 아니하고 그 기관의 직을 얻어 근무하는 것을 말합니다.",
-          allowedTime: "주당 8시간 또는 월 32시간(월 근무시간의 1/5) 이내 신청 가능 (겸직·타업행위·타교출강 합산 기준, 1/5 초과 시 신청 불가)",
-          periodLimit: "겸직(비영리) 기간은 3년을 초과할 수 없습니다. (조회 시점 이전 일자 선택 시 지연 신청에 해당하므로 지연사유 및 본인 서명이 포함된 지연사유서 첨부 필수)",
-          profitRule: "원칙적으로 영리업무 종사 불가하며, 예외적으로 허용되는 영리 겸직은 학과 인사위원회 및 단과대학 인사위원회 심의를 거쳐 교무팀으로 공문 시행해야 합니다.",
-          portalPath: "Portal > 인사급여 > 출장/외부활동 > 겸직/타업행위 신청 (대외활동종류: '겸직(비영리)' 체크)",
+          definition: "「교원 겸직 허가 지침」상 '겸직'은 울산과기원에 재직 중인 교원이 총장의 사전승인을 얻어 일정 기간 타 기관에 전속하지 아니하고 그 기관의 직을 얻어 근무하는 것을 말합니다. (겸직(비영리) 기간은 3년을 초과할 수 없음)",
+          allowedTime: "주당 8시간 또는 월 32시간(월 근무시간의 1/5) 이내 신청 가능 (겸직·타업행위·타교출강 합산 기준, 월 1/5 초과 시 신청 불가)",
+          periodLimit: "겸직(비영리) 기간은 3년 이내 / 조회 시점 이전 일자 선택 시 지연 신청에 해당하므로 지연사유 및 본인 서명이 포함된 지연사유서 첨부 필수",
+          profitRule: "겸직 중 비영리 겸직은 포탈에서 신청 가능하고, 예외적으로 허용되는 영리 겸직의 경우 학과 인사위와 단과대학 인사위의 심의를 거쳐 교무팀으로 공문 시행(※ 영리업무: 상업·공업·금융업 등 영리 업무를 스스로 경영하여 영리를 추구함이 현저한 업무, 사기업체의 이사·감사·무한책임사원·지배인·발기인·임원 등, 계속적으로 재산상 이득을 목적으로 하거나 정기적으로 보수를 수취하는 업무)",
+          portalPath: "인사급여 → 출장/외부활동 → 겸직/타업행위 신청 (교무팀 문의: 최수지, 1104 / susie.choi@unist.ac.kr)",
           steps: [
-            "01. 대외활동 현황 조회: 월 1/5(32시간) 허용 시간 및 누적 현황 확인",
-            "02. 신고자 정보 및 대외활동종류 선택: '겸직(비영리)' 체크 후 요청기관(기관명, 대표자, 담당부서·담당자, 연락처)과 참여내역(기간, 직책, 활동) 입력",
-            "03. 세부 참여내역 '추가': 기관 유형(위원회, 타교(출강), 학회, 기타(비영리기관)), 월근무시간, 보수지급여부(체크박스), 보수액, 보수상세, UNIST 근무계획(학생지도·연구수행·강의 계획 등) 입력",
-            "04. 증빙 및 상신: '첨부문서'로 증빙 업로드 후 '신규 결재상신' (최종 결재권자: 부총장 전결 / 교무팀 문의: 최수지, 내선 1104)"
+            "01. '인사급여 → 출장/외부활동'에서 대외활동 현황 조회(월 1/5·32시간 허용 시간 확인)",
+            "02. 좌측 '겸직/타업행위 신청'에서 조회기간 및 상태 설정 후 '조회'(연간 사례금 총액·월 활동시간 확인)",
+            "03. '신청' 클릭 후 대외활동종류에서 '겸직(비영리)' 체크, 요청기관(기관명, 대표자, 담당부서·담당자, 연락처) 및 참여내역(기간, 직책, 활동) 작성",
+            "04. 세부 참여내역 '추가' 클릭 후 기관 유형(위원회, 타교(출강), 학회, 기타(비영리기관)), 월근무시간, 보수지급여부(실비 수당 수령 시 체크), 보수액, 보수상세, UNIST 근무계획(학생지도·연구수행·강의 계획 등) 입력",
+            "05. '첨부문서' 선택 후 증빙 업로드 및 '신규 결재상신' (행정직원 대리신청 가능, 중간 결재자 수정 및 첨부파일 추가/삭제 권한 보유)"
           ],
           approvalPaths: [
             { role: "일반교원(학과)", route: "학과장 → 교무팀원(검토) → 교무팀장 → 교무처장 → 부총장" },
@@ -1795,41 +44,113 @@
           ]
         },
         otherWork: {
-          definition: "외부강의에 해당하지 않는 용역, 자문, 고문 활동 등 일시적 또는 일정 기간 동안 재산상 이익을 목적으로 타기관의 다른 업무에 종사하는 행위입니다. (기술자문은 산학기획팀/기술사업화팀 문의)",
-          approvalTiming: "타업행위 시작 전 사전 승인 필수 (사전 승인이 불가한 경우 사유서를 첨부하여 사후 승인 진행)",
+          definition: "「교원 겸직 허가 지침」상 '타업행위'는 일시적 또는 일정 기간 동안 재산상 이익을 얻을 목적으로 타기관에 자문·고문 활동 및 용역 등 다른 업무에 종사하는 것을 말합니다(외부강의에 해당하지 않는 용역, 자문 등 / 기술자문은 산학기획팀·기술사업화팀 문의).",
+          approvalTiming: "타업행위 시작 전 승인 필수 (사전 승인이 불가한 경우 사유서 첨부하여 사후 승인)",
           keyRules: [
             "활동시간 한도: 주당 8시간 또는 월 32시간(월 근무시간의 1/5) 이내 (겸직·타업행위·타교출강 합산)",
-            "영리업무 제한: 계속적으로 재산상 이득을 목적으로 하거나 정기적으로 보수를 수취하는 영리업무 종사 불가",
-            "장기타업(3개월 이상): 교무팀으로 공문 시행하여 사전 승인 신청",
-            "고액 사례금 결재: 타업행위 사례금의 연간 누적 합계 금액이 2천만원 이상인 경우 위임전결요령에 따라 차상급자 승인 필수",
-            "복무관리: 근무시간 내 타업행위 출타 시 출장 또는 휴가로 복무 신고 필수"
+            "영리업무 불가: 계속적으로 재산상 이득을 목적으로 하거나 정기적으로 보수를 수취하는 영리업무 수행 불가",
+            "장기타업(3개월 이상): 공문으로 사전 승인 신청(→ 교무팀)",
+            "고액 사례금 승인: 타업행위 사례금의 연간 누적 합계 금액이 2천만원 이상일 경우 위임전결요령에 따라 차상급자 승인 필수",
+            "복무관리: 근무시간 내 타업행위를 위한 출타 시 출장 또는 휴가로 복무 신고 필수"
           ],
           exemptions: [
-            "국가나 지방자치단체가 요청한 경우 (*범위 확인, 상한액 초과 시 신고 필수)",
-            "법령 근거 위원회 활동인 경우 (상한액 초과 시 신고 필수)"
+            "국가나 지방자치단체가 요청한 경우(*범위 확인, 상한액 초과 시 신고 필수)",
+            "법령 근거 위원회 활동인 경우(상한액 초과 시 신고 필수)"
           ],
-          portalPath: "Portal > 인사급여 > 출장/외부활동 > 겸직/타업행위 신청 (대외활동종류: '타업행위' 체크)",
+          portalPath: "UNIST 포탈 → 인사급여 → 출장/외부활동 → 겸직/타업행위 신청 (대외활동종류: '타업행위' 체크)",
           steps: [
-            "01. 조회기간·상태 설정 후 '조회': 기존 건 및 연간 사례금 총액·해당 월 활동시간 확인",
-            "02. 대외활동종류 '타업행위' 선택 후 요청기관·참여내역 작성",
-            "03. 세부 참여내역 '추가'(반복 일정은 '복사' 활용): 참여일자, 참여시작시간, 참여종료시간, 소요시간(HH:MM), 사례금(KRW), 기타사항 입력",
-            "04. '첨부문서' 업로드 후 '신규 결재상신' (시간 및 사례금 합계는 결재완료 시 반영)"
+            "01. 대외활동 현황 조회 및 검색정보 조회기간·상태 설정 후 '조회'(연간 사례금 총액·조회 시점 해당 월 기준 월 활동시간 확인)",
+            "02. 대외활동종류 체크박스에서 '타업행위' 선택 후 요청기관 및 참여내역 작성",
+            "03. 세부 참여내역 '추가' 선택(반복 일정은 '추가' 옆 '복사' 활용) 후 참여일자, 참여시작시간, 참여종료시간, 소요시간(HH:MM), 사례금(KRW), 기타사항 작성",
+            "04. '첨부문서' 선택 후 증빙 업로드 및 '신규 결재상신' (시간 및 사례금은 결재완료 시 반영)"
           ]
         },
         cases: [
-          { scene: "강의·강연 (온라인 포함)", lecture: "O", otherWork: "X", note: "요청에 의해 다수인에게 의견·지식 전달 및 사례금 발생 시 외부강의 신고" },
-          { scene: "회의·교육·홍보·토론회·세미나·공청회·사회자 진행 (온라인 포함)", lecture: "O", otherWork: "X", note: "의견·정보 교환 회의 형태 또는 사회자 역할 시 외부강의 해당" },
-          { scene: "외부 요청 기고 (신문·잡지 원고 작성 후 사례금 수령)", lecture: "O", otherWork: "X", note: "건당 100만원 상한 적용" },
-          { scene: "사전 겸직 허가를 받은 기관·학교 직무 수행 및 출강", lecture: "X", otherWork: "X", note: "허가된 고유 겸직 직무 수행에 해당 (외부강의 별도 신고 불필요)" },
-          { scene: "국가·지자체·교육청 요청 또는 법령 근거 위원회 참석", lecture: "X", otherWork: "타업 범위 확인", note: "외부강의 신고 제외 대상(단, 법령 근거 위원회 활동 중 상한액 초과 시 신고)" },
-          { scene: "논문심사·채용면접위원·개별 온라인 심사/서면 평가·시험출제", lecture: "X", otherWork: "O", note: "다수인 대상 강의나 회의 형태가 아니므로 타업행위 신고 대상" },
-          { scene: "회의 형태가 아닌 용역·자문·고문 활동", lecture: "X", otherWork: "O", note: "사전 승인 대상(기술자문은 산학기획팀/기술사업화팀 문의)" }
+          {
+            category: "강의·강연",
+            scene: "요청에 의해 다수인을 대상으로 의견·지식을 전달하는 형태로 사례금을 받았거나 받을 예정인 경우(온라인 포함)",
+            lecture: "O",
+            otherWork: "X",
+            note: "온라인 동영상 강의도 전달매체가 온라인일 뿐 다수인 대상 의견·지식 전달 형태이므로 외부강의등 해당"
+          },
+          {
+            category: "회의·교육·홍보·토론회·세미나·공청회",
+            scene: "요청에 의한 여럿이 모여 의견·정보 등을 교환하는 회의형태로 사례금을 받았거나 받을 예정인 경우(온라인 포함)",
+            lecture: "O",
+            otherWork: "X",
+            note: "공청회·간담회 등에서 사회자 역할을 맡아 회의를 진행하는 경우도 외부강의등에 해당"
+          },
+          {
+            category: "기고",
+            scene: "신문·잡지 등에 싣기 위하여 외부의 요청에 따라 원고를 써서 보내 사례금을 받았거나 받을 예정인 경우",
+            lecture: "O",
+            otherWork: "X",
+            note: "기고 건당 100만원 상한액 적용"
+          },
+          {
+            category: "사전 겸직 허가 학교 출강",
+            scene: "사전 겸직 허가를 받은 학교로 출강하는 경우",
+            lecture: "X",
+            otherWork: "X",
+            note: "소속기관장의 사전 겸직허가를 받고 겸직하는 고유 직무를 수행하는 것이므로 외부강의등에 해당하지 않음"
+          },
+          {
+            category: "심사·면접·평가·출제",
+            scene: "논문심사, 채용면접위원으로 심사 및 면접에 따른 사례금 수령 / 개별적인 온라인 심사 및 서면 평가 / 시험출제위원으로 시험문제 출제",
+            lecture: "X",
+            otherWork: "O",
+            note: "다수인 대상 의견·지식 전달이나 회의형태가 아니므로 외부강의등에 해당하지 아니하며 타업행위 신고 대상"
+          },
+          {
+            category: "용역 및 자문",
+            scene: "다수인 대상이 아니거나 회의형태가 아닌 용역이나 자문(서면회의·서면평가·서면심사·서면자문·보고서용역·집필·원고료 등)",
+            lecture: "X",
+            otherWork: "O",
+            note: "외부강의등에 해당하지 않으나 본원 원규상 타업행위 신고·사전승인 필요"
+          },
+          {
+            category: "국가·지자체 요청",
+            scene: "국가나 지방자치단체로부터 요청받은 경우",
+            lecture: "X",
+            otherWork: "범위 확인",
+            note: "국가기관·지방자치단체·교육청(국·공립 유·초·중·고·대 포함) 요청은 외부강의 신고 제외(※ 공공기관은 외부강의 신고 대상)"
+          },
+          {
+            category: "기타 대외활동",
+            scene: "학회에서 발간하는 잡지 기고문 편집 및 수정을 위한 편집위원 활동 / 외부로부터 요청받지 않은 책 집필을 위한 원고 작성 / 잡지·저널 등 요청 없이 공모·심사에 의해 실시하는 논문 게재 / 방송 다큐멘터리 등 원고 작성",
+            lecture: "X",
+            otherWork: "O",
+            note: "외부강의등 신고 대상 'X', 타업행위 'O'"
+          },
+          {
+            category: "방송 출연 및 문화예술행위",
+            scene: "언론 인터뷰, 스포츠 해설, 방송 예능 프로그램 등 출연 / 연주회 또는 전시회에서의 연주·공연 또는 전시",
+            lecture: "X",
+            otherWork: "O",
+            note: "연주회·전시회의 연주·공연·전시는 문화예술행위로 외부강의등에 불포함, 타업행위 'O'"
+          }
         ],
         faqs: [
-          { q: "근무시간이 아닌 시간이나 휴직 중에도 외부강의 신고를 해야 하나요?", a: "근무시간 여부와 관계없이 사례금이 발생하는 외부강의등이면 신고 대상이며, 휴직자도 사례금 수수 시 10일 이내 신고 및 초과사례금 반환 대상입니다." },
-          { q: "같은 날 2회 강의하거나 며칠에 걸쳐 강의하면 각각 건수로 보나요?", a: "강의 일자가 다르면 주제·대상이 같아도 별개 건이며, 같은 날이라도 대상이나 주제가 다르면 각각 사례금 지급 대상에 해당합니다." },
-          { q: "동일 기관에서 연간 300만원을 초과해 외부강의를 해도 되나요?", a: "외부강의등 사례금 규정은 청탁금지법 제8조의 특별규정으로 연간 300만원 상한 제한이 없으나, 기관장이 공정한 직무수행을 저해한다고 판단하면 제한할 수 있습니다." },
-          { q: "겸직·타업행위 입력 후 활동시간과 사례금은 언제 합산되나요?", a: "임시저장이나 결재중 상태에서는 반영되지 않으며, 최종 결재가 완료된 시점에 조회 화면의 월 활동시간 및 연간 사례금 총액에 반영됩니다." }
+          { q: "외부강의등의 상한액은 얼마인지?", a: "청탁금지법 제2조제2호 다목 및 라목에 따라 외부강의등은 시간당 상한액이 있으며 1시간(기고 1건) 100만원 이내입니다." },
+          { q: "외부강의등의 횟수 제한은 없는지?", a: "청탁금지법 상 횟수 제한은 없으나, 행동강령에 따라 월 3회 초과 시 총장의 사전승인을 받아야 합니다(단, 국가·지자체 요청, 겸직허가 수행, 법령 근거 위원회 등은 횟수에서 제외)." },
+          { q: "휴직자가 외부강의등을 할 경우에도 신고를 해야 하는지?", a: "휴직자의 경우도 사례금을 받는 외부강의등을 할 경우 외부강의등을 마친 날로부터 10일 이내에 신고해야 하며, 초과사례금 수수 시에도 신고 및 반환해야 합니다." },
+          { q: "하루가 넘어가는 컨퍼런스의 경우 식비·숙박비를 주최 측에서 제공하는 것이 가능한지?", a: "외부강의등의 과정에서 제공되는 식비·숙박비 등은 외부강의등 사례금과 별도로 청탁금지법 제8조의 금품등 수수 금지 규정에 따라 처리됩니다." },
+          { q: "국책연구기관 연구원들이 자문하는 경우가 많은데, 이 경우도 외부강의등에 해당되는지?", a: "개별적으로 자문하는 경우에는 외부강의등에 해당되지 않지만, 회의 형태로 이루어지는 자문회의 등은 외부강의등에 해당합니다." },
+          { q: "근무시간이 아닌 시간 외부강의등을 하는 경우에도 신고대상인지?", a: "근무시간인지 여부를 불문하고 신고대상입니다." },
+          { q: "외부강의등으로 동일기관으로부터 연간 300만원을 초과하여 수수한 경우 청탁금지법 제8조제1항 위반인지?", a: "외부강의등 사례금 수수 제한에 관한 법 제10조는 일반적인 금품등 수수 금지에 관한 법 제8조의 특별규정이고, 법 제10조에서는 연간 상한액에 대한 제한은 없습니다. 다만, 소속기관장은 공정한 직무수행을 저해할 수 있다고 판단되는 경우 외부강의등을 제한할 수 있습니다." },
+          { q: "강의등의 대상 및 내용(주제)은 같지만 강의등 일자가 다른 경우 각각 사례금 지급대상에 해당되는지?", a: "강의등 일자가 다른 이상 대상 및 내용(주제)의 동일 여부를 불문하고 사례금 지급대상인 외부강의등에 해당합니다." },
+          { q: "강의등의 일자가 같은 날에 2회 강의등을 한 경우 사례금 지급대상인지?", a: "강의등 일자가 같더라도 대상이나 내용(주제) 중 어느 하나라도 다르면 모두 사례금 지급대상에 해당합니다." },
+          { q: "외부강의등 사례금에 원고료도 포함되는지?", a: "외부강의등 사례금에는 강의료, 원고료, 출연료 등 명목에 관계없이 외부강의등과 관련하여 교원에게 제공되는 일체의 사례금을 포함합니다." },
+          { q: "교원이 겸직허가를 받고 학교 출강을 나가는 경우 외부강의등에 해당되는지?", a: "소속기관장의 사전 겸직허가를 받고 학교 출강을 나가는 경우는 사전 허가를 받고 겸직하는 고유 직무를 수행하는 것이므로 외부강의등에 해당하지 않습니다." },
+          { q: "법령(조례·규칙을 포함)에 근거한 위원회 등에 위원으로 참석하는 경우 법 제10조의 외부강의등에 해당되는지?", a: "전문성 등을 이유로 법령에 근거한 위원회 등의 위원으로 임명·위촉·선출되어 회의에 참석하는 것은 법령에서 정한 위원회 위원으로서의 고유 업무를 수행하는 것이므로 외부강의등이라고 할 수 없습니다." },
+          { q: "공청회, 간담회 등의 회의에서 사회자 등의 역할을 맡아 회의를 진행하는 경우에는 외부강의등에 해당하는지?", a: "공청회, 간담회 등의 회의에서 사회자 등의 역할을 맡아 회의를 진행하는 경우는 다수인을 대상으로 의견·지식을 전달하는 형태이거나 의견·정보 등을 교환하는 회의형태이므로 외부강의등에 해당합니다." },
+          { q: "연주회 또는 전시회에서 연주·공연 또는 전시를 하는 것도 외부강의등에 포함되는지?", a: "연주회·전시회에서의 연주·공연·전시는 문화예술행위로서 의견·지식을 전달한다고 보기 어려우며 회의형태도 아니므로 외부강의등에 해당하지 않습니다(타업행위 신고)." },
+          { q: "교원이 시험출제위원으로 위촉되어 시험출제업무를 하는 경우 출제위원으로 참석하는 행위가 외부강의등에 해당되는지?", a: "시험출제는 응시자의 능력을 평가하기 위한 문제를 내는 행위로서 다수인을 대상으로 의견·지식을 전달하는 형태라거나 의견·정보 등을 교환하는 회의형태라고 보기 어려우므로 외부강의등에 해당하지 아니합니다(타업행위 신고)." },
+          { q: "온라인 동영상 강의도 외부강의등에 해당되는지?", a: "온라인 강의의 경우 전달매체가 온라인 형식일 뿐 다수인을 대상으로 의견·지식을 전달하는 형태이므로 외부강의등에 해당합니다." },
+          { q: "서면회의, 서면평가, 서면심사, 서면자문, 논문심사, 보고서용역, 집필, 원고료는 외부강의등에 해당되지 않으므로 금액에 상관없이 신고의무가 없는 것인지?", a: "외부강의등의 형태에 해당하지 않으므로 청탁금지법상 외부강의등에 해당하지 않으나 본원 원규상 타업행위 신고가 필요합니다." },
+          { q: "외부강의등을 요청한 자가 교육부에서 만든 기관인 대전광역새일센터인데 국가나 지방자치단체로 봐야하는지?", a: "청탁금지법 제10조제2항 단서에서 제외하는 '국가기관 및 지방자치단체'는 ① 국회·법원·헌법재판소·선거관리위원회·감사원·국가인권위원회·고위공직자범죄수사처·중앙행정기관 및 그 소속기관(국립 유·초·중·고·대 포함), ② 지방자치단체 및 17개 시·도교육청(공립 유·초·중·고·대 포함)이므로, 대전광역새일센터는 국가나 지방자치단체에 해당하지 않습니다." },
+          { q: "중간 결재자 수정 권한 보유 여부?", a: "수정 가능하며, 첨부파일 삭제 또는 추가도 가능합니다." },
+          { q: "외부활동 시간 및 사례금 계산 단계?", a: "결재완료 시 반영됩니다(임시저장 또는 결재중일 경우 반영 안 됨). 타업행위 연간사례금 총액은 조회 화면에서 확인 가능하며, 월 활동시간은 조회 시점의 해당 월을 기준으로 합니다." }
         ]
       };
 
@@ -1981,8 +302,6 @@
       let currentPromoTab = "부교수 승진";
 
       let travelStep = "select";
-
-      /* extStep: "select" | "checker_q1" | "checker_q2" | "result_concurrent" | "result_lecture" | "result_other" | "guide_concurrent" | "guide_lecture" | "guide_other" | "guide_cases" */
       let extStep = "select";
 
       function setModalWidthMode(mode) {
@@ -2837,7 +1156,6 @@
         }
       }
 
-      /* 04 외부강의·겸직·타업 UI (유형 선택 + 대상 판별 메뉴) */
       function renderExternalUI() {
         if (extStep === "select") {
           setModalWidthMode("caution");
@@ -2977,7 +1295,7 @@
               <button type="button" class="dir-tab ${extStep === "guide_lecture" ? "active" : ""}" id="tab-ext-lecture">🎤 외부강의</button>
               <button type="button" class="dir-tab ${extStep === "guide_concurrent" ? "active" : ""}" id="tab-ext-concurrent">🤝 겸직</button>
               <button type="button" class="dir-tab ${extStep === "guide_other" ? "active" : ""}" id="tab-ext-other">💼 타업행위</button>
-              <button type="button" class="dir-tab ${extStep === "guide_cases" ? "active" : ""}" id="tab-ext-cases">📋 구분 사례 · FAQ</button>
+              <button type="button" class="dir-tab ${extStep === "guide_cases" ? "active" : ""}" id="tab-ext-cases">📋 구분 사례 · FAQ (${EXTERNAL_WORK_DATA.cases.length}건 / ${EXTERNAL_WORK_DATA.faqs.length}문항)</button>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button type="button" class="travel-btn-secondary" id="btn-ext-open-checker">🧭 대상 확인 질문</button>
@@ -3103,22 +1421,24 @@
         } else if (extStep === "guide_cases") {
           bodyHtml = `
             <div class="ext-info-card" style="margin-bottom:12px;">
-              <div class="ext-info-title">1. 외부강의 vs 타업행위 구분 사례</div>
+              <div class="ext-info-title">1. 외부강의등 신고 구분 사례 전체 (${EXTERNAL_WORK_DATA.cases.length}건)</div>
               <table class="ext-case-table" style="margin-bottom:0;">
                 <thead>
                   <tr>
-                    <th>활동 사례</th>
-                    <th>외부강의</th>
-                    <th>타업행위</th>
-                    <th>구분 기준 및 비고</th>
+                    <th style="width:15%;">구분</th>
+                    <th style="width:36%;">사례</th>
+                    <th style="width:10%;">외부강의</th>
+                    <th style="width:11%;">타업행위</th>
+                    <th style="width:28%;">상세 기준 및 비고</th>
                   </tr>
                 </thead>
                 <tbody>
                   ${EXTERNAL_WORK_DATA.cases.map(c => `
                     <tr>
-                      <td><strong>${escapeHtml(c.scene)}</strong></td>
-                      <td>${escapeHtml(c.lecture)}</td>
-                      <td>${escapeHtml(c.otherWork)}</td>
+                      <td><strong>${escapeHtml(c.category)}</strong></td>
+                      <td>${escapeHtml(c.scene)}</td>
+                      <td><strong>${escapeHtml(c.lecture)}</strong></td>
+                      <td><strong>${escapeHtml(c.otherWork)}</strong></td>
                       <td>${escapeHtml(c.note)}</td>
                     </tr>
                   `).join("")}
@@ -3126,10 +1446,10 @@
               </table>
             </div>
             <div class="ext-info-card">
-              <div class="ext-info-title">2. 주요 FAQ</div>
-              ${EXTERNAL_WORK_DATA.faqs.map(f => `
+              <div class="ext-info-title">2. 외부강의등 신고 및 겸직·타업 시스템 FAQ 전체 (${EXTERNAL_WORK_DATA.faqs.length}문항)</div>
+              ${EXTERNAL_WORK_DATA.faqs.map((f, idx) => `
                 <div class="ext-faq-item">
-                  <div class="ext-faq-q">Q. ${escapeHtml(f.q)}</div>
+                  <div class="ext-faq-q">Q${idx + 1}. ${escapeHtml(f.q)}</div>
                   <div class="ext-faq-a">A. ${escapeHtml(f.a)}</div>
                 </div>
               `).join("")}
