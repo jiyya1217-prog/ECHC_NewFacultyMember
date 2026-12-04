@@ -878,6 +878,14 @@
       padding: 9px 16px;
       border-radius: 10px;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .travel-btn-secondary:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
     }
     .travel-btn-primary {
       border: none;
@@ -1277,11 +1285,11 @@
       background: #fffbeb;
       border: 1.5px solid #f59e0b;
       border-radius: 12px;
-      padding: 11px 14px;
+      padding: 12px 15px;
       font-size: 12.5px;
       font-weight: 700;
       color: #78350f;
-      line-height: 1.6;
+      line-height: 1.75;
       margin-bottom: 12px;
     }
     .ext-grid-2 {
@@ -1443,6 +1451,7 @@
       const PROMO_SHEET_EDIT_URL = "https://docs.google.com/spreadsheets/d/1tySobCvvl3wSHJpIpUuqGClPMeiDFVjqk72MlTInZLM/edit?gid=220254082#gid=220254082";
       const PROMO_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1tySobCvvl3wSHJpIpUuqGClPMeiDFVjqk72MlTInZLM/export?format=csv&gid=220254082";
       const TRAVEL_SHEET_EDIT_URL = "https://docs.google.com/spreadsheets/d/1tySobCvvl3wSHJpIpUuqGClPMeiDFVjqk72MlTInZLM/edit?gid=1570470109#gid=1570470109";
+      const TRAVEL_RULE_FILE_URL = "여비업무_처리기준.hwp";
 
       const FALLBACK_DIRECTORY_ROWS = [
         { category: "교원", name: "강석주", engName: "Seok Ju Kang", rank: "교수", office: "113동 301호", email: "sjkang@unist.ac.kr", ext: "3021", task: "배터리 센서 폴리머/유기합성" },
@@ -1745,16 +1754,17 @@
         step3RuleLong: "7일 이상의 국외출장 결재선: 학과담당자(노혜지) > 일상감사(감사실장) > 학과장님(고현협) 전결",
         step3Callout: "· 결재선 지정 완료 후 결재상신 버튼 클릭"
       };
-            const EXTERNAL_WORK_DATA = {
+
+      const EXTERNAL_WORK_DATA = {
         lecture: {
           concept: "청탁금지법 제10조 제1항 및 「울산과학기술원 임직원 행동강령」 제23조 제1항에 따라 자신의 직무와 관련되거나 그 지위·직책 등에서 유래되는 사실상의 영향력을 통하여 요청받은 교육·홍보·토론회·세미나·공청회 또는 그 밖의 회의 등에서 한 강의·강연·기고 등을 말합니다.",
           deadlineKnown: "외부강의등을 마친 날로부터 10일 이내 신고(사전 신고 가능)",
           deadlineUnknown: "사례금을 받기로 하였으나 그 총액 등을 알 수 없는 경우 사례금액을 제외한 사항을 신고한 후 사례금을 안 날부터 5일 이내 보완(사례금 입력) 신고",
           omissionNote: "외부강의등의 신고를 누락한 경우, 외부강의등의 신고기한(10일)이 경과하였어도 사유서를 첨부하여 반드시 신고",
-          feeLimit: "상한액: 100만원/시간(총액 제한 없음), 100만원/건(기고의 경우) — 강의료, 원고료, 출연료 등 명목에 관계없이 외부강의등 제공자가 제공하는 일체의 사례금 포함",
-          excessFee: "본원이 정하는 금액을 초과하는 사례금을 받은 경우 사실을 안 날로부터 2일 이내에 총장에게 신고 후 제공자에게 초과금액을 지체없이 반환",
-          monthlyCount: "월 3회를 초과하여 대가를 받고 외부강의등을 하는 경우 총장의 사전승인을 받아야 함(단, 국가나 지방자치단체에서 요청하거나 겸직허가를 받고 수행하는 외부강의등은 그 횟수에 포함하지 아니함)",
-          path: "UNIST 포탈 → 인사급여 → 출장/외부강의/타업행위 → 외부강의 신청 (근무시간 내 외부강의등 활동을 위한 출타 시 출장 또는 휴가로 복무 신고 필수)",
+          feeLimit: "상한액: 100만원/시간(총액 제한 없음), 100만원/건(기고의 경우)\n· 강의료, 원고료, 출연료 등 명목에 관계없이 외부강의등 제공자가 제공하는 일체의 사례금 포함",
+          excessFee: "본원이 정하는 금액을 초과하는 사례금을 받은 경우 사실을 안 날로부터 2일 이내에 총장에게 신고\n· 초과금액은 제공자에게 지체없이 반환",
+          monthlyCount: "월 3회를 초과하여 대가를 받고 외부강의등을 하는 경우 총장의 사전승인을 받아야 함\n· 단, 국가나 지방자치단체에서 요청하거나 겸직허가를 받고 수행하는 외부강의등은 그 횟수에 포함하지 아니함",
+          path: "UNIST 포탈 → 인사급여 → 출장/외부강의/타업행위 → 외부강의 신청\n· 근무시간 내 외부강의등 활동을 위한 출타 시 출장 또는 휴가로 복무 신고 필수",
           approvalLines: [
             { target: "일반교원(학과)", normal: "학과장 → 교무팀원(검토) → 교무팀장 → 교무처장 → 부총장", over3: "학과장 → 부총장(교무팀) → 총장(교무팀)" },
             { target: "일반교원(학부)", normal: "학부장 → 교무팀원(검토) → 교무팀장 → 교무처장 → 부총장", over3: "학부장 → 부총장(교무팀) → 총장(교무팀)" },
@@ -1764,22 +1774,22 @@
           exemptions: [
             "사례금이 없는 경우('20.5.27. 청탁금지법 개정)",
             "국가나 지방자치단체가 요청한 경우(*국회·법원·헌재·선관위·감사원·인권위·공수처·중앙행정기관 및 소속기관·국립 유·초·중·고·대, 광역·기초 지자체 및 17개 시·도교육청·공립 유·초·중·고·대 해당 / 공공기관은 외부강의 신고 대상)",
-            "소속 기관장의 사전 겸직허가를 받고 그 겸직기관에 겸직하는 직무를 수행하기 위해 회의 등에 참석하는 경우",
+            "소속 기관장의 사전 겸직허가를 받고 겸직기관에 겸직하는 직무를 수행하기 위해 회의 등에 참석하는 경우",
             "법령(조례·규칙을 포함)에 근거한 위원회 등에 위원으로 참석하는 경우(평가, 정책자문 등 / 「국가연구개발혁신법」 등 R&D 법령상 과제평가단 평가위원 위촉 활동 포함)"
           ]
         },
         concurrent: {
-          definition: "「교원 겸직 허가 지침」상 '겸직'은 울산과기원에 재직 중인 교원이 총장의 사전승인을 얻어 일정 기간 타 기관에 전속하지 아니하고 그 기관의 직을 얻어 근무하는 것을 말합니다. (겸직(비영리) 기간은 3년을 초과할 수 없음)",
-          allowedTime: "주당 8시간 또는 월 32시간(월 근무시간의 1/5) 이내 신청 가능 (겸직·타업행위·타교출강 합산 기준, 월 1/5 초과 시 신청 불가)",
-          periodLimit: "겸직(비영리) 기간은 3년 이내 / 조회 시점 이전 일자 선택 시 지연 신청에 해당하므로 지연사유 및 본인 서명이 포함된 지연사유서 첨부 필수",
-          profitRule: "겸직 중 비영리 겸직은 포탈에서 신청 가능하고, 예외적으로 허용되는 영리 겸직의 경우 학과 인사위와 단과대학 인사위의 심의를 거쳐 교무팀으로 공문 시행(※ 영리업무: 상업·공업·금융업 등 영리 업무를 스스로 경영하여 영리를 추구함이 현저한 업무, 사기업체의 이사·감사·무한책임사원·지배인·발기인·임원 등, 계속적으로 재산상 이득을 목적으로 하거나 정기적으로 보수를 수취하는 업무)",
-          portalPath: "인사급여 → 출장/외부활동 → 겸직/타업행위 신청 (교무팀 문의: 최수지, 1104 / susie.choi@unist.ac.kr)",
+          definition: "「교원 겸직 허가 지침」상 '겸직'은 울산과기원에 재직 중인 교원이 총장의 사전승인을 얻어 일정 기간 타 기관에 전속하지 아니하고 그 기관의 직을 얻어 근무하는 것을 말합니다.\n· 겸직(비영리) 기간은 3년을 초과할 수 없습니다.",
+          allowedTime: "주당 8시간 또는 월 32시간(월 근무시간의 1/5) 이내 신청 가능\n· 겸직·타업행위·타교출강 합산 기준, 월 1/5 초과 시 신청 불가",
+          periodLimit: "겸직(비영리) 기간은 3년 이내\n· 조회 시점 이전 일자 선택 시 지연 신청에 해당하므로 지연사유 및 본인 서명이 포함된 지연사유서 첨부 필수",
+          profitRule: "겸직 중 비영리 겸직은 포탈에서 신청 가능\n· 예외적으로 허용되는 영리 겸직의 경우 학과 인사위와 단과대학 인사위의 심의를 거쳐 교무팀으로 공문 시행\n· (※ 영리업무: 상업·공업·금융업 등 영리 업무를 스스로 경영하여 영리를 추구함이 현저한 업무, 사기업체의 이사·감사·무한책임사원·지배인·발기인·임원 등, 계속적으로 재산상 이득을 목적으로 하거나 정기적으로 보수를 수취하는 업무)",
+          portalPath: "인사급여 → 출장/외부활동 → 겸직/타업행위 신청\n· 교무팀 문의: 최수지(1104 / susie.choi@unist.ac.kr)",
           steps: [
             "01. '인사급여 → 출장/외부활동'에서 대외활동 현황 조회(월 1/5·32시간 허용 시간 확인)",
             "02. 좌측 '겸직/타업행위 신청'에서 조회기간 및 상태 설정 후 '조회'(연간 사례금 총액·월 활동시간 확인)",
             "03. '신청' 클릭 후 대외활동종류에서 '겸직(비영리)' 체크, 요청기관(기관명, 대표자, 담당부서·담당자, 연락처) 및 참여내역(기간, 직책, 활동) 작성",
             "04. 세부 참여내역 '추가' 클릭 후 기관 유형(위원회, 타교(출강), 학회, 기타(비영리기관)), 월근무시간, 보수지급여부(실비 수당 수령 시 체크), 보수액, 보수상세, UNIST 근무계획(학생지도·연구수행·강의 계획 등) 입력",
-            "05. '첨부문서' 선택 후 증빙 업로드 및 '신규 결재상신' (행정직원 대리신청 가능, 중간 결재자 수정 및 첨부파일 추가/삭제 권한 보유)"
+            "05. '첨부문서' 선택 후 증빙 업로드 및 '신규 결재상신'\n· 행정직원 대리신청 가능, 중간 결재자 수정 및 첨부파일 추가/삭제 권한 보유"
           ],
           approvalPaths: [
             { role: "일반교원(학과)", route: "학과장 → 교무팀원(검토) → 교무팀장 → 교무처장 → 부총장" },
@@ -1791,8 +1801,8 @@
           ]
         },
         otherWork: {
-          definition: "「교원 겸직 허가 지침」상 '타업행위'는 일시적 또는 일정 기간 동안 재산상 이익을 얻을 목적으로 타기관에 자문·고문 활동 및 용역 등 다른 업무에 종사하는 것을 말합니다(외부강의에 해당하지 않는 용역, 자문 등 / 기술자문은 산학기획팀·기술사업화팀 문의).",
-          approvalTiming: "타업행위 시작 전 승인 필수 (사전 승인이 불가한 경우 사유서 첨부하여 사후 승인)",
+          definition: "「교원 겸직 허가 지침」상 '타업행위'는 일시적 또는 일정 기간 동안 재산상 이익을 얻을 목적으로 타기관에 자문·고문 활동 및 용역 등 다른 업무에 종사하는 것을 말합니다.\n· 외부강의에 해당하지 않는 용역, 자문 등(기술자문은 산학기획팀·기술사업화팀 문의)",
+          approvalTiming: "타업행위 시작 전 승인 필수\n· 사전 승인이 불가한 경우 사유서 첨부하여 사후 승인",
           keyRules: [
             "활동시간 한도: 주당 8시간 또는 월 32시간(월 근무시간의 1/5) 이내 (겸직·타업행위·타교출강 합산)",
             "영리업무 불가: 계속적으로 재산상 이득을 목적으로 하거나 정기적으로 보수를 수취하는 영리업무 수행 불가",
@@ -1804,12 +1814,12 @@
             "국가나 지방자치단체가 요청한 경우(*범위 확인, 상한액 초과 시 신고 필수)",
             "법령 근거 위원회 활동인 경우(상한액 초과 시 신고 필수)"
           ],
-          portalPath: "UNIST 포탈 → 인사급여 → 출장/외부활동 → 겸직/타업행위 신청 (대외활동종류: '타업행위' 체크)",
+          portalPath: "UNIST 포탈 → 인사급여 → 출장/외부활동 → 겸직/타업행위 신청\n· 대외활동종류 체크박스에서 '타업행위' 선택",
           steps: [
             "01. 대외활동 현황 조회 및 검색정보 조회기간·상태 설정 후 '조회'(연간 사례금 총액·조회 시점 해당 월 기준 월 활동시간 확인)",
             "02. 대외활동종류 체크박스에서 '타업행위' 선택 후 요청기관 및 참여내역 작성",
             "03. 세부 참여내역 '추가' 선택(반복 일정은 '추가' 옆 '복사' 활용) 후 참여일자, 참여시작시간, 참여종료시간, 소요시간(HH:MM), 사례금(KRW), 기타사항 작성",
-            "04. '첨부문서' 선택 후 증빙 업로드 및 '신규 결재상신' (시간 및 사례금은 결재완료 시 반영)"
+            "04. '첨부문서' 선택 후 증빙 업로드 및 '신규 결재상신'\n· 시간 및 사례금은 결재완료 시 반영"
           ]
         },
         cases: [
@@ -2200,6 +2210,10 @@
 
       function escapeHtml(str) {
         return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function formatMultilineText(str) {
+        return escapeHtml(str).replace(/\r?\n/g, "<br/>");
       }
 
       function updateDirectoryTableOnly() {
@@ -2611,6 +2625,7 @@
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <button type="button" class="travel-btn-secondary" id="btn-reopen-overseas-caution">⚠️ 유의사항 다시보기</button>
+                <a href="${TRAVEL_RULE_FILE_URL}" download="여비업무_처리기준.hwp" class="travel-btn-secondary">📥 여비업무 처리기준</a>
                 <button type="button" class="travel-btn-secondary" id="btn-overseas-guide-back">← 국내/국외 선택</button>
                 <a href="${TRAVEL_SHEET_EDIT_URL}" target="_blank" style="font-size:12px; color:var(--accent-green); font-weight:700; text-decoration:none; align-self:center;">원본 시트 ↗</a>
               </div>
@@ -2782,6 +2797,7 @@
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <button type="button" class="travel-btn-secondary" id="btn-reopen-caution">⚠️ 유의사항 다시보기</button>
+                <a href="${TRAVEL_RULE_FILE_URL}" download="여비업무_처리기준.hwp" class="travel-btn-secondary">📥 여비업무 처리기준</a>
                 <button type="button" class="travel-btn-secondary" id="btn-guide-back-select">← 국내/국외 선택</button>
                 <a href="${TRAVEL_SHEET_EDIT_URL}" target="_blank" style="font-size:12px; color:var(--accent-green); font-weight:700; text-decoration:none; align-self:center;">원본 시트 ↗</a>
               </div>
@@ -2915,7 +2931,7 @@
                 <button type="button" class="travel-dest-btn overseas" id="btn-ext-concurrent">🤝 겸직</button>
                 <button type="button" class="travel-dest-btn overseas" id="btn-ext-other">💼 타업행위</button>
               </div>
-              <button type="button" class="travel-btn-primary" id="btn-ext-checker" style="width:100%; max-width:540px; padding:13px 20px;">🧭 어떤 거에 해당되는지 확인하기 (조건 질문으로 구분)</button>
+              <button type="button" class="travel-btn-primary" id="btn-ext-checker" style="width:100%; max-width:540px; padding:13px 20px;">🧭 내 활동이 어떤 유형인지 확인하기</button>
             </div>
           `;
           document.getElementById("btn-ext-lecture").addEventListener("click", () => { extStep = "guide_lecture"; renderExternalUI(); });
@@ -2977,7 +2993,8 @@
                 <span class="ext-result-badge">판별 결과 · 겸직</span>
                 <div class="ext-result-title">🤝 '겸직' 신청 대상에 해당합니다</div>
                 <p style="font-size:13px; line-height:1.65; color:#1e293b; margin-bottom:10px;">
-                  타 기관의 직을 얻어 일정 기간 근무하는 경우로, <strong>비영리겸직</strong>은 포털에서 신청(최종 부총장 전결)하고, 예외적으로 허용되는 <strong>영리겸직</strong>은 학과·단과대학 인사위 심의를 거쳐 교무팀으로 공문 신청합니다. (주 8시간 / 월 32시간 이내, 기간 3년 이내)
+                  타 기관의 직을 얻어 일정 기간 근무하는 경우로, <strong>비영리겸직</strong>은 포털에서 신청(최종 부총장 전결)하고, 예외적으로 허용되는 <strong>영리겸직</strong>은 학과·단과대학 인사위 심의를 거쳐 교무팀으로 공문 신청합니다.<br/>
+                  (주 8시간 / 월 32시간 이내, 기간 3년 이내)
                 </p>
                 <div class="travel-action-row" style="justify-content:flex-start;">
                   <button type="button" class="travel-btn-primary" id="btn-go-concurrent">겸직 상세 안내 보기 →</button>
@@ -2999,7 +3016,9 @@
                 <span class="ext-result-badge">판별 결과 · 외부강의등</span>
                 <div class="ext-result-title">🎤 '외부강의등' 신고 대상에 해당합니다</div>
                 <p style="font-size:13px; line-height:1.65; color:#1e293b; margin-bottom:10px;">
-                  다수 대상 강의·강연·교육·홍보·온라인 강의나 회의·세미나·공청회·사회자 진행, 요청 기고에 해당합니다. 사례금이 발생하는 경우 <strong>마친 날로부터 10일 이내</strong> 신고하며, 상한액은 <strong>시간당 100만원(기고 건당 100만원)</strong>입니다. (※ 무보수, 국가·지자체·교육청 요청, 사전 겸직허가 직무, 법령 근거 위원회 참석 등은 신고 제외)
+                  다수 대상 강의·강연·교육·홍보·온라인 강의나 회의·세미나·공청회·사회자 진행, 요청 기고에 해당합니다.<br/>
+                  사례금이 발생하는 경우 <strong>마친 날로부터 10일 이내</strong> 신고하며, 상한액은 <strong>시간당 100만원(기고 건당 100만원)</strong>입니다.<br/>
+                  (※ 무보수, 국가·지자체·교육청 요청, 사전 겸직허가 직무, 법령 근거 위원회 참석 등은 신고 제외)
                 </p>
                 <div class="travel-action-row" style="justify-content:flex-start;">
                   <button type="button" class="travel-btn-primary" id="btn-go-lecture">외부강의 상세 안내 보기 →</button>
@@ -3021,7 +3040,9 @@
                 <span class="ext-result-badge">판별 결과 · 타업행위</span>
                 <div class="ext-result-title">💼 '타업행위' 사전 승인 대상에 해당합니다</div>
                 <p style="font-size:13px; line-height:1.65; color:#1e293b; margin-bottom:10px;">
-                  직(職)을 얻는 겸직이 아니면서 다수 강의·회의 형태가 아닌 <strong>개별 자문·용역·고문·논문심사·채용면접·시험출제·서면평가</strong> 등에 해당합니다. <strong>시작 전 사전 승인</strong>이 원칙이며, 주당 8시간 또는 월 32시간 이내로 신청합니다. (연간 누적 사례금 2천만원 이상 시 차상급자 승인, 3개월 이상 장기타업은 공문)
+                  직(職)을 얻는 겸직이 아니면서 다수 강의·회의 형태가 아닌 <strong>개별 자문·용역·고문·논문심사·채용면접·시험출제·서면평가</strong> 등에 해당합니다.<br/>
+                  <strong>시작 전 사전 승인</strong>이 원칙이며, 주당 8시간 또는 월 32시간 이내로 신청합니다.<br/>
+                  (연간 누적 사례금 2천만원 이상 시 차상급자 승인, 3개월 이상 장기타업은 공문)
                 </p>
                 <div class="travel-action-row" style="justify-content:flex-start;">
                   <button type="button" class="travel-btn-primary" id="btn-go-other">타업행위 상세 안내 보기 →</button>
@@ -3045,7 +3066,7 @@
               <button type="button" class="dir-tab ${extStep === "guide_cases" ? "active" : ""}" id="tab-ext-cases">📋 구분 사례 · FAQ (${EXTERNAL_WORK_DATA.cases.length}건 / ${EXTERNAL_WORK_DATA.faqs.length}문항)</button>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="travel-btn-secondary" id="btn-ext-open-checker">🧭 대상 확인 질문</button>
+              <button type="button" class="travel-btn-secondary" id="btn-ext-open-checker">🧭 내 활동이 어떤 유형인지 확인하기</button>
               <button type="button" class="travel-btn-secondary" id="btn-ext-back-select">← 처음 선택</button>
             </div>
           </div>
@@ -3056,25 +3077,27 @@
           const lec = EXTERNAL_WORK_DATA.lecture;
           bodyHtml = `
             <div class="ext-alert-banner">
-              📌 <strong>신고 기한:</strong> ${escapeHtml(lec.deadlineKnown)} / 사례금 미확정 시 ${escapeHtml(lec.deadlineUnknown)} · <span style="color:#b91c1c;">${escapeHtml(lec.omissionNote)}</span>
+              📌 <strong>신고 기한:</strong> ${escapeHtml(lec.deadlineKnown)}<br/>
+              · 사례금 미확정 시: ${escapeHtml(lec.deadlineUnknown)}<br/>
+              <span style="color:#b91c1c;">· ${escapeHtml(lec.omissionNote)}</span>
             </div>
             <div class="ext-grid-2">
               <div class="ext-info-card">
                 <div class="ext-info-title">1. 외부강의등 개념 및 신청 경로</div>
-                <p>${escapeHtml(lec.concept)}</p>
-                <p style="margin-top:8px;"><strong>포털 경로:</strong> <span class="travel-path-code">${escapeHtml(lec.path)}</span></p>
+                <p>${formatMultilineText(lec.concept)}</p>
+                <p style="margin-top:8px;"><strong>포털 경로:</strong> <span class="travel-path-code">${formatMultilineText(lec.path)}</span></p>
               </div>
               <div class="ext-info-card">
                 <div class="ext-info-title">2. 사례금 상한액 · 초과수수 · 횟수 기준</div>
-                <p><strong>• 상한액:</strong> ${escapeHtml(lec.feeLimit)}</p>
-                <p style="margin-top:6px;"><strong>• 초과사례금:</strong> ${escapeHtml(lec.excessFee)}</p>
-                <p style="margin-top:6px;"><strong>• 월 3회 초과:</strong> ${escapeHtml(lec.monthlyCount)}</p>
+                <p><strong>• 상한액:</strong> ${formatMultilineText(lec.feeLimit)}</p>
+                <p style="margin-top:6px;"><strong>• 초과사례금:</strong> ${formatMultilineText(lec.excessFee)}</p>
+                <p style="margin-top:6px;"><strong>• 월 3회 초과:</strong> ${formatMultilineText(lec.monthlyCount)}</p>
               </div>
             </div>
             <div class="ext-info-card" style="margin-bottom:12px;">
               <div class="ext-info-title">3. 외부강의 신고 제외 대상</div>
               <ul class="modal-list" style="margin-top:4px;">
-                ${lec.exemptions.map(ex => `<li>${escapeHtml(ex)}</li>`).join("")}
+                ${lec.exemptions.map(ex => `<li>${formatMultilineText(ex)}</li>`).join("")}
               </ul>
             </div>
             <div class="ext-info-card">
@@ -3103,19 +3126,20 @@
           const con = EXTERNAL_WORK_DATA.concurrent;
           bodyHtml = `
             <div class="ext-alert-banner">
-              📌 <strong>허용시간 및 기간:</strong> ${escapeHtml(con.allowedTime)} · ${escapeHtml(con.periodLimit)}
+              📌 <strong>허용시간:</strong> 주당 8시간 또는 월 32시간(월 근무시간의 1/5) 이내 (겸직·타업행위·타교출강 합산, 월 1/5 초과 시 신청 불가)<br/>
+              · <strong>기간 제한:</strong> 겸직(비영리) 기간은 3년 이내 (조회 시점 이전 일자 선택 시 지연사유서 첨부 필수)
             </div>
             <div class="ext-grid-2">
               <div class="ext-info-card">
                 <div class="ext-info-title">1. 겸직 정의 및 영리업무 기준</div>
-                <p>${escapeHtml(con.definition)}</p>
-                <p style="margin-top:8px;">${escapeHtml(con.profitRule)}</p>
-                <p style="margin-top:8px;"><strong>포털 경로:</strong> <span class="travel-path-code">${escapeHtml(con.portalPath)}</span></p>
+                <p>${formatMultilineText(con.definition)}</p>
+                <p style="margin-top:8px;">${formatMultilineText(con.profitRule)}</p>
+                <p style="margin-top:8px;"><strong>포털 경로:</strong> <span class="travel-path-code">${formatMultilineText(con.portalPath)}</span></p>
               </div>
               <div class="ext-info-card">
                 <div class="ext-info-title">2. 비영리겸직 포털 신청 순서</div>
                 <ul class="modal-list" style="margin-top:4px;">
-                  ${con.steps.map(st => `<li>${escapeHtml(st)}</li>`).join("")}
+                  ${con.steps.map(st => `<li>${formatMultilineText(st)}</li>`).join("")}
                 </ul>
               </div>
             </div>
@@ -3143,24 +3167,25 @@
           const oth = EXTERNAL_WORK_DATA.otherWork;
           bodyHtml = `
             <div class="ext-alert-banner">
-              📌 <strong>신청 시점:</strong> ${escapeHtml(oth.approvalTiming)} · <strong>포털 경로:</strong> ${escapeHtml(oth.portalPath)}
+              📌 <strong>신청 시점:</strong> 타업행위 시작 전 승인 필수 (사전 승인 불가 시 사유서 첨부 후 사후 승인)<br/>
+              · <strong>포털 경로:</strong> UNIST 포탈 → 인사급여 → 출장/외부활동 → 겸직/타업행위 신청 (대외활동종류: '타업행위' 체크)
             </div>
             <div class="ext-grid-2">
               <div class="ext-info-card">
                 <div class="ext-info-title">1. 타업행위 대상 및 핵심 준수사항</div>
-                <p style="margin-bottom:8px;">${escapeHtml(oth.definition)}</p>
+                <p style="margin-bottom:8px;">${formatMultilineText(oth.definition)}</p>
                 <ul class="modal-list">
-                  ${oth.keyRules.map(kr => `<li>${escapeHtml(kr)}</li>`).join("")}
+                  ${oth.keyRules.map(kr => `<li>${formatMultilineText(kr)}</li>`).join("")}
                 </ul>
               </div>
               <div class="ext-info-card">
                 <div class="ext-info-title">2. 포털 입력 절차 및 예외 확인</div>
                 <ul class="modal-list" style="margin-bottom:10px;">
-                  ${oth.steps.map(st => `<li>${escapeHtml(st)}</li>`).join("")}
+                  ${oth.steps.map(st => `<li>${formatMultilineText(st)}</li>`).join("")}
                 </ul>
                 <div class="ext-info-title">3. 예외 확인 대상</div>
                 <ul class="modal-list">
-                  ${oth.exemptions.map(ex => `<li>${escapeHtml(ex)}</li>`).join("")}
+                  ${oth.exemptions.map(ex => `<li>${formatMultilineText(ex)}</li>`).join("")}
                 </ul>
               </div>
             </div>
