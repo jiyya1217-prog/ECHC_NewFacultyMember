@@ -2019,4 +2019,767 @@
 
         if (!hireDate) {
           resultGrid.innerHTML = `<div class="promo-result-card" style="grid-column: 1 / -1; text-align:center; color:#64748b;">임용일을 선택하면 부교수 승진·정년보장·교수 승진 기준이 표시됩니다.</div>`;
-          return
+          return;
+        }
+
+        const assocYears = initRank === "assistant" ? Math.max(1, 4 - creditYears) : 0;
+        const assocDate = initRank === "assistant" ? addYearsToDate(hireDate, assocYears) : "해당 없음 (부교수 임용)";
+        const assocWindow = initRank === "assistant" ? getNextAppointmentWindow(hireDate, assocYears) : "임용 시 부교수 직급";
+        const tenureDeadline = addYearsToDate(hireDate, 7);
+
+        resultGrid.innerHTML = `
+          <div class="promo-result-card">
+            <div class="promo-res-label">① 부교수 승진 최소연수 충족</div>
+            <div class="promo-res-date">${assocDate}</div>
+            <div class="promo-res-sub">${initRank === "assistant" ? `조교수 ${assocYears}년 경과 (${assocWindow})<br/>※ 학과 L1급 3편 이상 필요` : "부교수 신규임용자로 해당 없음"}</div>
+          </div>
+          <div class="promo-result-card">
+            <div class="promo-res-label">② 정년보장(Tenure) 심사 시기</div>
+            <div class="promo-res-date">~ ${tenureDeadline} 이내</div>
+            <div class="promo-res-sub">신규임용 후 7년 이내 심사 대상<br/>※ 학과 High IF급 4편 이상 필요</div>
+          </div>
+          <div class="promo-result-card">
+            <div class="promo-res-label">③ 교수 승진 최소연수 충족</div>
+            <div class="promo-res-date">정년보장 기준일 +2년</div>
+            <div class="promo-res-sub">정년보장 후 2년 이상 경과한 자<br/>※ 부교수 이후 High IF급 5편 이상 필요</div>
+          </div>
+        `;
+      }
+
+      function renderPromoDetailOnly() {
+        const tabsWrap = document.getElementById("promo-tabs-wrap");
+        const detailWrap = document.getElementById("promo-detail-wrap");
+        if (!tabsWrap || !detailWrap) return;
+
+        const cats = Object.keys(promoDataMap);
+        if (!cats.includes(currentPromoTab) && cats.length > 0) {
+          currentPromoTab = cats[0];
+        }
+
+        tabsWrap.innerHTML = cats.map(cat => `<button type="button" class="dir-tab ${currentPromoTab === cat ? "active" : ""}" data-pcat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`).join("");
+        tabsWrap.querySelectorAll(".dir-tab").forEach(btn => {
+          btn.addEventListener("click", () => {
+            currentPromoTab = btn.dataset.pcat;
+            renderPromoDetailOnly();
+          });
+        });
+
+        const item = promoDataMap[currentPromoTab] || {};
+        const fields = ["기준", "대상", "업적기준", "평가사항", "제출서류"];
+        detailWrap.innerHTML = fields.map(k => `
+          <div class="promo-detail-row">
+            <div class="promo-detail-key">${escapeHtml(k)}</div>
+            <div class="promo-detail-val">${escapeHtml(item[k] || "-")}</div>
+          </div>
+        `).join("");
+      }
+
+      function renderHighIfJournalList() {
+        const gridEl = document.getElementById("high-if-journal-grid");
+        if (!gridEl) return;
+        gridEl.innerHTML = highIfJournals.map(j => `
+          <div class="journal-item">
+            <div class="journal-left">
+              <span class="journal-num">${escapeHtml(j.no)}</span>
+              <span class="journal-name">${escapeHtml(j.name)}</span>
+            </div>
+            ${j.note ? `<span class="journal-note">${escapeHtml(j.note)}</span>` : ""}
+          </div>
+        `).join("");
+      }
+
+      function renderPromotionUI() {
+        promotionContainer.innerHTML = `
+          <div class="promo-calc-box">
+            <div class="promo-calc-head">
+              <span class="promo-calc-title">📅 나의 승진·정년보장 가능 시점 조회기</span>
+              <a href="${PROMO_SHEET_EDIT_URL}" target="_blank" style="font-size:12px; color:var(--accent-green); font-weight:700; text-decoration:none;">원본 구글 시트 열기 ↗</a>
+            </div>
+            <div class="promo-calc-controls">
+              <div class="promo-field">
+                <label for="promo-hire-date">UNIST 최초 임용일</label>
+                <input type="date" id="promo-hire-date" value="2027-03-01" />
+              </div>
+              <div class="promo-field">
+                <label for="promo-init-rank">최초 임용 직급</label>
+                <select id="promo-init-rank">
+                  <option value="assistant" selected>조교수 신규임용</option>
+                  <option value="associate">부교수 신규임용</option>
+                </select>
+              </div>
+              <div class="promo-field">
+                <label for="promo-credit-years">임용 전 경력 인정 단축 연수</label>
+                <select id="promo-credit-years">
+                  <option value="0" selected>0년 (단축 없음)</option>
+                  <option value="1">1년 단축 인정</option>
+                  <option value="2">2년 단축 인정</option>
+                  <option value="3">3년 단축 인정 (본교 최소 1년 경과 필수)</option>
+                </select>
+              </div>
+            </div>
+            <div class="promo-result-grid" id="promo-result-grid"></div>
+            <div class="promo-note">※ 본 조회 결과는 「교원인사 운영요령」 최소 근무연수 기준 참고용이며, 실제 심사 일정과 경력 인정 연수는 교원인사위원회 및 학과 행정실(노혜지, 내선 3548) 안내를 따릅니다.</div>
+          </div>
+
+          <div class="dir-toolbar" style="margin-top: 6px;">
+            <div class="dir-tabs" id="promo-tabs-wrap"></div>
+            <span style="font-size:12px; color:var(--ink-sub);">${escapeHtml(promoSyncStatus)}</span>
+          </div>
+          <div class="promo-detail-card" id="promo-detail-wrap"></div>
+
+          <div class="promo-req-box">
+            <div class="promo-req-title"><span>📌 직급별 승진·정년보장·재임용 학과 최소 요구조건 요약</span></div>
+            <table class="promo-req-table">
+              <thead>
+                <tr>
+                  <th>구분</th>
+                  <th>학과 최소 요구조건 (주/교신저자, 제1저자 지도학생 기준)</th>
+                  <th>평가기간 및 비고</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>재임용</strong></td>
+                  <td>연평균 SCI급 논문 1편 이상 &amp; 강의평가 학과평균 이상 또는 3.7 이상 (대학원 3.9 이상)</td>
+                  <td>현 계약기간 시작일 이후 (본부 기준과 동일)</td>
+                </tr>
+                <tr>
+                  <td><strong>부교수 승진</strong></td>
+                  <td><strong>L1급(상위 7%) 3편 이상</strong></td>
+                  <td>임용 이후 실적 기준 / Review paper 제외</td>
+                </tr>
+                <tr>
+                  <td><strong>정년보장 임용</strong></td>
+                  <td><strong>High IF급 4편 이상</strong></td>
+                  <td>임용 이후 재임기간 전체 / Review paper 제외</td>
+                </tr>
+                <tr>
+                  <td><strong>교수 승진</strong></td>
+                  <td><strong>High IF급 5편 이상</strong></td>
+                  <td>부교수 이후 실적 기준 / Review paper 제외</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="promo-note">※ 학과 교원인사 운영 기준의 실적 최소기준은 심사 대상자 자격 요건일 뿐, 심사 합격을 보장하지 않습니다.</div>
+          </div>
+
+          <div class="promo-req-box">
+            <div class="promo-req-title">
+              <span>📌 &lt;별첨1&gt; 학과 High IF 저널 목록 (총 ${highIfJournals.length}종)</span>
+              <span style="font-size:11.5px; font-weight:600; color:var(--ink-sub);">주/교신저자, 제1저자 지도학생 기준 · Review paper 제외</span>
+            </div>
+            <div class="journal-grid" id="high-if-journal-grid"></div>
+          </div>
+        `;
+
+        document.getElementById("promo-hire-date").addEventListener("change", updatePromotionCalcResult);
+        document.getElementById("promo-init-rank").addEventListener("change", updatePromotionCalcResult);
+        document.getElementById("promo-credit-years").addEventListener("change", updatePromotionCalcResult);
+
+        updatePromotionCalcResult();
+        renderPromoDetailOnly();
+        renderHighIfJournalList();
+      }
+
+      function renderTravelUI() {
+        if (travelStep === "select") {
+          setModalWidthMode("default");
+          travelContainer.innerHTML = `
+            <div class="travel-choice-box">
+              <div class="travel-choice-q">어디로 출장 가시나요?</div>
+              <div class="travel-choice-sub">출장 지역을 선택해 주세요.</div>
+              <div class="travel-choice-btns">
+                <button type="button" class="travel-dest-btn domestic" id="btn-choose-domestic">🇰🇷 국내</button>
+                <button type="button" class="travel-dest-btn overseas" id="btn-choose-overseas">✈️ 국외</button>
+              </div>
+            </div>
+          `;
+          document.getElementById("btn-choose-domestic").addEventListener("click", () => {
+            travelStep = "domestic_caution";
+            renderTravelUI();
+          });
+          document.getElementById("btn-choose-overseas").addEventListener("click", () => {
+            travelStep = "overseas_review";
+            renderTravelUI();
+          });
+          return;
+        }
+
+        if (travelStep === "overseas_review") {
+          setModalWidthMode("caution");
+          travelContainer.innerHTML = `
+            <div class="overseas-review-box">
+              <div class="overseas-review-top">
+                <span class="overseas-review-badge">✈️ 국외출장 · 사전 심의 여부 확인</span>
+                <button type="button" class="travel-btn-secondary" id="btn-overseas-review-back">← 지역 다시 선택</button>
+              </div>
+              <div class="overseas-review-q">아래 심의 대상 사항에 해당되시나요?</div>
+              <ol class="overseas-criteria-list">
+                <li>${escapeHtml(OVERSEAS_TRAVEL_DATA.reviewCriteria[0])}</li>
+                <li>
+                  ${escapeHtml(OVERSEAS_TRAVEL_DATA.reviewCriteria[1])}
+                  <span class="overseas-sub-note">${escapeHtml(OVERSEAS_TRAVEL_DATA.criterion2Note)}</span>
+                </li>
+                <li>${escapeHtml(OVERSEAS_TRAVEL_DATA.reviewCriteria[2])}</li>
+                <li>${escapeHtml(OVERSEAS_TRAVEL_DATA.reviewCriteria[3])}</li>
+                <li>${escapeHtml(OVERSEAS_TRAVEL_DATA.reviewCriteria[4])}</li>
+              </ol>
+              <div class="overseas-decision-btns">
+                <button type="button" class="overseas-yes-btn" id="btn-overseas-yes">예(해당)</button>
+                <button type="button" class="overseas-no-btn" id="btn-overseas-no">아니오(비해당)</button>
+              </div>
+            </div>
+          `;
+          document.getElementById("btn-overseas-review-back").addEventListener("click", () => {
+            travelStep = "select";
+            renderTravelUI();
+          });
+          document.getElementById("btn-overseas-yes").addEventListener("click", () => {
+            travelStep = "overseas_yes";
+            renderTravelUI();
+          });
+          document.getElementById("btn-overseas-no").addEventListener("click", () => {
+            travelStep = "overseas_caution";
+            renderTravelUI();
+          });
+          return;
+        }
+
+        if (travelStep === "overseas_yes") {
+          setModalWidthMode("caution");
+          travelContainer.innerHTML = `
+            <div class="overseas-review-box">
+              <div class="overseas-review-top">
+                <span class="overseas-review-badge">📌 사전 심의 선행 필요</span>
+                <button type="button" class="travel-btn-secondary" id="btn-overseas-yes-back">← 심의사항 다시 보기</button>
+              </div>
+              <div class="overseas-required-alert">${escapeHtml(OVERSEAS_TRAVEL_DATA.requiredAlert)}</div>
+              <div class="travel-action-row">
+                <button type="button" class="travel-btn-secondary" id="btn-overseas-yes-home">← 지역 선택으로</button>
+              </div>
+            </div>
+          `;
+          document.getElementById("btn-overseas-yes-back").addEventListener("click", () => {
+            travelStep = "overseas_review";
+            renderTravelUI();
+          });
+          document.getElementById("btn-overseas-yes-home").addEventListener("click", () => {
+            travelStep = "select";
+            renderTravelUI();
+          });
+          return;
+        }
+
+        if (travelStep === "overseas_caution") {
+          setModalWidthMode("caution");
+          travelContainer.innerHTML = `
+            <div class="travel-caution-modal">
+              <div class="travel-caution-head">
+                <span class="travel-caution-badge">⚠️ 팝업 안내 · 국외출장</span>
+                <button type="button" class="travel-btn-secondary" id="btn-overseas-caution-back">← 심의사항 다시 보기</button>
+              </div>
+              <div class="travel-caution-title">국외출장 신청 시 유의사항</div>
+              <ul class="travel-caution-list">
+                ${OVERSEAS_TRAVEL_DATA.cautions.map(item => `<li>${escapeHtml(item)}</li>`).join("")}
+              </ul>
+              <div class="travel-action-row">
+                <button type="button" class="travel-btn-primary" id="btn-overseas-caution-confirm">확인</button>
+              </div>
+            </div>
+          `;
+          document.getElementById("btn-overseas-caution-back").addEventListener("click", () => {
+            travelStep = "overseas_review";
+            renderTravelUI();
+          });
+          document.getElementById("btn-overseas-caution-confirm").addEventListener("click", () => {
+            travelStep = "overseas_guide";
+            renderTravelUI();
+          });
+          return;
+        }
+
+        if (travelStep === "overseas_guide") {
+          setModalWidthMode("wide");
+          travelContainer.innerHTML = `
+            <div class="travel-guide-topbar">
+              <div>
+                <strong>경로:</strong> <span class="travel-path-code">${escapeHtml(OVERSEAS_TRAVEL_DATA.path)}</span>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="travel-btn-secondary" id="btn-reopen-overseas-caution">⚠️ 유의사항 다시보기</button>
+                <button type="button" class="travel-btn-secondary" id="btn-overseas-guide-back">← 국내/국외 선택</button>
+                <a href="${TRAVEL_SHEET_EDIT_URL}" target="_blank" style="font-size:12px; color:var(--accent-green); font-weight:700; text-decoration:none; align-self:center;">원본 시트 ↗</a>
+              </div>
+            </div>
+
+            <div class="travel-step-card">
+              <div class="travel-step-head">${escapeHtml(OVERSEAS_TRAVEL_DATA.step1)}</div>
+              <div class="portal-toolbar-capture">
+                <div class="portal-toolbar-header">⌄ 국외출장/외부강의 신청 내역</div>
+                <div class="portal-toolbar-body">
+                  ${OVERSEAS_TRAVEL_DATA.toolbarButtons.map(b => `
+                    <span class="portal-btn-chip ${b.isTarget ? "target-apply" : ""}">${b.icon} ${escapeHtml(b.label)}</span>
+                  `).join("")}
+                </div>
+                <div class="portal-toolbar-callout">👆 상단 버튼 바의 맨 왼쪽 <strong>[신청]</strong> 버튼을 클릭하여 신규 국외출장 신청서를 작성합니다.</div>
+              </div>
+            </div>
+
+            <div class="travel-step-card">
+              <div class="travel-step-head">${escapeHtml(OVERSEAS_TRAVEL_DATA.step2Title)}</div>
+
+              <div class="form-capture-stage">
+                <div class="form-capture-top">국외출장내역 · 재원정보 · 교통비 · 세부일정 · 사전승인사항 (화면 항목별 작성 안내)</div>
+                ${OVERSEAS_TRAVEL_DATA.fieldNotes.map(fn => `
+                  <div class="form-capture-row">
+                    <div class="form-cap-label">${escapeHtml(fn.label)}</div>
+                    <div class="form-cap-field">${fn.fieldHtml}</div>
+                    <div class="form-cap-note">${fn.noteHtml}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="travel-step-card" style="margin-bottom:0;">
+              <div class="travel-step-head">${escapeHtml(OVERSEAS_TRAVEL_DATA.step3Title)}</div>
+
+              <div class="travel-sub-head">${escapeHtml(OVERSEAS_TRAVEL_DATA.step3SubmitSub)}</div>
+              <div class="portal-toolbar-capture">
+                <div class="portal-toolbar-header">⌄ 국외출장 신청서 상단 결재상신 바</div>
+                <div class="portal-toolbar-body">
+                  ${OVERSEAS_TRAVEL_DATA.step3SubmitButtons.map(b => `
+                    <span class="portal-btn-chip ${b.isTarget ? "target-apply" : ""}">${b.icon} ${escapeHtml(b.label)}</span>
+                  `).join("")}
+                </div>
+                <div class="portal-toolbar-callout">${escapeHtml(OVERSEAS_TRAVEL_DATA.step3SubmitCallout)}</div>
+              </div>
+
+              <div class="travel-sub-head" style="margin-top:14px;">${escapeHtml(OVERSEAS_TRAVEL_DATA.step3RouteSub)}</div>
+              <div class="approval-rule-banner">
+                · ${escapeHtml(OVERSEAS_TRAVEL_DATA.step3RuleBasic)}<br/>
+                · <span style="color:#b45309;">${escapeHtml(OVERSEAS_TRAVEL_DATA.step3RuleLong)}</span>
+              </div>
+
+              <div class="portal-toolbar-capture">
+                <div class="portal-toolbar-header">⌄ 결재선 지정 화면 (※ 현재 결재구분은 [출장+외부강의] 입니다.)</div>
+                <div class="portal-toolbar-body" style="justify-content:space-between; gap:10px;">
+                  <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                    <span class="portal-btn-chip target-apply">📎 첨부파일</span>
+                    <span class="portal-btn-chip">🔄 초기화</span>
+                  </div>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                    <span class="portal-btn-chip target-apply">📨 결재상신</span>
+                    <span class="portal-btn-chip">✖️ 취소</span>
+                  </div>
+                </div>
+
+                <div style="padding: 0 12px 12px;">
+                  <div class="approval-capture-grid">
+                    <div class="approval-panel">
+                      <div class="approval-panel-title">이름 검색 · 조직 정보 (성 명 칸에 결재자 이름 검색 후 선택)</div>
+                      <table class="approval-mini-table">
+                        <thead>
+                          <tr>
+                            <th>소속</th>
+                            <th>이름</th>
+                            <th>직무</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>울산과학기술원</td>
+                            <td><strong>차세대</strong></td>
+                            <td>조교수</td>
+                          </tr>
+                          <tr>
+                            <td>에너지화학공학과</td>
+                            <td><strong>노혜지</strong></td>
+                            <td>팀원 (학과담당자)</td>
+                          </tr>
+                          <tr>
+                            <td>감사실</td>
+                            <td><strong>감사실장</strong></td>
+                            <td>일상감사 (7일 이상 시)</td>
+                          </tr>
+                          <tr>
+                            <td>에너지화학공학과</td>
+                            <td><strong>고현협</strong></td>
+                            <td>학과장</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                      <div class="approval-sub-notes">
+                        · 외부강의와 출장 모두 결재선 지정 필요<br/>
+                        · 외부강의가 월 3회 초과하는 경우 학장님 전결 필요
+                      </div>
+                    </div>
+
+                    <div class="approval-panel">
+                      <div class="approval-panel-title">국외출장 결재선 지정 순서</div>
+                      <div class="approval-route-box">
+                        <div class="approval-route-step">1단계 · 상신/신청자: 차세대 조교수</div>
+                        <div class="approval-route-step">2단계 · 검토: 노혜지 팀원 (에너지화학공학과 행정실)</div>
+                        <div class="approval-route-step" style="border-color:#f59e0b; background:#fffbeb;">(7일 이상 시 추가) · 일상감사: 감사실장</div>
+                        <div class="approval-route-step">최종 · 전결: 고현협 교수 (에너지화학공학과장)</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="portal-toolbar-callout">${escapeHtml(OVERSEAS_TRAVEL_DATA.step3Callout)}</div>
+              </div>
+            </div>
+          `;
+          document.getElementById("btn-reopen-overseas-caution").addEventListener("click", () => {
+            travelStep = "overseas_caution";
+            renderTravelUI();
+          });
+          document.getElementById("btn-overseas-guide-back").addEventListener("click", () => {
+            travelStep = "select";
+            renderTravelUI();
+          });
+          return;
+        }
+
+        if (travelStep === "domestic_caution") {
+          setModalWidthMode("caution");
+          travelContainer.innerHTML = `
+            <div class="travel-caution-modal">
+              <div class="travel-caution-head">
+                <span class="travel-caution-badge">⚠️ 팝업 안내 · 국내출장</span>
+                <button type="button" class="travel-btn-secondary" id="btn-caution-back-select">← 지역 다시 선택</button>
+              </div>
+              <div class="travel-caution-title">국내출장 신청 시 유의사항</div>
+              <ul class="travel-caution-list">
+                ${DOMESTIC_TRAVEL_DATA.cautions.map(item => `<li>${escapeHtml(item)}</li>`).join("")}
+              </ul>
+              <div class="travel-action-row">
+                <button type="button" class="travel-btn-primary" id="btn-caution-confirm">확인</button>
+              </div>
+            </div>
+          `;
+          document.getElementById("btn-caution-back-select").addEventListener("click", () => {
+            travelStep = "select";
+            renderTravelUI();
+          });
+          document.getElementById("btn-caution-confirm").addEventListener("click", () => {
+            travelStep = "domestic_guide";
+            renderTravelUI();
+          });
+          return;
+        }
+
+        if (travelStep === "domestic_guide") {
+          setModalWidthMode("wide");
+          travelContainer.innerHTML = `
+            <div class="travel-guide-topbar">
+              <div>
+                <strong>경로:</strong> <span class="travel-path-code">${escapeHtml(DOMESTIC_TRAVEL_DATA.path)}</span>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="travel-btn-secondary" id="btn-reopen-caution">⚠️ 유의사항 다시보기</button>
+                <button type="button" class="travel-btn-secondary" id="btn-guide-back-select">← 국내/국외 선택</button>
+                <a href="${TRAVEL_SHEET_EDIT_URL}" target="_blank" style="font-size:12px; color:var(--accent-green); font-weight:700; text-decoration:none; align-self:center;">원본 시트 ↗</a>
+              </div>
+            </div>
+
+            <div class="travel-step-card">
+              <div class="travel-step-head">${escapeHtml(DOMESTIC_TRAVEL_DATA.step1)}</div>
+              <div class="portal-toolbar-capture">
+                <div class="portal-toolbar-header">⌄ 국내출장/외부강의 신청 내역</div>
+                <div class="portal-toolbar-body">
+                  ${DOMESTIC_TRAVEL_DATA.toolbarButtons.map(b => `
+                    <span class="portal-btn-chip ${b.isTarget ? "target-apply" : ""}">${b.icon} ${escapeHtml(b.label)}</span>
+                  `).join("")}
+                </div>
+                <div class="portal-toolbar-callout">👆 상단 버튼 바의 맨 왼쪽 <strong>[신청]</strong> 버튼을 클릭하여 신규 국내출장 신청서를 작성합니다.</div>
+              </div>
+            </div>
+
+            <div class="travel-step-card">
+              <div class="travel-step-head">${escapeHtml(DOMESTIC_TRAVEL_DATA.step2Title)}</div>
+
+              <div class="form-capture-stage">
+                <div class="form-capture-top">출장내역 및 출장재원 (화면 항목별 작성 안내)</div>
+                ${DOMESTIC_TRAVEL_DATA.fieldNotes.map(fn => `
+                  <div class="form-capture-row">
+                    <div class="form-cap-label">${escapeHtml(fn.label)}</div>
+                    <div class="form-cap-field">${fn.fieldHtml}</div>
+                    <div class="form-cap-note">${fn.noteHtml}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="travel-step-card" style="margin-bottom:0;">
+              <div class="travel-step-head">${escapeHtml(DOMESTIC_TRAVEL_DATA.step3Title)}</div>
+
+              <div class="travel-sub-head">${escapeHtml(DOMESTIC_TRAVEL_DATA.step3SubmitSub)}</div>
+              <div class="portal-toolbar-capture">
+                <div class="portal-toolbar-header">⌄ 출장 신청서 상단 결재상신 바</div>
+                <div class="portal-toolbar-body">
+                  ${DOMESTIC_TRAVEL_DATA.step3SubmitButtons.map(b => `
+                    <span class="portal-btn-chip ${b.isTarget ? "target-apply" : ""}">${b.icon} ${escapeHtml(b.label)}</span>
+                  `).join("")}
+                </div>
+                <div class="portal-toolbar-callout">${escapeHtml(DOMESTIC_TRAVEL_DATA.step3SubmitCallout)}</div>
+              </div>
+
+              <div class="travel-sub-head" style="margin-top:14px;">${escapeHtml(DOMESTIC_TRAVEL_DATA.step3RouteSub)}</div>
+              <div class="approval-rule-banner">· ${escapeHtml(DOMESTIC_TRAVEL_DATA.step3Rule)}</div>
+
+              <div class="portal-toolbar-capture">
+                <div class="portal-toolbar-header">⌄ 결재선 지정 화면 (※ 현재 결재구분은 [출장+외부강의] 입니다.)</div>
+                <div class="portal-toolbar-body" style="justify-content:space-between; gap:10px;">
+                  <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                    <span class="portal-btn-chip target-apply">📎 첨부파일</span>
+                    <span class="portal-btn-chip">🔄 초기화</span>
+                  </div>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                    <span class="portal-btn-chip target-apply">📨 결재상신</span>
+                    <span class="portal-btn-chip">✖️ 취소</span>
+                  </div>
+                </div>
+
+                <div style="padding: 0 12px 12px;">
+                  <div class="approval-capture-grid">
+                    <div class="approval-panel">
+                      <div class="approval-panel-title">이름 검색 · 조직 정보</div>
+                      <table class="approval-mini-table">
+                        <thead>
+                          <tr>
+                            <th>소속</th>
+                            <th>이름</th>
+                            <th>직무</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>울산과학기술원</td>
+                            <td><strong>차세대</strong></td>
+                            <td>조교수</td>
+                          </tr>
+                          <tr>
+                            <td>에너지화학공학과</td>
+                            <td><strong>노혜지</strong></td>
+                            <td>팀원 (학과담당자)</td>
+                          </tr>
+                          <tr>
+                            <td>에너지화학공학과</td>
+                            <td><strong>고현협</strong></td>
+                            <td>학과장</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div class="approval-panel">
+                      <div class="approval-panel-title">출장 결재선 지정 순서</div>
+                      <div class="approval-route-box">
+                        <div class="approval-route-step">1단계 · 상신/신청자: 차세대 조교수</div>
+                        <div class="approval-route-step">2단계 · 검토: 노혜지 팀원 (에너지화학공학과 행정실)</div>
+                        <div class="approval-route-step">3단계 · 전결: 고현협 교수 (에너지화학공학과장)</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="portal-toolbar-callout">${escapeHtml(DOMESTIC_TRAVEL_DATA.step3Callout)}</div>
+              </div>
+            </div>
+          `;
+          document.getElementById("btn-reopen-caution").addEventListener("click", () => {
+            travelStep = "domestic_caution";
+            renderTravelUI();
+          });
+          document.getElementById("btn-guide-back-select").addEventListener("click", () => {
+            travelStep = "select";
+            renderTravelUI();
+          });
+        }
+      }
+
+      function showProfessorBubble(text, hintText, mode = "story", durationMs = 0) {
+        if (!profBubble) return;
+        profLine.textContent = text;
+        profStepHint.textContent = hintText;
+        bubbleMode = mode;
+        profBubble.classList.add("visible");
+        if (bubbleTimer) clearTimeout(bubbleTimer);
+        if (durationMs > 0) {
+          bubbleTimer = setTimeout(() => { profBubble.classList.remove("visible"); bubbleMode = "idle"; }, durationMs);
+        }
+      }
+
+      window.__startOfficeStory = function() {
+        storyIndex = 0;
+        setTimeout(() => showProfessorBubble(PROFESSOR_STORY[0], `스토리 1 / ${PROFESSOR_STORY.length} · 교수님 클릭 시 다음 ▶`, "story", 7500), 280);
+      };
+
+      function hideReactionBubble() {
+        if (bubbleMode === "reaction" && profBubble) {
+          if (bubbleTimer) clearTimeout(bubbleTimer);
+          profBubble.classList.remove("visible");
+          bubbleMode = "idle";
+        }
+      }
+
+      function positionHoverTag(e) {
+        if (!officeFrame || !hoverTag || !e) return;
+        const rect = officeFrame.getBoundingClientRect();
+        const rawX = e.clientX - rect.left;
+        const rawY = e.clientY - rect.top;
+        const clampedX = Math.max(95, Math.min(rect.width - 95, rawX));
+        const clampedY = Math.max(56, Math.min(rect.height - 16, rawY));
+        hoverTag.style.left = `${Math.round(clampedX)}px`;
+        hoverTag.style.top = `${Math.round(clampedY)}px`;
+      }
+
+      function scheduleHoverTag(e) {
+        latestPointer = { clientX: e.clientX, clientY: e.clientY };
+        if (rafId !== null) return;
+        rafId = requestAnimationFrame(() => {
+          rafId = null;
+          if (!latestPointer) return;
+          positionHoverTag(latestPointer);
+        });
+      }
+
+      function openModal(key) {
+        const info = GUIDE_DATA[key];
+        if (!info) return;
+        hideReactionBubble();
+        if (hoverTag) hoverTag.classList.remove("visible");
+        modalTag.textContent = info.tag;
+        modalTitle.textContent = info.title;
+        modalDesc.textContent = info.desc;
+
+        if (key === "phone") {
+          setModalWidthMode("wide");
+          modalList.style.display = "none";
+          promotionContainer.style.display = "none";
+          travelContainer.style.display = "none";
+          directoryContainer.style.display = "block";
+          currentDirCategory = "교원"; currentDirQuery = "";
+          renderDirectoryUI();
+          syncDirectoryFromGoogleSheet();
+        } else if (key === "calendar") {
+          setModalWidthMode("wide");
+          modalList.style.display = "none";
+          directoryContainer.style.display = "none";
+          travelContainer.style.display = "none";
+          promotionContainer.style.display = "block";
+          currentPromoTab = "부교수 승진";
+          renderPromotionUI();
+          syncPromoFromGoogleSheet();
+        } else if (key === "clock") {
+          modalList.style.display = "none";
+          directoryContainer.style.display = "none";
+          promotionContainer.style.display = "none";
+          travelContainer.style.display = "block";
+          travelStep = "select";
+          renderTravelUI();
+        } else {
+          setModalWidthMode("default");
+          modalList.style.display = "block";
+          directoryContainer.style.display = "none";
+          promotionContainer.style.display = "none";
+          travelContainer.style.display = "none";
+          modalList.innerHTML = info.points.map(pt => `<li>${pt}</li>`).join("");
+        }
+        modalBackdrop.classList.add("open");
+      }
+
+      function buildInteractiveObjects() {
+        if (!cutoutLayer || !hotspotSvg || !quickGrid) return;
+        cutoutLayer.innerHTML = "";
+        hotspotSvg.innerHTML = "";
+        quickGrid.innerHTML = "";
+
+        const bgSrc = officeBg.getAttribute("src") || "office.png";
+
+        const profClip = PROFESSOR_CHAR.points.map(([x, y]) => `${x}% ${y}%`).join(", ");
+        const profWrapper = document.createElement("div");
+        profWrapper.className = "cutout-wrapper";
+        const profImg = document.createElement("img");
+        profImg.className = "cutout-img"; profImg.src = bgSrc;
+        profImg.style.clipPath = `polygon(${profClip})`;
+        profWrapper.appendChild(profImg);
+        cutoutLayer.appendChild(profWrapper);
+
+        const profPoly = document.createElementNS(SVG_NS, "polygon");
+        profPoly.setAttribute("class", "item-hit");
+        profPoly.setAttribute("points", PROFESSOR_CHAR.points.map(([x, y]) => `${x},${y}`).join(" "));
+        profPoly.addEventListener("mouseenter", e => {
+          profWrapper.classList.add("is-hovered");
+          hoverTag.innerHTML = `<span class="hover-item-name">${PROFESSOR_CHAR.label}</span><span class="hover-topic-text">${PROFESSOR_CHAR.topic}</span>`;
+          positionHoverTag(e);
+          hoverTag.classList.add("visible");
+        });
+        profPoly.addEventListener("mousemove", scheduleHoverTag);
+        profPoly.addEventListener("mouseleave", () => { profWrapper.classList.remove("is-hovered"); hoverTag.classList.remove("visible"); });
+        profPoly.addEventListener("click", () => {
+          storyIndex = (storyIndex + 1) % PROFESSOR_STORY.length;
+          showProfessorBubble(PROFESSOR_STORY[storyIndex], `스토리 ${storyIndex + 1} / ${PROFESSOR_STORY.length} · 클릭 시 다음 ▶`, "story", 8000);
+        });
+        hotspotSvg.appendChild(profPoly);
+
+        OBJECTS.forEach(obj => {
+          const clip = obj.points.map(([x, y]) => `${x}% ${y}%`).join(", ");
+          const wrapper = document.createElement("div");
+          wrapper.className = "cutout-wrapper";
+          const img = document.createElement("img");
+          img.className = "cutout-img"; img.src = bgSrc;
+          img.style.clipPath = `polygon(${clip})`;
+          wrapper.appendChild(img);
+          cutoutLayer.appendChild(wrapper);
+
+          const poly = document.createElementNS(SVG_NS, "polygon");
+          poly.setAttribute("class", "item-hit");
+          poly.setAttribute("points", obj.points.map(([x, y]) => `${x},${y}`).join(" "));
+
+          const card = document.createElement("button");
+          card.type = "button"; card.className = "quick-card";
+          card.innerHTML = `<span class="quick-icon">${obj.icon}</span><div><span class="quick-code">${obj.num} · ${obj.label}</span><span class="quick-label">${obj.topic}</span></div>`;
+
+          const enter = e => {
+            wrapper.classList.add("is-hovered"); card.classList.add("is-synced");
+            if (PROFESSOR_REACTIONS[obj.key]) showProfessorBubble(PROFESSOR_REACTIONS[obj.key], `${obj.label} · 클릭 시 상세 안내`, "reaction", 0);
+            if (e && hoverTag) {
+              hoverTag.innerHTML = `<span class="hover-item-name">${obj.label}</span><span class="hover-topic-text">${obj.topic}</span>`;
+              positionHoverTag(e);
+              hoverTag.classList.add("visible");
+            }
+          };
+          const leave = () => { wrapper.classList.remove("is-hovered"); card.classList.remove("is-synced"); hoverTag.classList.remove("visible"); hideReactionBubble(); };
+
+          poly.addEventListener("mouseenter", enter);
+          poly.addEventListener("mousemove", scheduleHoverTag);
+          poly.addEventListener("mouseleave", leave);
+          poly.addEventListener("click", () => openModal(obj.key));
+
+          card.addEventListener("mouseenter", () => enter(null));
+          card.addEventListener("mouseleave", leave);
+          card.addEventListener("click", () => openModal(obj.key));
+
+          hotspotSvg.appendChild(poly);
+          quickGrid.appendChild(card);
+        });
+      }
+
+      if (playIntroVideoBtn) playIntroVideoBtn.addEventListener("click", () => { videoModal.classList.add("open"); introVideo.currentTime = 0; introVideo.play().catch(()=>{}); });
+      if (videoModalClose) videoModalClose.addEventListener("click", () => { videoModal.classList.remove("open"); introVideo.pause(); });
+      if (modalClose) modalClose.addEventListener("click", () => modalBackdrop.classList.remove("open"));
+      if (modalBackdrop) modalBackdrop.addEventListener("click", e => { if (e.target === modalBackdrop) modalBackdrop.classList.remove("open"); });
+
+      buildInteractiveObjects();
+      if (new URLSearchParams(location.search).get("stage") === "2") {
+        window.goToStage(2, false);
+      }
+      armVideoEndWatchdog();
+      syncDirectoryFromGoogleSheet();
+      syncPromoFromGoogleSheet();
+    })();
+  </script>
+</body>
+</html>
