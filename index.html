@@ -442,6 +442,80 @@
     .modal-list { background: #f7fbf9; border: 1px solid #e1efe7; border-radius: 12px; padding: 14px 16px; font-size: 13.5px; line-height: 1.7; }
     .modal-list li { margin-left: 16px; }
 
+    /* 01 노트북 체크리스트 스타일 */
+    .onboard-checklist-box {
+      background: #f8fbf9;
+      border: 1.5px solid #d2e4d9;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .onboard-checklist-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .onboard-progress-text {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--accent-green);
+      background: #eaf6ef;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .onboard-reset-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .onboard-reset-btn:hover {
+      background: #f1f5f9;
+    }
+    .onboard-checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .onboard-check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid #dcebe2;
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-main);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .onboard-check-item:hover {
+      border-color: #79b899;
+      background: #f6fbf8;
+    }
+    .onboard-check-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent-green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .onboard-check-item.is-checked {
+      background: #f0f9f4;
+      border-color: #9fd4ba;
+      color: #4f6b5f;
+      text-decoration: line-through;
+    }
+
     .dir-toolbar { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
     .dir-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .dir-tab { border: 1px solid #cde3d6; background: #f6fbf8; color: var(--ink-main); font-size: 12.5px; font-weight: 700; padding: 6px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
@@ -1465,6 +1539,7 @@
       </div>
       <h3 id="modal-title" class="modal-title"></h3>
       <p id="modal-desc" class="modal-desc"></p>
+      <div id="onboarding-container" style="display:none; margin-top: 8px;"></div>
       <ul id="modal-list" class="modal-list"></ul>
       <div id="directory-container" style="display:none; margin-top: 8px;"></div>
       <div id="promotion-container" style="display:none; margin-top: 8px;"></div>
@@ -1482,6 +1557,16 @@
       const PROMO_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1tySobCvvl3wSHJpIpUuqGClPMeiDFVjqk72MlTInZLM/export?format=csv&gid=220254082";
       const TRAVEL_SHEET_EDIT_URL = "https://docs.google.com/spreadsheets/d/1tySobCvvl3wSHJpIpUuqGClPMeiDFVjqk72MlTInZLM/edit?gid=1570470109#gid=1570470109";
       const TRAVEL_RULE_FILE_URL = "여비업무_처리기준.hwp";
+
+      const ONBOARDING_CHECKLIST_ITEMS = [
+        { id: "1", label: "UNIST 포탈 가입", checked: false },
+        { id: "2", label: "경남은행 계좌 개설 및 ID카드 발급", checked: false },
+        { id: "3", label: "오피스 및 연구실 배정", checked: false },
+        { id: "4", label: "신임교원 임명장 수여식 및 본부 OT 참석", checked: false },
+        { id: "5", label: "법인카드 발급", checked: false },
+        { id: "6", label: "신임교원 멘토링 프로그램 멘토 선정", checked: false },
+        { id: "7", label: "신임교원 정착패키지 신청서 제출", checked: false }
+      ];
 
       const FALLBACK_DIRECTORY_ROWS = [
         { category: "교원", name: "강석주", engName: "Seok Ju Kang", rank: "교수", office: "113동 301호", email: "sjkang@unist.ac.kr", ext: "3021", task: "배터리 센서 폴리머/유기합성" },
@@ -2028,11 +2113,8 @@
         laptop: {
           tag: "01 · 임용 초기 행정 온보딩",
           title: "노트북 — 임용 초기 행정 온보딩",
-          desc: "신임 교원 임용 직후 필수적으로 확인해야 할 행정 시스템 등록, 계정 세팅, 초기 서류 제출 절차를 안내합니다.",
-          points: [
-            "교원 포털(Portal) 및 학사·연구 행정 시스템(ERP) 계정을 활성화하고 기본 인적사항을 점검하세요.",
-            "임용 구비서류 제출, 연구실 배정 및 연구비·행정 지원 안내를 학과 행정실(노혜지, 내선 3548)과 확인합니다."
-          ]
+          desc: "임용 후 확인해야 할 행정 업무 체크리스트입니다.",
+          points: []
         },
         clock: {
           tag: "02 · 국내·외 출장",
@@ -2099,6 +2181,7 @@
       const modalTag = document.getElementById("modal-tag");
       const modalTitle = document.getElementById("modal-title");
       const modalDesc = document.getElementById("modal-desc");
+      const onboardingContainer = document.getElementById("onboarding-container");
       const modalList = document.getElementById("modal-list");
       const directoryContainer = document.getElementById("directory-container");
       const promotionContainer = document.getElementById("promotion-container");
@@ -2112,6 +2195,8 @@
       let storyIndex = 0;
       let bubbleTimer = null;
       let bubbleMode = "idle";
+
+      let onboardingState = ONBOARDING_CHECKLIST_ITEMS.map(item => ({ ...item }));
 
       let directoryRows = [...FALLBACK_DIRECTORY_ROWS];
       let directorySyncStatus = "기본 내장 데이터 표시 중";
@@ -2282,6 +2367,49 @@
 
       function formatMultilineText(str) {
         return escapeHtml(str).replace(/\r?\n/g, "<br/>");
+      }
+
+      function renderOnboardingUI() {
+        setModalWidthMode("default");
+        const checkedCount = onboardingState.filter(i => i.checked).length;
+        const totalCount = onboardingState.length;
+
+        onboardingContainer.innerHTML = `
+          <div class="onboard-checklist-box">
+            <div class="onboard-checklist-head">
+              <span class="onboard-progress-text">완료 ${checkedCount} / ${totalCount}</span>
+              <button type="button" class="onboard-reset-btn" id="btn-onboard-reset">체크 초기화</button>
+            </div>
+            <ul class="onboard-checklist">
+              ${onboardingState.map(item => `
+                <li>
+                  <label class="onboard-check-item ${item.checked ? "is-checked" : ""}" data-id="${escapeHtml(item.id)}">
+                    <input type="checkbox" ${item.checked ? "checked" : ""} />
+                    <span>${escapeHtml(item.label)}</span>
+                  </label>
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+        `;
+
+        onboardingContainer.querySelectorAll(".onboard-check-item").forEach(labelEl => {
+          const cb = labelEl.querySelector('input[type="checkbox"]');
+          const id = labelEl.dataset.id;
+          if (!cb || !id) return;
+          cb.addEventListener("change", () => {
+            onboardingState = onboardingState.map(it => it.id === id ? { ...it, checked: cb.checked } : it);
+            renderOnboardingUI();
+          });
+        });
+
+        const resetBtn = document.getElementById("btn-onboard-reset");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            onboardingState = ONBOARDING_CHECKLIST_ITEMS.map(it => ({ ...it, checked: false }));
+            renderOnboardingUI();
+          });
+        }
       }
 
       function updateDirectoryTableOnly() {
@@ -3468,6 +3596,7 @@
         modalTitle.textContent = info.title;
         modalDesc.textContent = info.desc;
 
+        onboardingContainer.style.display = "none";
         directoryContainer.style.display = "none";
         promotionContainer.style.display = "none";
         travelContainer.style.display = "none";
@@ -3475,7 +3604,10 @@
         sabbaticalContainer.style.display = "none";
         modalList.style.display = "none";
 
-        if (key === "phone") {
+        if (key === "laptop") {
+          onboardingContainer.style.display = "block";
+          renderOnboardingUI();
+        } else if (key === "phone") {
           setModalWidthMode("wide");
           directoryContainer.style.display = "block";
           currentDirCategory = "교원"; currentDirQuery = "";
