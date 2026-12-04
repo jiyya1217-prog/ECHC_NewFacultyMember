@@ -711,7 +711,6 @@
       border-color: var(--accent-green);
     }
 
-    /* 국외출장 사전 심의 안내 UI */
     .overseas-review-box {
       background: #f8fbf9;
       border: 1.5px solid #bfe0ce;
@@ -1111,6 +1110,10 @@
       color: #b45309;
       font-weight: 700;
     }
+    .note-red {
+      color: #b91c1c;
+      font-weight: 700;
+    }
 
     .approval-rule-banner {
       background: #f0f9ff;
@@ -1122,7 +1125,7 @@
       color: #0c4a6e;
       margin-top: 6px;
       margin-bottom: 10px;
-      line-height: 1.55;
+      line-height: 1.65;
     }
     .approval-capture-grid {
       display: grid;
@@ -1382,7 +1385,7 @@
         { no: "15", name: "Chem", note: "2019년 5월추가" }
       ];
 
-      /* 국내·외출장 시트(gid=1570470109) + 캡처 화면 기준 국내출장 데이터 */
+      /* 국내출장 데이터 (시트 gid=1570470109 기준) */
       const DOMESTIC_TRAVEL_DATA = {
         cautions: [
           "사전 신청이 원칙이므로, 출장일 이후 신청하는 경우 사유서 필수 첨부",
@@ -1471,7 +1474,7 @@
         step3Callout: "· 결재선 지정 완료 후 [결재상신] 버튼 클릭 (증빙/사유서 등이 있는 경우 [첨부파일] 버튼으로 함께 첨부)"
       };
 
-      /* 국외출장 심의 대상 5가지 및 유의사항 데이터 */
+      /* 국외출장 심의 대상 5가지 및 신청 절차 데이터 (시트 gid=1570470109 F2~R95 기준) */
       const OVERSEAS_TRAVEL_DATA = {
         reviewCriteria: [
           "여행기간이 근무일 기준 14일을 초과하는 공무국외여행",
@@ -1486,7 +1489,76 @@
           "국외출장은 출국예정일 14일 전 신청 필요, 이후 신청 시 사유서 필수 첨부",
           "항공기 탑승일을 제외한 전체 일자에 공무 일정 필수(연차 등 개인일정을 혼합하여 진행 불가)",
           "귀국 후 30일 이내에 공무국외여행 결과보고서 제출 필요"
-        ]
+        ],
+        path: "Portal > 인사급여 > 출장/외부강의/타업행위 > 국외출장/외부강의 신청 탭",
+        step1: "1. 신청 버튼 클릭",
+        toolbarButtons: [
+          { label: "신청", icon: "📄", isTarget: true },
+          { label: "수정", icon: "✏️", isTarget: false },
+          { label: "조회", icon: "👓", isTarget: false },
+          { label: "취소/회수", icon: "↩️", isTarget: false },
+          { label: "전체선택", icon: "☑️", isTarget: false },
+          { label: "전체해제", icon: "⬜", isTarget: false },
+          { label: "출장신청서 다운로드/출력", icon: "🖨️", isTarget: false },
+          { label: "출장 후 외부강의신고", icon: "📝", isTarget: false },
+          { label: "외부강의신청서 다운로드/출력", icon: "🖨️", isTarget: false }
+        ],
+        step2Title: "2. 내용 작성",
+        fieldNotes: [
+          {
+            label: "* 학회출장",
+            fieldHtml: `<span class="focus-box-blue"><label><input type="checkbox" checked disabled /> 학회출장</label></span> <span class="cap-mock-input" style="min-width:160px;">하단 학술행사 정보 입력</span>`,
+            noteHtml: `
+              <span class="note-blue">· 학회 출장인 경우 반드시 체크!</span><br/>
+              <span class="note-red">※ 영리행위를 주된 목적으로 하여 적정한 동료심사 및 발표과정을 운영하지 않고 과장된 정보를 제공하는 부실학회에 참석하지 않도록 점검 필요</span>
+            `
+          },
+          {
+            label: "* 출장재원",
+            fieldHtml: `
+              <div style="display:flex; flex-direction:column; gap:6px; width:100%;">
+                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                  <span class="focus-box-blue"><label><input type="radio" name="mock-os-fund" checked disabled /> 교비</label></span>
+                  <span class="focus-box-green"><label><input type="radio" name="mock-os-fund" disabled /> 연구비</label></span>
+                  <span class="focus-box-amber"><label><input type="radio" name="mock-os-fund" disabled /> 기타</label></span>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                  <span class="cap-radio-pill"><label><input type="radio" name="mock-os-fund-sub" disabled /> 외부지원</label></span>
+                  <span class="cap-radio-pill"><label><input type="radio" name="mock-os-fund-sub" disabled /> 타기관 공동연구</label></span>
+                  <span class="cap-radio-pill"><label><input type="radio" name="mock-os-fund-sub" disabled /> 자비</label></span>
+                </div>
+              </div>
+            `,
+            noteHtml: `
+              <span class="note-blue">1) 교비: 교비 출장시 계정 정보는 담당자에게 문의 (정산시 계정 정보 변경 가능)</span><br/>
+              <span class="note-green">2) 연구비: UNIST에서 수행하는 과제 중 출장일을 기준으로 본인이 수행(참여)하고 있는 과제가 조회되며 그 중 선택 가능</span><br/>
+              <span class="note-amber">3) 기타: 기타 선택 시 외부지원 / 타기관 공동연구 / 자비 중 선택 가능</span>
+            `
+          },
+          {
+            label: "* 세부일정",
+            fieldHtml: `
+              <div style="display:flex; flex-direction:column; gap:4px; width:100%;">
+                <span class="focus-box-green" style="width:100%;"><span class="cap-mock-input" style="flex:1;">1일차 (출국): 인천 출발 → 현지 도착</span></span>
+                <span class="focus-box-green" style="width:100%;"><span class="cap-mock-input" style="flex:1;">2일차 (공무): 국제학회 구두발표 및 연구교류</span></span>
+              </div>
+            `,
+            noteHtml: `<span class="note-green">· 세부일정은 일정별 라인을 구분하여 입력</span>`
+          }
+        ],
+        step3Title: "3. 결재상신",
+        step3SubmitSub: "- 결재상신방법",
+        step3SubmitButtons: [
+          { label: "이전화면", icon: "⬅️", isTarget: false },
+          { label: "임시저장", icon: "💾", isTarget: false },
+          { label: "신규 결재상신", icon: "🚚", isTarget: true },
+          { label: "첨부문서", icon: "🔍", isTarget: true }
+        ],
+        step3SubmitCallout: "· 첨부문서 클릭하여 '1) 항공권 예약 내역, 2) 초청레터, 학회정보 등 일정 증빙' 첨부 후 신규 결재상신 버튼 클릭",
+        step3RouteSub: "- 결재선 지정 방법",
+        step3RuleBasic: "기본 결재선: 학과담당자(노혜지) 검토 > 학과장님(고현협) 전결",
+        step3RuleLong: "7일 이상의 국외출장 결재선: 학과담당자(노혜지) > 일상감사(감사실장) > 학과장님(고현협) 전결",
+        step3Callout: "· 결재선 지정 완료 후 결재상신 버튼 클릭"
       };
 
       const PROFESSOR_STORY = [
@@ -2195,26 +2267,133 @@
           return;
         }
 
-        /* 국외출장 유의사항 확인 후 안내 단계 */
+        /* 국외출장 유의사항 확인 후 신청 방법 상세 화면 (국내출장과 동일한 UI 양식) */
         if (travelStep === "overseas_guide") {
           setModalWidthMode("wide");
           travelContainer.innerHTML = `
             <div class="travel-guide-topbar">
               <div>
-                <strong>구분:</strong> <span class="travel-path-code">국외출장 (사전 심의 해당 사항 없음)</span>
+                <strong>경로:</strong> <span class="travel-path-code">${escapeHtml(OVERSEAS_TRAVEL_DATA.path)}</span>
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" class="travel-btn-secondary" id="btn-reopen-overseas-caution">⚠️ 국외 유의사항 다시보기</button>
+                <button type="button" class="travel-btn-secondary" id="btn-reopen-overseas-caution">⚠️ 유의사항 다시보기</button>
                 <button type="button" class="travel-btn-secondary" id="btn-overseas-guide-back">← 국내/국외 선택</button>
+                <a href="${TRAVEL_SHEET_EDIT_URL}" target="_blank" style="font-size:12px; color:var(--accent-green); font-weight:700; text-decoration:none; align-self:center;">원본 시트 ↗</a>
               </div>
             </div>
+
+            <div class="travel-step-card">
+              <div class="travel-step-head">${escapeHtml(OVERSEAS_TRAVEL_DATA.step1)}</div>
+              <div class="portal-toolbar-capture">
+                <div class="portal-toolbar-header">⌄ 국외출장/외부강의 신청 내역</div>
+                <div class="portal-toolbar-body">
+                  ${OVERSEAS_TRAVEL_DATA.toolbarButtons.map(b => `
+                    <span class="portal-btn-chip ${b.isTarget ? "target-apply" : ""}">${b.icon} ${escapeHtml(b.label)}</span>
+                  `).join("")}
+                </div>
+                <div class="portal-toolbar-callout">👆 상단 버튼 바의 맨 왼쪽 <strong>[신청]</strong> 버튼을 클릭하여 신규 국외출장 신청서를 작성합니다.</div>
+              </div>
+            </div>
+
+            <div class="travel-step-card">
+              <div class="travel-step-head">${escapeHtml(OVERSEAS_TRAVEL_DATA.step2Title)}</div>
+
+              <div class="form-capture-stage">
+                <div class="form-capture-top">국외출장내역 · 출장재원 · 세부일정 (화면 항목별 작성 안내)</div>
+                ${OVERSEAS_TRAVEL_DATA.fieldNotes.map(fn => `
+                  <div class="form-capture-row">
+                    <div class="form-cap-label">${escapeHtml(fn.label)}</div>
+                    <div class="form-cap-field">${fn.fieldHtml}</div>
+                    <div class="form-cap-note">${fn.noteHtml}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
             <div class="travel-step-card" style="margin-bottom:0;">
-              <div class="travel-step-head">국외출장 신청 및 사후 보고 요약</div>
-              <ul class="modal-list" style="margin-top:8px;">
-                <li>출국예정일 <strong>14일 전</strong> 신청이 원칙이며, 이후 신청 시 사유서를 반드시 첨부하세요.</li>
-                <li>항공기 탑승일을 제외한 전체 일자에 공무 일정이 포함되어야 하며, 연차 등 개인일정을 혼합할 수 없습니다.</li>
-                <li>귀국 후 <strong>30일 이내</strong>에 공무국외여행 결과보고서를 제출해 주세요.</li>
-              </ul>
+              <div class="travel-step-head">${escapeHtml(OVERSEAS_TRAVEL_DATA.step3Title)}</div>
+
+              <div class="travel-sub-head">${escapeHtml(OVERSEAS_TRAVEL_DATA.step3SubmitSub)}</div>
+              <div class="portal-toolbar-capture">
+                <div class="portal-toolbar-header">⌄ 국외출장 신청서 상단 결재상신 바</div>
+                <div class="portal-toolbar-body">
+                  ${OVERSEAS_TRAVEL_DATA.step3SubmitButtons.map(b => `
+                    <span class="portal-btn-chip ${b.isTarget ? "target-apply" : ""}">${b.icon} ${escapeHtml(b.label)}</span>
+                  `).join("")}
+                </div>
+                <div class="portal-toolbar-callout">${escapeHtml(OVERSEAS_TRAVEL_DATA.step3SubmitCallout)}</div>
+              </div>
+
+              <div class="travel-sub-head" style="margin-top:14px;">${escapeHtml(OVERSEAS_TRAVEL_DATA.step3RouteSub)}</div>
+              <div class="approval-rule-banner">
+                · ${escapeHtml(OVERSEAS_TRAVEL_DATA.step3RuleBasic)}<br/>
+                · <span style="color:#b45309;">${escapeHtml(OVERSEAS_TRAVEL_DATA.step3RuleLong)}</span>
+              </div>
+
+              <div class="portal-toolbar-capture">
+                <div class="portal-toolbar-header">⌄ 결재선 지정 화면 (※ 현재 결재구분은 [출장+외부강의] 입니다.)</div>
+                <div class="portal-toolbar-body" style="justify-content:space-between; gap:10px;">
+                  <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                    <span class="portal-btn-chip target-apply">📎 첨부파일</span>
+                    <span class="portal-btn-chip">🔄 초기화</span>
+                  </div>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                    <span class="portal-btn-chip target-apply">📨 결재상신</span>
+                    <span class="portal-btn-chip">✖️ 취소</span>
+                  </div>
+                </div>
+
+                <div style="padding: 0 12px 12px;">
+                  <div class="approval-capture-grid">
+                    <div class="approval-panel">
+                      <div class="approval-panel-title">이름 검색 · 조직 정보</div>
+                      <table class="approval-mini-table">
+                        <thead>
+                          <tr>
+                            <th>소속</th>
+                            <th>이름</th>
+                            <th>직무</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>울산과학기술원</td>
+                            <td><strong>차세대</strong></td>
+                            <td>조교수</td>
+                          </tr>
+                          <tr>
+                            <td>에너지화학공학과</td>
+                            <td><strong>노혜지</strong></td>
+                            <td>팀원 (학과담당자)</td>
+                          </tr>
+                          <tr>
+                            <td>감사실</td>
+                            <td><strong>감사실장</strong></td>
+                            <td>일상감사 (7일 이상 시)</td>
+                          </tr>
+                          <tr>
+                            <td>에너지화학공학과</td>
+                            <td><strong>고현협</strong></td>
+                            <td>학과장</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div class="approval-panel">
+                      <div class="approval-panel-title">국외출장 결재선 지정 순서</div>
+                      <div class="approval-route-box">
+                        <div class="approval-route-step">1단계 · 상신/신청자: 차세대 조교수</div>
+                        <div class="approval-route-step">2단계 · 검토: 노혜지 팀원 (에너지화학공학과 행정실)</div>
+                        <div class="approval-route-step" style="border-color:#f59e0b; background:#fffbeb;">(7일 이상 시 추가) · 일상감사: 감사실장</div>
+                        <div class="approval-route-step">최종 · 전결: 고현협 교수 (에너지화학공학과장)</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="portal-toolbar-callout">${escapeHtml(OVERSEAS_TRAVEL_DATA.step3Callout)}</div>
+              </div>
             </div>
           `;
           document.getElementById("btn-reopen-overseas-caution").addEventListener("click", () => {
