@@ -20,7 +20,6 @@
         if (s1) { s1.style.setProperty("display", "none", "important"); }
         if (s0) { s0.style.setProperty("display", "flex", "important"); }
         if (vid) {
-          vid.muted = false;
           vid.currentTime = 0;
           vid.play().catch(() => {});
         }
@@ -1459,10 +1458,10 @@
 <body>
   <section id="video-splash">
     <div class="splash-player-box">
-      <video id="splash-video" src="intro.mp4" autoplay playsinline onended="window.goToStage(1)"></video>
+      <video id="splash-video" src="intro.mp4" autoplay muted playsinline onended="window.goToStage(1)"></video>
     </div>
     <div class="splash-controls">
-      <button id="splash-mute-btn" class="splash-btn" type="button">🔊 소리 끄기</button>
+      <button id="splash-mute-btn" class="splash-btn" type="button">🔇 소리 켜기</button>
       <button id="splash-skip-btn" class="splash-btn primary" type="button" onclick="window.goToStage(1)">건너뛰기 →</button>
     </div>
   </section>
@@ -2217,7 +2216,6 @@
       }
 
       if (splashVideo) {
-        splashVideo.muted = false;
         splashVideo.addEventListener("loadedmetadata", armVideoEndWatchdog);
         splashVideo.addEventListener("play", armVideoEndWatchdog);
         splashVideo.addEventListener("ended", () => window.goToStage(1));
